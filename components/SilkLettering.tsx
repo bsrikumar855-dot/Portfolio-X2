@@ -36,6 +36,7 @@ uniform float uFs;      // font size, CSS px (1 "unit" below)
 uniform float uTime;
 uniform float uIntro;   // 0..1, 1 = fully laid down
 uniform vec4 uG[12];    // gusts: x, y (units), start time, amplitude
+uniform float uOn;      // 1 while any gust is still ringing
 
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p){
@@ -56,6 +57,7 @@ float windH(vec2 p, float t){
 // pointer gusts and click puffs: an expanding ring wave plus a bump that rings down
 float gustH(vec2 p, float t){
   float h = 0.0;
+  if (uOn < 0.5) return 0.0;
   for (int i = 0; i < 12; i++) {
     vec4 g = uG[i];
     if (g.w > 0.0005) {
@@ -169,6 +171,7 @@ export function SilkLettering() {
       time: gl.getUniformLocation(prog, "uTime"),
       intro: gl.getUniformLocation(prog, "uIntro"),
       g: gl.getUniformLocation(prog, "uG"),
+      on: gl.getUniformLocation(prog, "uOn"),
     };
 
     gl.enable(gl.BLEND);
@@ -214,6 +217,10 @@ export function SilkLettering() {
       gl.uniform1f(u.time, clock());
       gl.uniform1f(u.intro, intro);
       gl.uniform4fv(u.g, gusts);
+      let live = 0;
+      const ct = clock();
+      for (let g = 0; g < MAX_GUSTS; g++) if ((gusts[g * 4 + 3] ?? 0) > 0.0005 && ct - (gusts[g * 4 + 2] ?? 0) < 6) live = 1;
+      gl.uniform1f(u.on, live);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
@@ -228,9 +235,9 @@ export function SilkLettering() {
       canvas.style.width = `${cssW}px`;
       canvas.style.height = `${cssH}px`;
 
-      let scale = Math.min(window.devicePixelRatio || 1, 1.5);
+      let scale = Math.min(window.devicePixelRatio || 1, 1);
       const px = cssW * cssH * scale * scale;
-      if (px > 2_200_000) scale *= Math.sqrt(2_200_000 / px);
+      if (px > 1_000_000) scale *= Math.sqrt(1_000_000 / px);
       canvas.width = Math.max(2, Math.round(cssW * scale));
       canvas.height = Math.max(2, Math.round(cssH * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -276,10 +283,20 @@ export function SilkLettering() {
     };
 
     /* Loop: only while visible and the tab is active. */
-    const frame = () => {
+    // ~30 fps, and not while the page is being scrolled (the GPU is busy compositing then).
+    let lastDraw = 0;
+    let lastScroll = -1e9;
+    const onScroll = () => {
+      lastScroll = performance.now();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const frame = (now: number) => {
       raf = 0;
       if (!visible || document.hidden || disposed) return;
-      draw();
+      if (now - lastDraw >= 33 && now - lastScroll > 160) {
+        lastDraw = now;
+        draw();
+      }
       raf = requestAnimationFrame(frame);
     };
     const start = () => {
@@ -388,6 +405,7 @@ export function SilkLettering() {
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("scroll", onScroll);
       stage.removeEventListener("pointermove", onMove);
       stage.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("webglcontextlost", onLost);

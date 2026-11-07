@@ -150,9 +150,9 @@ export function PrismaticSlats() {
       const h = host.clientHeight;
       if (!w || !h) return;
       // ~0.75 CSS px per texel, capped so large screens stay cheap
-      let scale = 0.75;
+      let scale = 0.5;
       const px = w * h * scale * scale;
-      if (px > 900_000) scale *= Math.sqrt(900_000 / px);
+      if (px > 420_000) scale *= Math.sqrt(420_000 / px);
       canvas.width = Math.max(2, Math.round(w * scale));
       canvas.height = Math.max(2, Math.round(h * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -160,10 +160,15 @@ export function PrismaticSlats() {
       draw();
     };
 
+    let lastScroll = -1e9;
+    const onScroll = () => {
+      lastScroll = performance.now();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     const frame = (now: number) => {
       raf = 0;
       if (!visible || document.hidden) return;
-      if (now - last >= 33) {
+      if (now - last >= 40 && now - lastScroll > 160) {
         t = T0 + now / 1000;
         mx += (tx - mx) * 0.06;
         my += (ty - my) * 0.06;
@@ -209,6 +214,7 @@ export function PrismaticSlats() {
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("scroll", onScroll);
       host.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("webglcontextlost", onLost);
       gl.deleteProgram(prog);
