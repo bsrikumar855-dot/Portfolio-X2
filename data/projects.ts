@@ -49,66 +49,71 @@ export const chapters: readonly { key: SectionKey; label: string }[] = [
 
 export const projects: readonly Project[] = [
   {
-    slug: "grademind",
-    title: "GradeMIND",
+    slug: "unbluff",
+    title: "UNBLUFF",
     category: "AI / Education",
     role: "Builder",
-    description: "Handwritten answer-sheet grading where the model reads and arithmetic decides every mark.",
-    technologies: ["FastAPI", "Next.js 14", "PaddleOCR", "EasyOCR", "Tesseract", "Gemini Vision"],
+    description: "A mock placement interviewer that checks every claim on a resume against a target role and shows what the student can defend.",
+    technologies: ["Gemini API", "TypeScript", "React", "Express", "Firestore", "Cloud Run"],
     image: null,
     featured: true,
-    status: "Hackathon build · CBSE-grade next",
-    principle: "The model reads, arithmetic decides.",
-    metrics: [{ label: "OCR engines fused", value: "3" }],
+    status: "Working build · live Gemini grading",
+    principle: "Your resume says you're ready. Let's prove it.",
+    metrics: [
+      { label: "Backend tests", value: "1,168" },
+      { label: "Interrogation levels per claim", value: "3" },
+    ],
     links: [],
     sections: {
       context: {
         paragraphs: [
-          "GradeMIND is a handwritten answer-sheet grader, built for a national hackathon.",
-          "Marking is a trust problem. A mark has to be explainable and repeatable, and a language model's numeric output is neither.",
+          "A student needs to know what to prepare, where they stand, what to improve and how to prepare. A resume full of claims says nothing about which of them the student can actually defend in an interview.",
+          "UNBLUFF turns the resume into a list of verifiable claims for a chosen role, then interrogates each one.",
         ],
       },
       approach: {
         paragraphs: [
-          "The model reads. Arithmetic decides. Every mark traces to a criterion ID, an evidence span and deterministic arithmetic, and never to an LLM numeric output.",
-          "This is the same deterministic core and LLM language layer split used across PRYSM and AHAL AI, applied to grading.",
+          "Every claim is probed on three levels: what you built, how it works, and why, including when not to use it. One follow-up is allowed per level when an answer is too vague. Each claim ends Defended, Shaky, Bluff or Honest gap.",
+          "The LLM only returns per-criterion booleans plus quotes. A criterion counts only if its quote is a verbatim substring of the student's answer. Everything else is plain, unit-tested code, so the same answers always get the same score.",
         ],
       },
       system: {
-        paragraphs: ["Noisy handwritten scans go through three OCR engines and Gemini Vision. Scores are computed by code."],
+        paragraphs: ["The model grades against criteria and quotes evidence. Code decides pass or fail, verdicts, readiness and priorities."],
         diagram: {
-          caption: "The boundary between reading and deciding",
+          caption: "The model quotes, the code decides",
           steps: [
-            { label: "Three OCR engines", note: "PaddleOCR, EasyOCR and Tesseract, fused by confidence voting" },
-            { label: "Gemini Vision", note: "Reads noisy handwritten scans", kind: "llm" },
-            { label: "Question segmentation", note: "Splits the sheet by question" },
-            { label: "ScoreComputer", note: "Deterministic arithmetic, tied to criterion ID and evidence span", kind: "core" },
-            { label: "Annotated PDF", note: "Every mark traced to an evidence span" },
+            { label: "Resume to claims", note: "Claims mapped to the role's weighted skills; unclaimed required skills become blind spots" },
+            { label: "Three-level interrogation", note: "What, how and why, with one follow-up per level", kind: "llm" },
+            { label: "Evidence guard", note: "A criterion counts only if its quote is verbatim in the answer", kind: "core" },
+            { label: "Deterministic scoring", note: "Verdicts, proficiency, readiness, coverage and priorities", kind: "core" },
+            { label: "Fix tasks and retest", note: "A targeted task per weak claim, then a delayed fresh-scenario retest" },
           ],
         },
       },
       build: {
         bullets: [
-          "Three OCR engines fused by confidence voting, with Gemini Vision for noisy handwritten scans",
-          "Question segmentation and annotated-PDF output tracing every mark to an evidence span",
-          "Deterministic scorer with reproducibility tests",
-          "Atomic job-state persistence with resume and cache reuse",
-          "Human-override preservation",
+          "Report with readiness (0 to 100), role coverage, a resume heatmap and per-skill states, each backed by verbatim quotes",
+          "Top three priorities ranked by weight times one minus proficiency, with a root cause per weak claim and honest resume rewrites",
+          "Root-cause diagnosis from a per-skill prerequisite list, kept only if it matches the list exactly, at no extra LLM call",
+          "A 7-day plan, a 4-week roadmap preview and a delayed, interleaved retest that unlocks after two other claims",
+          "Gemini through the official Google Gen AI SDK with structured output and a fallback model; Firestore, Cloud Run and Secret Manager implemented for deployment",
+          "Strict request schemas, rate limits, prompt-injection defence and an accessible interface",
         ],
       },
       challenges: {
         bullets: [
-          "Keeping numeric authority out of the model while still using it to read.",
-          "A production-readiness audit exposed fabricated agent results and a score-desync bug. A six-phase remediation plan now gates real student data behind human review.",
+          "Keeping the model from deciding the score. A fooled model still cannot pass a criterion, because the evidence guard checks the quote against the real answer.",
+          "Proving improvement rather than memorisation. The retest is a new scenario, never a repeat, and records how many other claims came between.",
+          "Keeping cost down: report output is cached per claim, calls are limited to two at a time, and a quota cooldown keeps the free tier usable.",
         ],
       },
       result: {
-        paragraphs: ["Built for a national hackathon. Next step: CBSE-grade production."],
+        paragraphs: [
+          "A working build with live Gemini grading. The deterministic core has 100% line coverage, with 1,168 backend tests and 382 frontend tests passing at the latest run. Cloud deployment is implemented but not yet deployed.",
+        ],
       },
       learnings: {
-        paragraphs: [
-          "Verify against real state, not summaries. The audit only mattered because it checked what the agents had actually produced.",
-        ],
+        paragraphs: ["Let the model gather evidence and let code make the judgement. That is what makes a score repeatable and defensible."],
       },
     },
   },
@@ -180,65 +185,6 @@ export const projects: readonly Project[] = [
     },
   },
   {
-    slug: "ahal-ai",
-    title: "AHAL AI",
-    category: "AI / Developer Tools",
-    role: "Designer",
-    description: "An engineering risk intelligence platform that gates every LLM-proposed change behind deterministic AST verification.",
-    technologies: ["Multi-agent", "Tree-sitter", "GitHub webhooks"],
-    image: null,
-    featured: true,
-    status: "Design and whitepaper",
-    principle: "No LLM judges an LLM.",
-    metrics: [],
-    links: [],
-    sections: {
-      context: {
-        paragraphs: [
-          "AHAL AI is an engineering risk intelligence platform. It predicts the blast radius of a pull request, diagnoses production root causes, and stages autonomous remediation.",
-        ],
-      },
-      approach: {
-        paragraphs: [
-          "Every LLM-proposed change is gated behind deterministic Tree-sitter and AST verification. There is no LLM-judges-LLM step anywhere in the loop. This is the deterministic core and LLM language layer split applied to code changes.",
-        ],
-      },
-      system: {
-        diagram: {
-          caption: "Where the LLM stops and verification starts",
-          steps: [
-            { label: "Multi-agent repository ingestion", note: "Triggered by GitHub webhooks", kind: "llm" },
-            { label: "LLM-proposed change", note: "Remediation is proposed, never trusted", kind: "llm" },
-            { label: "Tree-sitter / AST verification", note: "Deterministic gate on every proposed change", kind: "core" },
-            { label: "Staged autonomous remediation", note: "Only verified changes proceed" },
-          ],
-        },
-      },
-      build: {
-        bullets: [
-          "PR blast-radius prediction",
-          "Production root-cause diagnosis",
-          "Staged autonomous remediation",
-          "Multi-agent repository ingestion with GitHub webhook automation",
-          "Technical whitepaper, benchmarked against a competing multi-agent code-review system",
-        ],
-      },
-      challenges: {
-        bullets: [
-          "Letting an LLM propose changes without letting it approve them: every proposal goes through deterministic Tree-sitter and AST verification.",
-          "Ingesting a whole repository across multiple agents, then reacting to GitHub webhooks as changes arrive.",
-          "Showing the design holds up by benchmarking it against a competing multi-agent code-review system.",
-        ],
-      },
-      result: {
-        paragraphs: ["Designed the platform and authored the technical whitepaper, benchmarking the design against a competing multi-agent code-review system."],
-      },
-      learnings: {
-        paragraphs: ["A verifier that shares the generator's failure modes is not a verifier. Determinism is what makes the gate worth having."],
-      },
-    },
-  },
-  {
     slug: "driftcheck",
     title: "DriftCheck",
     category: "Developer Tools / CLI",
@@ -290,54 +236,138 @@ export const projects: readonly Project[] = [
     },
   },
   {
-    slug: "minchal",
-    title: "Minchal",
-    category: "AI / Consumer",
-    role: "Team Lead",
-    description: "Photo-first electricity bill attribution: which household appliance is driving the bill.",
-    technologies: ["Gemini"],
+    slug: "auto-builder",
+    title: "AUTO-BUILDER",
+    category: "AI / Developer Tools",
+    role: "Creator",
+    description: "An open-source Claude Code skill that turns a project goal into a verified engineering workflow, from requirements to review.",
+    technologies: ["Claude Code", "Subagents", "Bash", "PowerShell", "Python"],
     image: null,
     featured: true,
-    status: "National finalist · HackXelerate 26'",
-    principle: "Extract, calculate, then explain.",
-    metrics: [{ label: "HackXelerate 26'", value: "Finalist" }],
-    links: [],
+    status: "Early release · open source (Apache 2.0)",
+    principle: "Don't just generate code. Engineer the complete solution.",
+    metrics: [
+      { label: "Specialist agents", value: "9" },
+      { label: "Task categories routed", value: "12" },
+    ],
+    links: [
+      { label: "GitHub", href: "https://github.com/bsrikumar855-dot/ClaudeCODE-Autonomous-skills" },
+      { label: "Website", href: "https://bsrikumar855-dot.github.io/ClaudeCODE-Autonomous-skills/" },
+    ],
     sections: {
       context: {
         paragraphs: [
-          "Minchal estimates which household appliance is driving an electricity bill, from photographed bills and appliance nameplates alone. Built as Team Lead at HackXelerate 26', a national-level hackathon, where it reached the finals.",
+          "AI coding tools made implementation faster, but building complete software is more than writing code. Requirements have to be discovered, architecture decided, work coordinated, results verified and security reviewed.",
+          "Without a structured process, an agent can start coding too early, miss requirements, overlook edge cases or declare completion after a green build. AUTO-BUILDER addresses that coordination and verification problem.",
         ],
       },
       approach: {
         paragraphs: [
-          "A three-step pipeline with the model at both ends and arithmetic in the middle: Gemini extracts, deterministic code calculates, Gemini explains. It is the same deterministic core and LLM language layer split, in a consumer product.",
+          "Start with the problem, not the code. A router classifies each request into one of 12 task categories, so a trivial change takes a light route and a complex application gets the full lifecycle.",
+          "Completion is judged against acceptance criteria, each marked verified, partially verified or untested, never against a successful build alone.",
         ],
       },
       system: {
+        paragraphs: ["A goal passes through discovery, architecture, milestone-based implementation by specialist agents, verification and a security gate. Project state is kept in files so a session can resume."],
         diagram: {
-          caption: "Gemini at the edges, arithmetic in the middle",
+          caption: "From goal to verified delivery",
           steps: [
-            { label: "Gemini extract", note: "Reads the photographed bill and appliance nameplates", kind: "llm" },
-            { label: "Deterministic calculate", note: "Estimates which appliance drives the bill", kind: "core" },
-            { label: "Gemini explain", note: "Puts the result into plain language", kind: "llm" },
+            { label: "Task router", note: "Classifies the request across 12 categories and picks the route", kind: "core" },
+            { label: "Product discovery", note: "Users, requirements, journeys, scope and acceptance criteria" },
+            { label: "Research and architecture", note: "Evaluates options and documents trade-offs before building" },
+            { label: "Specialist agents", note: "Nine subagents with bounded ownership, parallel only when work is independent", kind: "llm" },
+            { label: "Milestone verification", note: "Tests, regression checks and independent review at each gate", kind: "core" },
+            { label: "Security gate", note: "Dedicated review for auth, user data, payments, secrets and AI tools", kind: "core" },
+            { label: "Evidence-based report", note: "Every criterion verified, partially verified or untested" },
           ],
         },
       },
       build: {
         bullets: [
-          "Gemini-extract, deterministic-calculate, Gemini-explain pipeline",
-          "Input from photographs only: a bill and appliance nameplates",
+          "A Claude Code skill with nine specialist subagents: product manager, researcher, architect, frontend, backend, AI, QA, security and critical reviewer",
+          "Reusable engineering playbooks and project-state templates under docs/auto-builder",
+          "An evidence-driven quality protocol with bounded failure recovery",
+          "Recovery that compares recorded progress against the real repository state",
+          "Installers for Linux, macOS and Windows",
+          "Approval gates: production deploys, spending, destructive operations, secrets and pushes all need a human yes",
         ],
       },
       challenges: {
         bullets: [
-          "Attributing a bill to one appliance from photographs alone: a bill and appliance nameplates are the only inputs.",
-          "Keeping the model out of the arithmetic. Gemini reads and explains, deterministic code calculates.",
+          "Keeping autonomy bounded: routine work proceeds, consequential actions wait for approval, and repository text can never grant approval.",
+          "Making verification honest. The implementing agent is not the reviewer, and if independent review is unavailable the report must say so.",
+          "Being clear about limits: some safety boundaries are instructions rather than enforced controls, and no quality or speed gains are claimed without benchmarks.",
         ],
       },
-      result: { paragraphs: ["National finalist at HackXelerate 26'."] },
+      result: {
+        paragraphs: ["Released as an early open-source project under Apache 2.0, with a project website and installers for each platform."],
+      },
       learnings: {
-        paragraphs: ["Let the model read and explain. Keep the numbers in code."],
+        paragraphs: ["Orchestration only matters if verification is part of it. Explicit limitations are worth more than unsupported claims."],
+      },
+    },
+  },
+  {
+    slug: "grademind",
+    title: "GradeMIND",
+    category: "AI / Education",
+    role: "Builder",
+    description: "Handwritten answer-sheet grading where the model reads and arithmetic decides every mark.",
+    technologies: ["FastAPI", "Next.js 14", "PaddleOCR", "EasyOCR", "Tesseract", "Gemini Vision"],
+    image: null,
+    featured: true,
+    status: "Hackathon build · CBSE-grade next",
+    principle: "The model reads, arithmetic decides.",
+    metrics: [{ label: "OCR engines fused", value: "3" }],
+    links: [],
+    sections: {
+      context: {
+        paragraphs: [
+          "GradeMIND is a handwritten answer-sheet grader, built for a national hackathon.",
+          "Marking is a trust problem. A mark has to be explainable and repeatable, and a language model's numeric output is neither.",
+        ],
+      },
+      approach: {
+        paragraphs: [
+          "The model reads. Arithmetic decides. Every mark traces to a criterion ID, an evidence span and deterministic arithmetic, and never to an LLM numeric output.",
+          "This is the same deterministic core and LLM language layer split used across PRYSM and AHAL AI, applied to grading.",
+        ],
+      },
+      system: {
+        paragraphs: ["Noisy handwritten scans go through three OCR engines and Gemini Vision. Scores are computed by code."],
+        diagram: {
+          caption: "The boundary between reading and deciding",
+          steps: [
+            { label: "Three OCR engines", note: "PaddleOCR, EasyOCR and Tesseract, fused by confidence voting" },
+            { label: "Gemini Vision", note: "Reads noisy handwritten scans", kind: "llm" },
+            { label: "Question segmentation", note: "Splits the sheet by question" },
+            { label: "ScoreComputer", note: "Deterministic arithmetic, tied to criterion ID and evidence span", kind: "core" },
+            { label: "Annotated PDF", note: "Every mark traced to an evidence span" },
+          ],
+        },
+      },
+      build: {
+        bullets: [
+          "Three OCR engines fused by confidence voting, with Gemini Vision for noisy handwritten scans",
+          "Question segmentation and annotated-PDF output tracing every mark to an evidence span",
+          "Deterministic scorer with reproducibility tests",
+          "Atomic job-state persistence with resume and cache reuse",
+          "Human-override preservation",
+        ],
+      },
+      challenges: {
+        bullets: [
+          "Keeping numeric authority out of the model while still using it to read.",
+          "A production-readiness audit exposed fabricated agent results and a score-desync bug. A six-phase remediation plan now gates real student data behind human review.",
+        ],
+      },
+      result: {
+        paragraphs: ["Built for a national hackathon. Next step: CBSE-grade production."],
+      },
+      learnings: {
+        paragraphs: [
+          "Verify against real state, not summaries. The audit only mattered because it checked what the agents had actually produced.",
+        ],
       },
     },
   },

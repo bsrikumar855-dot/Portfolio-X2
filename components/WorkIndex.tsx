@@ -70,17 +70,23 @@ export function WorkIndex({ items }: { items: IndexItem[] }) {
         <div className="wix__frame">
           {items.map((it, i) => (
             <div key={it.slug} className="wix__pv" data-active={active === i} inert>
-              <video
-                ref={(n) => void (vids.current[i] = n)}
-                muted
-                loop
-                playsInline
-                preload="none"
-                poster={it.poster}
-                tabIndex={-1}
-                disablePictureInPicture
-                disableRemotePlayback
-              />
+              {it.preview ? (
+                <video
+                  ref={(n) => void (vids.current[i] = n)}
+                  muted
+                  loop
+                  playsInline
+                  preload="none"
+                  poster={it.poster}
+                  tabIndex={-1}
+                  disablePictureInPicture
+                  disableRemotePlayback
+                />
+              ) : (
+                <div className="wix__nov">
+                  <span>{it.title}</span>
+                </div>
+              )}
             </div>
           ))}
         </div>

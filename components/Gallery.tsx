@@ -14,7 +14,13 @@ export function Gallery() {
           return (
             <li key={p.slug} className={`gal__card gal__card--${i % 5}`} data-reveal style={{ ["--d" as string]: i % 2 }}>
               <div className="gal__art" aria-hidden="true">
-                {v ? <LoopVideo src={v.preview} poster={v.posterSmall} /> : null}
+                {v ? (
+                  <LoopVideo src={v.preview} poster={v.posterSmall} />
+                ) : (
+                  <div className="wix__nov">
+                    <em>{p.principle}</em>
+                  </div>
+                )}
               </div>
               <div className="gal__body">
                 <h2 className="gal__title">

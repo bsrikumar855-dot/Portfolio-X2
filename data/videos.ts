@@ -30,9 +30,7 @@ const make = (slug: string, seconds: number): LaunchVideo => ({
 export const videos: Readonly<Record<string, LaunchVideo | undefined>> = {
   grademind: make("grademind", 23.84),
   prysm: make("prysm", 23.57),
-  "ahal-ai": make("ahal-ai", 23.57),
   driftcheck: make("driftcheck", 23.85),
-  minchal: make("minchal", 23.71),
 };
 
 export const getVideo = (slug: string): LaunchVideo | undefined => videos[slug];

@@ -30,14 +30,14 @@ export const capabilities: readonly Capability[] = [
     summary: "Language models with a hard boundary around them.",
     detail:
       "Decision logic stays deterministic and testable. The LLM handles reading and language. That split is treated as an architecture and trust requirement, not a preference.",
-    proof: "GradeMIND · PRYSM · AHAL AI",
+    proof: "GradeMIND · PRYSM · UNBLUFF",
   },
   {
     title: "Product Engineering",
     summary: "From spec to something people can use.",
     detail:
       "Spec-driven builds, tests that enforce the architecture, and claims verified against the real repository state instead of summaries.",
-    proof: "PRYSM · AHAL AI",
+    proof: "PRYSM · AUTO-BUILDER",
   },
   {
     title: "Interaction Design",
@@ -50,7 +50,7 @@ export const capabilities: readonly Capability[] = [
     title: "Rapid Prototyping",
     summary: "Working systems inside 24 hours.",
     detail:
-      "Hackathon-tested: Minchal took a national final at HackXelerate 26', and DriftCheck went from idea to a published npm package with 91 passing tests.",
-    proof: "DriftCheck · Minchal",
+      "Hackathon-tested: a photo-first electricity-bill tool took a national final at HackXelerate 26', and DriftCheck went from idea to a published npm package with 91 passing tests.",
+    proof: "DriftCheck · HackXelerate 26'",
   },
 ];

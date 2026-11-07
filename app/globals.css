@@ -2174,3 +2174,33 @@ html[data-curtain="hold"] .open__base {
 .case__lede {
   font-size: clamp(20px, 1.9vw, 28px);
 }
+
+/* Projects without a launch video yet: a typographic panel */
+.wix__nov {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  gap: 10px;
+  padding: clamp(18px, 2.4vw, 32px);
+  background:
+    radial-gradient(ellipse 70% 60% at 30% 30%, rgba(36, 78, 190, 0.45), transparent 70%),
+    repeating-linear-gradient(118deg, rgba(195, 211, 243, 0.07) 0 2px, transparent 2px 90px),
+    var(--panel);
+}
+.wix__nov span {
+  font-family: var(--f-display);
+  font-size: clamp(34px, 4.4vw, 68px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.wix__nov em {
+  max-width: 28ch;
+  color: var(--accent);
+  font-size: clamp(16px, 1.5vw, 22px);
+  line-height: 1.2;
+}
+.gal__art {
+  position: relative;
+}
