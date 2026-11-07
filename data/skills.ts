@@ -23,21 +23,21 @@ export const capabilities: readonly Capability[] = [
     summary: "Interfaces that feel considered at every state.",
     detail:
       "Next.js and React with TypeScript, composed from a small set of tokens and motion primitives. Motion carries meaning, and every screen holds up without it.",
-    proof: "GradeMIND · PRYSM",
+    proof: "UNBLUFF · PRYSM",
   },
   {
     title: "AI Products",
     summary: "Language models with a hard boundary around them.",
     detail:
       "Decision logic stays deterministic and testable. The LLM handles reading and language. That split is treated as an architecture and trust requirement, not a preference.",
-    proof: "GradeMIND · PRYSM · UNBLUFF",
+    proof: "UNBLUFF · PRYSM · DriftCheck",
   },
   {
     title: "Product Engineering",
     summary: "From spec to something people can use.",
     detail:
       "Spec-driven builds, tests that enforce the architecture, and claims verified against the real repository state instead of summaries.",
-    proof: "PRYSM · AUTO-BUILDER",
+    proof: "PRYSM · UNBLUFF",
   },
   {
     title: "Interaction Design",

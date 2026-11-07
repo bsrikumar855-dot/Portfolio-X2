@@ -2204,3 +2204,26 @@ html[data-curtain="hold"] .open__base {
 .gal__art {
   position: relative;
 }
+
+@media (min-width: 900px) {
+  .gal__card--2 {
+    grid-column: span 12;
+  }
+}
+@media (min-width: 900px) {
+  .gal__card--2 .gal__art {
+    aspect-ratio: 21 / 8;
+  }
+}
+
+/* Three projects: an even row of equal cards */
+@media (min-width: 900px) {
+  .gal__card--0, .gal__card--1 { grid-column: span 6; }
+  .gal__card--2 { grid-column: span 12; }
+  .gal__card--2 .gal__art { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 1180px) {
+  .gal__card--0, .gal__card--1, .gal__card--2 { grid-column: span 4; }
+}
+.gal__card { height: 100%; }
+.gal__art { flex: none; }

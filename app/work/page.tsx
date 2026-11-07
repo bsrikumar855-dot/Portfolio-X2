@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work" },
   openGraph: { title: "Selected Work | Shreekumar B", url: "/work", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Shreekumar B: Full-System Builder & AI Engineer" }] },
   description:
-    "Five projects by Shreekumar B: AI interview readiness, compliance, post-deploy verification, an autonomous engineering skill and AI exam grading.",
+    "Three projects by Shreekumar B: AI interview readiness, AI compliance and post-deploy verification.",
 };
 
 export default function WorkPage() {
@@ -18,7 +18,7 @@ export default function WorkPage() {
       <main id="main" className="projects">
         <header className="section projects__head">
           <h1 className="projects__h">Projects</h1>
-          <p className="projects__line">Five in depth, each with its own write-up. Then the lab and the tools behind them.</p>
+          <p className="projects__line">Three in depth, each with its own write-up. Then the lab and the tools behind them.</p>
         </header>
         <Gallery />
         <MoreBuilds />

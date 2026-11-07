@@ -18,8 +18,7 @@ export function About() {
         <div className="about__grid">
           <div className="about__text" data-reveal>
             <p>
-              <b>What I build:</b> products where AI meets interface: exam grading, AI compliance, engineering risk, developer tooling and
-              consumer energy.
+              <b>What I build:</b> products where AI meets interface: interview readiness, AI compliance and developer tooling.
             </p>
             <p>
               <b>What I care about:</b> deterministic trust boundaries. A hard line between decision logic and the LLM language layer, treated as
@@ -30,7 +29,7 @@ export function About() {
               instead of trusting summaries.
             </p>
             <p>
-              <b>Now:</b> taking GradeMIND toward CBSE-grade production, and PRYSM as a continuous compliance operating system.
+              <b>Now:</b> PRYSM as a continuous compliance operating system, and UNBLUFF toward cloud deployment.
             </p>
             <p>
               <b>Background:</b> {site.education.degree}, {site.education.school}, {site.education.city}. {site.role}.

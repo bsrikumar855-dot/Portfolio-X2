@@ -4,7 +4,7 @@ import { projects } from "@/data/projects";
 import { getVideo } from "@/data/videos";
 import { LoopVideo } from "./LoopVideo";
 
-/** /work, part one: the five projects as an uneven grid of cards. The title link covers the whole card. */
+/** /work, part one: the projects as an uneven grid of cards. The title link covers the whole card. */
 export function Gallery() {
   return (
     <section className="section gal" aria-label="Case studies">
