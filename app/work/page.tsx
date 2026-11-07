@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { ProjectList } from "@/components/projects/ProjectList";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { Contact } from "@/components/Contact";
+import { Gallery, MoreBuilds, Toolbox } from "@/components/Gallery";
 import { jsonLd, workList } from "@/lib/seo";
-import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Selected Work",
@@ -16,15 +15,16 @@ export default function WorkPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(workList) }} />
-      <PageHeader
-        index="02"
-        label="Selected Work"
-        title={["Selected", "Work"]}
-        intro="Five projects, one through-line: a deterministic core with an LLM language layer."
-      />
-      <div className="pb-24 md:pb-40">
-        <ProjectList items={projects} level="h2" />
-      </div>
+      <main id="main" className="projects">
+        <header className="section projects__head">
+          <h1 className="projects__h">Projects</h1>
+          <p className="projects__line">Five in depth, each with its own write-up. Then the lab and the tools behind them.</p>
+        </header>
+        <Gallery />
+        <MoreBuilds />
+        <Toolbox />
+      </main>
+      <Contact />
     </>
   );
 }

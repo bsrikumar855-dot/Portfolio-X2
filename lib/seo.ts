@@ -40,7 +40,7 @@ export const siteGraph = { "@context": "https://schema.org", "@graph": [person, 
 export const profilePage = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  url: abs("/about"),
+  url: abs("/"),
   name: `About ${site.name}`,
   mainEntity: { "@id": personId },
 } as const;

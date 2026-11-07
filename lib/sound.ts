@@ -284,3 +284,20 @@ export function click(): void {
   tap(c, { freq: 2800, gain: 0.05, dur: 0.014 });
   tone(c, 1500, { type: "sine", gain: 0.012, dur: 0.05, room: 0.1 });
 }
+
+/** Resume a suspended context from a user gesture (browsers hold audio until then). */
+export function unlockSound(): void {
+  if (ctx && ctx.state === "suspended") void ctx.resume();
+}
+
+/** Named events used by the page chrome, the curtain and the silk name. */
+export const sfx = {
+  click: () => click(),
+  hover: () => soft(2),
+  menuOpen: () => blip(4),
+  menuClose: () => blip(1),
+  swoosh: () => paper(),
+  chime: () => chime(),
+  ripple: (amp: number) => tick(Math.round(amp * 4)),
+  splash: () => detect(),
+};

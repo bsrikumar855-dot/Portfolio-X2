@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CaseStudy } from "@/components/case-study/CaseStudy";
+import { CaseStudy } from "@/components/CaseStudy";
+import { Contact } from "@/components/Contact";
 import { getProject, projects } from "@/data/projects";
 import { caseStudyGraph, jsonLd } from "@/lib/seo";
 
@@ -28,6 +29,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(caseStudyGraph(project)) }} />
       <CaseStudy project={project} />
+      <Contact />
     </>
   );
 }
