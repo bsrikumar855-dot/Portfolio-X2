@@ -14,6 +14,8 @@ export type LaunchVideo = {
   seconds: number;
   width: number;
   height: number;
+  /** False when the soundtrack is not the credited ende.app track. */
+  credited?: boolean;
 };
 
 const make = (slug: string, seconds: number): LaunchVideo => ({
@@ -29,6 +31,7 @@ const make = (slug: string, seconds: number): LaunchVideo => ({
 
 export const videos: Readonly<Record<string, LaunchVideo | undefined>> = {
   prysm: make("prysm", 23.57),
+  unbluff: { ...make("unbluff", 22.5), credited: false },
   driftcheck: make("driftcheck", 23.85),
 };
 

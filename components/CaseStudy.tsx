@@ -89,11 +89,13 @@ export function CaseStudy({ project }: { project: Project }) {
         {video ? (
           <div className="section case__hero">
             <ProjectVideo video={video} title={project.title} />
+            {video.credited !== false ? (
             <p className="case__credit">
               <a href={musicCredit.href} target="_blank" rel="noopener noreferrer">
                 {musicCredit.text}
               </a>
             </p>
+              ) : null}
           </div>
         ) : null}
 
