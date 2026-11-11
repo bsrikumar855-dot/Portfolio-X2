@@ -719,3 +719,38 @@ a.helmet-grid-item-w { display: block; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .hero-wordmark span, .wm-dark span { animation: none; opacity: 1; }
 }
+
+
+/* hero background: fluted-glass slats (WebGL, see js/hero-slats.js) */
+.hero-slats { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0; }
+.hero-slats.is-on { opacity: 1; }
+
+/* CSS-only version of the slats, used when WebGL is unavailable */
+.hero-slats--css { overflow: hidden; background: #14170e; }
+.hero-slats--css::before { content: ""; position: absolute; inset: -22%;
+  background:
+    radial-gradient(34% 30% at 22% 32%, rgba(210, 255, 0, .62), transparent 70%),
+    radial-gradient(32% 38% at 78% 72%, rgba(96, 176, 36, .7), transparent 70%),
+    radial-gradient(22% 24% at 62% 16%, rgba(255, 184, 56, .38), transparent 70%),
+    radial-gradient(26% 26% at 8% 86%, rgba(140, 220, 40, .45), transparent 70%);
+  filter: blur(26px); animation: slatsFlow 24s ease-in-out infinite alternate; }
+.hero-slats--css::after { content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(120deg, rgba(0, 0, 0, .55) 0, rgba(0, 0, 0, .12) 6px, rgba(255, 255, 255, .0) 26px, rgba(255, 255, 255, .07) 52px, rgba(0, 0, 0, .5) 58px, rgba(0, 0, 0, .55) 60px); }
+@keyframes slatsFlow {
+  from { transform: translate(-7%, 5%) scale(1.12) rotate(-2deg); }
+  to   { transform: translate(7%, -5%) scale(1) rotate(2deg); }
+}
+@media screen and (max-width: 991px) {
+  .hero-slats--css { background: #f4f4ed; }
+  .hero-slats--css::before { opacity: .55; }
+  .hero-slats--css::after { background: repeating-linear-gradient(120deg, rgba(40, 44, 32, .07) 0, rgba(40, 44, 32, .015) 6px, rgba(255, 255, 255, 0) 26px, rgba(255, 255, 255, .22) 46px, rgba(40, 44, 32, .07) 50px, rgba(40, 44, 32, .07) 52px); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-slats--css::before { animation: none; } }
+
+/* hover for the CSS version: a glow and brighter slat edges around the pointer */
+.hero-slats__lit { position: absolute; inset: 0; pointer-events: none; opacity: var(--hov, 0);
+  background:
+    radial-gradient(circle 240px at var(--px, 50%) var(--py, 50%), rgba(210, 255, 0, .5), transparent 70%),
+    repeating-linear-gradient(120deg, rgba(235, 255, 150, .8) 0, rgba(235, 255, 150, 0) 6px, rgba(0, 0, 0, 0) 56px, rgba(235, 255, 150, .5) 58px, rgba(235, 255, 150, 0) 62px);
+  -webkit-mask: radial-gradient(circle 300px at var(--px, 50%) var(--py, 50%), #000 0%, transparent 72%);
+  mask: radial-gradient(circle 300px at var(--px, 50%) var(--py, 50%), #000 0%, transparent 72%); }
