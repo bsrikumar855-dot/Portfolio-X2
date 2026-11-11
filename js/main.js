@@ -125,6 +125,7 @@
     bgEl.style.backgroundColor = rgb;
     document.documentElement.style.setProperty('--bg-now', rgb);
     curLum = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+    document.documentElement.style.setProperty('--bg-lum', curLum.toFixed(3));
     updateTheme(y);
     var atTop = y < 4;
     if (atTop !== lastTop) { lastTop = atTop; root.classList.toggle('lenis-top', atTop); }
