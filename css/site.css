@@ -728,11 +728,11 @@ a.helmet-grid-item-w { display: block; color: inherit; }
 .bg-slats--css { overflow: hidden; background: #14170e; }
 .bg-slats--css::before { content: ""; position: absolute; inset: -22%;
   background:
-    radial-gradient(34% 30% at 22% 32%, rgba(210, 255, 0, .62), transparent 70%),
-    radial-gradient(32% 38% at 78% 72%, rgba(96, 176, 36, .7), transparent 70%),
+    radial-gradient(22% 22% at 22% 32%, rgba(210, 255, 0, .6), transparent 70%),
+    radial-gradient(20% 26% at 78% 72%, rgba(96, 176, 36, .55), transparent 70%),
     radial-gradient(22% 24% at 62% 16%, rgba(255, 184, 56, .38), transparent 70%),
     radial-gradient(26% 26% at 8% 86%, rgba(140, 220, 40, .45), transparent 70%);
-  filter: blur(26px); animation: slatsFlow 24s ease-in-out infinite alternate; }
+  filter: blur(14px); animation: slatsFlow 24s ease-in-out infinite alternate; }
 .bg-slats--css::after { content: ""; position: absolute; inset: 0;
   background: repeating-linear-gradient(120deg, rgba(0, 0, 0, .55) 0, rgba(0, 0, 0, .12) 6px, rgba(255, 255, 255, .0) 26px, rgba(255, 255, 255, .07) 52px, rgba(0, 0, 0, .5) 58px, rgba(0, 0, 0, .55) 60px); }
 @keyframes slatsFlow {

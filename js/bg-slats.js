@@ -23,7 +23,9 @@
   try { gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }); } catch (e) { gl = null; }
 
   var smooth = function (a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-  var lum = function () { var v = parseFloat(root.style.getPropertyValue('--bg-lum')); return isNaN(v) ? (desk.matches ? 0 : 1) : v; };
+  var lum = function () { var v = parseFloat(root.style.getPropertyValue('--bg-lum')); return isNaN(v) ? (desk.matches ? 0.16 : 0.95) : v; };
+  /* 0 = pure dark palette, 1 = pure light palette; dark olive (~0.16) must read as fully dark */
+  var lightness = function () { return smooth(0.35, 0.7, lum()); };
 
   /* how strongly the background shows right now: hero strength, then ambient while the page is dark */
   function amount() {
@@ -44,7 +46,7 @@
     div.appendChild(lit);
     canvas.replaceWith(div);
     el = div;
-    function update() { var a = amount(); el.style.opacity = a.amt.toFixed(3); el.classList.toggle('is-light', lum() > 0.5); }
+    function update() { var a = amount(); el.style.opacity = a.amt.toFixed(3); el.classList.toggle('is-light', lightness() > 0.5); }
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();
@@ -83,7 +85,7 @@
     '  float ang = -.5236;',                                   /* slats lean 30 degrees */
     '  mat2 R = mat2(cos(ang), -sin(ang), sin(ang), cos(ang));',
     '  vec2 s = R * uv;',
-    '  float W = uRes.x / uRes.y < .8 ? .13 : .17;',           /* slat width, narrower on portrait screens */
+    '  float W = uRes.x / uRes.y < .8 ? .085 : .105;',          /* slat width, narrower on portrait screens */
     '  float id = floor(s.x / W), t = fract(s.x / W);',
     '  float lens = t - .5;',
     '  float jit = hash(vec2(id, 7.));',
@@ -94,27 +96,28 @@
     '  float spot = uHot * exp(-dot(uv - uPtr, uv - uPtr) * 7.);',
     /* refraction: each slat samples the liquid mirrored about its own centre, like fluted glass */
     '  vec2 sp = vec2((id + .5) * W - lens * W * (2.1 + hot * 1.5), s.y);',
-    '  vec2 w = (sp * R) * .78 + uMouse * .18;',               /* sp * R == transpose(R) * sp */
+    '  vec2 w = (sp * R) * 1.35 + uMouse * .18;',               /* sp * R == transpose(R) * sp */
     '  vec2 L = liquid(w + vec2(jit * .35, 0.), uTime);',
-    '  float d = pow(clamp(L.x * 1.9 - .42, 0., 1.), 1.5);',
+    '  float d = smoothstep(.30, .70, L.x);',                   /* hard threshold: distinct glowing streaks, no wide haze */
+    '  d *= mix(.4, 1., smoothstep(.08, .55, length(uv)));',      /* calmer behind the name */
     '  d = clamp(d + hot * .3 + spot * .16, 0., 1.);',
-    '  float edge = smoothstep(0., .07, t) * smoothstep(1., .93, t);',
-    '  float rim = (smoothstep(.05, 0., t) * .55 + smoothstep(.95, 1., t) * .2) * (1. + hot * 1.7);',
+    '  float edge = smoothstep(.0, .045, t) * smoothstep(1., .955, t);',
+    '  float rim = (smoothstep(.035, 0., t) * .7 + smoothstep(.965, 1., t) * .25) * (1. + hot * 1.7);',
     /* dark palette */
-    '  vec3 base = vec3(.075, .085, .058), olive = vec3(.26, .46, .10), lime = vec3(.84, 1., .0), amber = vec3(1., .72, .22);',
+    '  vec3 base = vec3(.05, .058, .04), olive = vec3(.16, .32, .06), lime = vec3(.84, 1., .0), amber = vec3(1., .72, .22);',
     '  vec3 c = mix(olive, lime, smoothstep(.25, .85, d));',
     '  c = mix(c, amber, smoothstep(.55, .95, L.y) * smoothstep(.45, .9, d) * .55);',
-    '  vec3 colD = mix(base, c, clamp(d * 1.25, 0., 1.) * edge * (.85 + .4 * jit));',
+    '  vec3 colD = mix(base, c, d * edge * (.9 + .3 * jit));',
     '  colD += rim * vec3(.75, 1., .55) * .30 * (.25 + d);',
-    '  colD *= .55 + .45 * smoothstep(.0, .85, length(uv));',   /* keep the middle calm for the name */
+    '  colD *= 1. - .4 * smoothstep(.55, 1.25, length(uv));',   /* soft dark edges */
     '  colD += spot * vec3(.55, .75, .08) * .16;',
     /* light palette */
     '  vec3 paper = vec3(.957, .957, .929), limeL = vec3(.84, 1., .2), oliveL = vec3(.55, .68, .25);',
     '  vec3 cl = mix(oliveL, limeL, smoothstep(.2, .8, d));',
-    '  vec3 colL = mix(paper, cl, clamp(d * 1.2, 0., 1.) * edge * .85);',
+    '  vec3 colL = mix(paper, cl, d * edge * .8);',
     '  colL -= (1. - edge) * .09; colL += rim * .08; colL -= hot * .03;',
     '  vec3 col = mix(colD, colL, uLum);',                      /* palette follows the page colour */
-    '  col += (hash(gl_FragCoord.xy + uTime) - .5) * .018;',    /* grain */
+    '  col += (hash(gl_FragCoord.xy + uTime) - .5) * .01;',    /* grain */
     '  vec3 start = mix(vec3(.157, .173, .125), vec3(.957, .957, .929), uLum);',
     '  gl_FragColor = vec4(mix(start, col, uIntro), 1.);',
     '}'
@@ -142,11 +145,10 @@
 
   var mx = 0, my = 0, tx = 0, ty = 0;                 /* slow parallax from the pointer */
   var px = 0, py = 0, gx = 0, gy = 0, hot = 0, hotTarget = 0;   /* smoothed pointer (shader units) and hover strength */
-  var t0 = performance.now(), introStart = t0, running = false, visible = true, ambient = false, skip = false, curLum = lum();
+  var t0 = performance.now(), introStart = t0, running = false, visible = true, ambient = false, skip = false, curLum = lightness();
 
   function size() {
-    var base = desk.matches ? 0.85 : 0.7;
-    var scale = Math.min(window.devicePixelRatio || 1, desk.matches ? 1.25 : 1) * base * (ambient ? 0.7 : 1);
+    var scale = Math.min(window.devicePixelRatio || 1, desk.matches ? 1.5 : 1) * (desk.matches ? 1 : 0.85) * (ambient ? 0.7 : 1);
     var w = Math.max(2, Math.round(canvas.clientWidth * scale)), h = Math.max(2, Math.round(canvas.clientHeight * scale));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
   }
@@ -154,7 +156,7 @@
     size();
     mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
     px += (gx - px) * 0.14; py += (gy - py) * 0.14; hot += (hotTarget - hot) * 0.07;
-    curLum += (lum() - curLum) * 0.25;
+    curLum += (lightness() - curLum) * 0.25;
     var intro = reduce ? 1 : Math.min(1, (now - introStart) / 1800);
     intro = intro * intro * (3 - 2 * intro);
     gl.uniform2f(U.uRes, canvas.width, canvas.height);
