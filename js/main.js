@@ -71,7 +71,7 @@
       stops = [[0, DARK], [hs, DARK], [he, WHITE]];
     } else {
       var ht = docTop(heroTrack);
-      stops = [[0, WHITE], [ht + vh * 0.2, WHITE], [ht + vh * 0.85, DARK], [hs, DARK], [he, WHITE]];
+      stops = [[0, WHITE], [ht + vh * 0.2, WHITE], [ht + vh * 0.85, DARK], [hs, DARK], [hs + (he - hs) * 0.7, DARK], [he, WHITE]];
     }
     themeZones = [
       [$('.is-otot-end'), 'light'],
@@ -121,7 +121,9 @@
     checkReveals(); checkHL(); checkOnce();
     var y = lenis ? lenis.scroll : window.pageYOffset;
     var c = bgAt(y);
-    bgEl.style.backgroundColor = 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')';
+    var rgb = 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')';
+    bgEl.style.backgroundColor = rgb;
+    document.documentElement.style.setProperty('--bg-now', rgb);
     curLum = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
     updateTheme(y);
     var atTop = y < 4;
