@@ -1,9 +1,5 @@
-node_modules
-.next
-next-env.d.ts
-*.tsbuildinfo
-
-.vercel
-
-# generated launch video (music licence must be checked before publishing)
-brag-output
+.DS_Store
+node_modules/
+.vercel/
+.claude/
+*.log

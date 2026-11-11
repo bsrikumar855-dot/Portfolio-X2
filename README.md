@@ -1,34 +1,40 @@
 # Shreekumar B — Portfolio
 
-Next.js (App Router) · TypeScript strict · Tailwind v4 · Framer Motion (components, page transition) · GSAP + ScrollTrigger (scroll).
+AI engineer and full-system builder, Coimbatore, India. A static, dependency-free portfolio: hand-written HTML, CSS and JavaScript, no build step.
+
+- **Home** (`index.html`): hero with résumé / email actions, a "proof" section (ranks, wins, how I work, stack, background), 16 projects, résumé, stack, contact.
+- **Project pages** (`projects/*.html`): case studies for every project, with real numbers where they exist (UNBLUFF, PRYSM, DriftCheck include launch videos).
+- **Résumé**: `assets/Shreekumar-B-Resume.pdf`.
+
+## Run locally
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run lint && npm run typecheck && npm run build
+python3 -m http.server 5757
+# open http://127.0.0.1:5757/
 ```
 
-## Content lives in `data/`
+## Edit content
 
-| File | What |
+| What | Where |
 | --- | --- |
-| `site.ts` | Identity, links, `email`, `portrait` (null = monogram), site URL |
-| `projects.ts` | The five Selected Work entries and every case-study section. Add or swap a project here only, the UI does not change |
-| `achievements.ts` | Selected Signals |
-| `skills.ts` | Stack columns and Capabilities |
-| `experiments.ts` | Lab |
-| `videos.ts` | Launch video per project (files in `public/videos`). Add a slug here after dropping `<slug>.mp4` and `<slug>.jpg` into `public/videos` |
+| Hero, proof cards, background, stack, footer | `index.html` |
+| Project list, summaries, case-study text, links | `tools/build_projects.py` (data at the top), then `python3 tools/build_projects.py` regenerates `projects/*.html` and the card links |
+| Project card art (illustrations) | `assets/img/ph-proj-N-base.svg` / `-hover.svg` |
+| Photos | `assets/img/me-*.jpg`, `portrait.jpg`, `linkedin-photo.jpg` |
+| Colours, fonts, spacing tokens | `css/site.css` (`:root`) |
+| Motion and behaviour | `js/main.js` |
 
-## Open TODOs (all visible on the site)
+After changing CSS or JS, bump the `?v=` number on the `<link>` / `<script>` tags so browsers fetch the new file.
 
-- `data/site.ts`: optional `portrait` file in `public/images`.
-- `data/projects.ts`: optional real screenshots (`image: "/projects/<file>"`; covers are shown until then), the GradeMIND hackathon outcome, project links (only PRYSM and DriftCheck have one), and `team` names where you want them shown.
-- `NEXT_PUBLIC_SITE_URL`: final domain (defaults to the existing portfolio URL).
+## Deploy
 
-## Motion
+It is plain static files, so any static host works. `vercel.json` tells Vercel to serve the repository root as-is (no framework, no build).
 
-Primitives in `components/motion/`, constants in `lib/motion/tokens.ts`. Only transform, opacity and clip-path animate. `prefers-reduced-motion` disables the preloader, cursor, page transition and parallax, and everything renders in its final state.
+The previous Next.js version of this portfolio is preserved in this repository's history on the `main` branch.
 
-## Launch videos
+## Credits and licences
 
-One 24-second launch video per project, made with the `/brag` skill (Hyperframes). Sources are in `brag-output/<slug>/composition` (git-ignored); the shipped files are `public/videos/<slug>.mp4` and `.jpg`. Music: "Happy Beats / Business Moves" by ende.app, CC BY 4.0, credited next to every video. They load only when play is pressed.
+- Layout and motion are inspired by the website of a Formula 1 driver. This project is not affiliated with it and contains none of its photography, logos or fonts.
+- Fonts: **Mona Sans** and **Playfair Display**, both SIL Open Font License 1.1 (see `assets/fonts/LICENSES.md`).
+- Scripts: [GSAP](https://gsap.com) and ScrollTrigger (GreenSock standard licence), [Lenis](https://github.com/darkroomengineering/lenis) (MIT).
+- Photos, signature and project text: © Shreekumar B.
