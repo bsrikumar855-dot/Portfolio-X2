@@ -580,8 +580,26 @@
     }, 180);
   });
 
+  /* masked name: the photo inside the letters follows the pointer (desktop) */
+  function initMaskedName() {
+    var targets = $$('.hero-wordmark, .wm-dark');
+    if (!targets.length || reduce) return;
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    function frame() {
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      targets.forEach(function (t) { t.style.setProperty('--mx', cx.toFixed(2)); t.style.setProperty('--my', cy.toFixed(2)); });
+      raf = (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.02) ? requestAnimationFrame(frame) : 0;
+    }
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      tx = (e.clientX / window.innerWidth - 0.5) * 36; ty = (e.clientY / window.innerHeight - 0.5) * 26;
+      if (!raf) raf = requestAnimationFrame(frame);
+    }, { passive: true });
+  }
+
   function boot() {
     lastW = window.innerWidth;
+    initMaskedName();
     initHero(); initHorizontal(); initProof(); initHelmets(); initScripts(); initCards(); initMarquees(); initHighlights();
     gsap.ticker.add(function (t) { tickMarquees(t); });
     buildStops(); onScroll();

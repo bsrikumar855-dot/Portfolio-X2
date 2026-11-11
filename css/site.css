@@ -677,3 +677,54 @@ a.helmet-grid-item-w { display: block; color: inherit; }
   .hero-cta.is-mob .hero-cta-row { width: 100%; pointer-events: auto; }
   .hero-cta.is-mob .hero-status { position: absolute; left: 20px; right: 20px; bottom: 62px; align-self: auto; margin: 0; pointer-events: auto; }
 }
+
+
+/* ======================= masked name =======================
+   The name is a "masked heading": a photograph shows through the letters, drifts slowly, follows the
+   pointer, and the two words reveal one after another. Desktop (dark page) uses a bright photo with a
+   lime tint; phone/tablet (light page) uses the dark cloud photo with an olive tint. */
+@property --drift-x { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --drift-y { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+.hero-wordmark span, .wm-dark span {
+  --mx: 0; --my: 0;
+  background-repeat: no-repeat;
+  background-size: 190% auto;
+  background-position: calc(50% + (var(--mx) + var(--drift-x)) * 1%) calc(50% + (var(--my) + var(--drift-y)) * 1%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: nameReveal 1.3s var(--cubic-default) both, nameDrift 16s ease-in-out 1.3s infinite alternate;
+  animation-delay: calc(.35s + var(--w, 0) * .14s), 1.6s;
+  will-change: transform, filter;
+}
+.hero-wordmark span:nth-child(1), .wm-dark span:nth-child(1) { --w: 0; }
+.hero-wordmark span:nth-child(2), .wm-dark span:nth-child(2) { --w: 1; }
+.hero-wordmark span:nth-child(2), .wm-dark span:nth-child(2) { animation-direction: normal, alternate-reverse; }
+
+/* dark page (desktop): bright photo, lime tint */
+.hero-wordmark span {
+  background-image: linear-gradient(120deg, rgba(210, 255, 0, .34), rgba(244, 244, 237, 0) 62%), linear-gradient(rgba(244, 244, 237, .34), rgba(244, 244, 237, .34)), url(../assets/img/me-window.jpg);
+}
+.hero-wordmark span:nth-child(2) { background-position: calc(18% + (var(--mx) + var(--drift-x)) * 1%) calc(40% + (var(--my) + var(--drift-y)) * 1%); }
+
+/* light page (phone/tablet): dark photo, olive tint so the letters stay strongly legible */
+.wm-dark span {
+  background-image: linear-gradient(120deg, rgba(210, 255, 0, .28), rgba(40, 44, 32, 0) 55%), linear-gradient(rgba(40, 44, 32, .62), rgba(40, 44, 32, .62)), url(../assets/img/me-silhouette.jpg);
+}
+.wm-dark span:nth-child(2) { background-position: calc(80% + (var(--mx) + var(--drift-x)) * 1%) calc(30% + (var(--my) + var(--drift-y)) * 1%); }
+
+@keyframes nameReveal {
+  from { opacity: 0; transform: translateY(.34em) scale(.9); filter: blur(14px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes nameDrift {
+  from { --drift-x: -9; --drift-y: -7; }
+  to   { --drift-x: 9;  --drift-y: 7; }
+}
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-wordmark span { -webkit-text-fill-color: currentColor; color: var(--color--white); }
+  .wm-dark span { -webkit-text-fill-color: currentColor; color: var(--color--dark-green); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-wordmark span, .wm-dark span { animation: none; opacity: 1; }
+}
