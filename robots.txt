@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shreekumarb.vercel.app/sitemap.xml

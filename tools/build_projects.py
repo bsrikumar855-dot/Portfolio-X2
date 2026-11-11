@@ -162,6 +162,7 @@ HEAD = '''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>{title} · Shreekumar B</title>
+<link rel="canonical" href="https://shreekumarb.vercel.app/projects/{slug}.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title} · Shreekumar B">
@@ -170,9 +171,9 @@ HEAD = '''<!DOCTYPE html>
 <meta name="theme-color" content="#282c20">
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 <link rel="preload" href="../assets/fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/design.css?v=17">
-<link rel="stylesheet" href="../css/site.css?v=17">
-<link rel="stylesheet" href="../css/project.css?v=17">
+<link rel="stylesheet" href="../css/design.css?v=19">
+<link rel="stylesheet" href="../css/site.css?v=19">
+<link rel="stylesheet" href="../css/project.css?v=19">
 </head>
 <body class="is-ready pj-page">
 <header class="nav" data-nav-wrap data-nav-theme="light">
@@ -225,7 +226,7 @@ def page(i, p):
     principle = f'<blockquote class="pj-principle">{E(p["principle"])}</blockquote>' if p.get('principle') else ''
     secs = ''.join(render_section(l, s) for l, s in p['sections'])
     nart = f'../assets/img/ph-proj-{(i + 1) % len(PROJECTS) + 1}-base.svg?v=2'
-    out = HEAD.format(title=E(p['title']), desc=E(p['summary']), resume=RESUME)
+    out = HEAD.format(slug=p['slug'],title=E(p['title']), desc=E(p['summary']), resume=RESUME)
     out += f'''<main class="pj-main">
 <section class="pj-hero">
   <a class="pj-back" href="../index.html#projects">← All projects</a>

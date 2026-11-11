@@ -118,7 +118,7 @@
   var lastTop = null;
   function onScroll() {
     if (!stops.length) return;
-    checkReveals();
+    checkReveals(); checkHL(); checkOnce();
     var y = lenis ? lenis.scroll : window.pageYOffset;
     var c = bgAt(y);
     bgEl.style.backgroundColor = 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')';
@@ -231,12 +231,34 @@
     if (!lines.length) gsap.set(words, { opacity: 1 });
   }
 
-  function initHighlights() {
-    hlEls.forEach(function (el) {
-      ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: function () { playHL(el); } });
+  // Position-based (not "enter" events): an element at or above the lower part of the screen plays its reveal;
+  // one that was jumped clean past is simply shown. Nothing can stay hidden.
+  var hlPending = [];
+  function checkHL() {
+    if (!hlPending.length) return;
+    var vh = window.innerHeight;
+    hlPending = hlPending.filter(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < 0 && (r.width || r.height)) { el._played = true; gsap.set(el._words, { opacity: 1 }); el.classList.remove('hl-on'); return false; }
+      if (r.top < vh * 0.92) { playHL(el); return false; }
+      return true;
     });
   }
+  function initHighlights() { hlPending = hlEls.slice(); checkHL(); }
 
+  // one-off animations (signatures etc.), same position-based rule; `instant` is true when the element was jumped past
+  var oncePending = [];
+  function onceInView(el, frac, fn) { if (el) oncePending.push({ el: el, frac: frac, fn: fn }); }
+  function checkOnce() {
+    if (!oncePending.length) return;
+    var vh = window.innerHeight;
+    oncePending = oncePending.filter(function (o) {
+      var r = o.el.getBoundingClientRect();
+      if (r.bottom < 0) { o.fn(true); return false; }
+      if (r.top < vh * o.frac) { o.fn(false); return false; }
+      return true;
+    });
+  }
 
   /* ------------------------------------------------------------------ signature (pen strokes + pen tip) */
   function makeSigDrawer(svg) {
@@ -410,14 +432,16 @@
     var footDraw = makeSigDrawer($('.footer-rive-w .sig-svg'));
     var collab = $('.home-collab-rive .collabs-svg');
     if (reduce) { if (collab) gsap.set(collab, { '--p': 1 }); if (footDraw) footDraw.set(1); return; }
-    if (collab) {
-      gsap.to(collab, { '--p': 1, duration: 2.2, ease: 'power2.inOut',
-        scrollTrigger: { trigger: collab, start: 'top 80%', once: true } });
-    }
+    onceInView(collab, 0.8, function (instant) {
+      if (instant) gsap.set(collab, { '--p': 1 });
+      else gsap.to(collab, { '--p': 1, duration: 2.2, ease: 'power2.inOut' });
+    });
     if (footDraw) {
       var fs = { p: 0 };
-      gsap.to(fs, { p: 1, duration: 3.2, ease: 'power1.inOut', delay: 0.2, onUpdate: function () { footDraw.set(fs.p); },
-        scrollTrigger: { trigger: '.footer-statement-w', start: 'top 85%', once: true } });
+      onceInView($('.footer-statement-w'), 0.85, function (instant) {
+        if (instant) { footDraw.set(1); return; }
+        gsap.to(fs, { p: 1, duration: 3.2, ease: 'power1.inOut', delay: 0.2, onUpdate: function () { footDraw.set(fs.p); } });
+      });
     }
   }
 
@@ -559,6 +583,7 @@
     initHero(); initHorizontal(); initProof(); initHelmets(); initScripts(); initCards(); initMarquees(); initHighlights();
     gsap.ticker.add(function (t) { tickMarquees(t); });
     buildStops(); onScroll();
+    setInterval(function () { checkReveals(); checkHL(); checkOnce(); }, 600);
     ScrollTrigger.addEventListener('refresh', function () { buildStops(); onScroll(); });
     ScrollTrigger.refresh();
     intro();
