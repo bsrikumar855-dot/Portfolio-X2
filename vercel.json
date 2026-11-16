@@ -3,6 +3,15 @@
   "buildCommand": null,
   "installCommand": null,
   "outputDirectory": ".",
+  "redirects": [
+    { "source": "/work", "destination": "/#projects", "permanent": true },
+    { "source": "/work/driftcheck", "destination": "/projects/driftcheck.html", "permanent": true },
+    { "source": "/work/grademind", "destination": "/projects/grademind.html", "permanent": true },
+    { "source": "/work/prysm", "destination": "/projects/prysm.html", "permanent": true },
+    { "source": "/work/minchal", "destination": "/#projects", "permanent": true },
+    { "source": "/experiments", "destination": "/#projects", "permanent": true },
+    { "source": "/contact", "destination": "/#contact", "permanent": true }
+  ],
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
   ]
