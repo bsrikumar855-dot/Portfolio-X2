@@ -301,7 +301,7 @@ def page(i, p):
 <a class="pj-next" href="{nxt['slug']}.html"><div><div class="text-eyebrow">Next project</div><div class="pj-next-t">{E(nxt['title'])}</div><div class="pj-next-s">{E(nxt['cat'])}</div></div><img src="{nart}" alt="" loading="lazy"></a>
 </main>
 {related_nav(p)}<footer class="pj-foot"><div>© 2026 <strong>Shreekumar B.</strong> Coimbatore, India.</div>
-<div class="pj-foot-l"><a href="mailto:{EMAIL}">Email</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a href="{GH}" target="_blank" rel="noopener">GitHub</a><a href="../{RESUME}" target="_blank" rel="noopener">Résumé</a></div></footer>
+<div class="pj-foot-l"><a href="../about.html">About</a><a href="mailto:{EMAIL}">Email</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a href="{GH}" target="_blank" rel="noopener">GitHub</a><a href="../{RESUME}" target="_blank" rel="noopener">Résumé</a></div></footer>
 <script>
 (function(){{var b=document.getElementById('pjplay'),v=document.getElementById('pjv');if(!b||!v)return;
 b.addEventListener('click',function(){{v.pause();v.removeAttribute('loop');v.muted=false;v.controls=true;v.poster=b.dataset.poster;v.src=b.dataset.full;v.load();v.play().catch(function(){{}});b.remove();}});}})();
