@@ -4,13 +4,16 @@
 Run from the site root:  python3 tools/build_projects.py
 All content below comes from the author's own repositories and READMEs.
 """
-import html, os, re
+import html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GH = 'https://github.com/bsrikumar855-dot'
 EMAIL = 'bsrikumar855@gmail.com'
 LINKEDIN = 'https://linkedin.com/in/shreekumar-b-103922381'
 RESUME = 'assets/Shreekumar-B-Resume.pdf'
+SITE = 'https://shreekumarb.vercel.app'
+OG_IMAGE = SITE + '/assets/img/og.png'   # built by tools/make_og_image.py
+AUTHOR = {'@type': 'Person', 'name': 'Shreekumar B', 'url': SITE + '/'}
 
 E = html.escape
 
@@ -156,6 +159,29 @@ PROJECTS = [
 ]
 ORDER = [p['slug'] for p in PROJECTS]
 
+# Hand-picked "related projects" shown at the bottom of every page (real internal links).
+RELATED = {
+    'unbluff': ['grademind', 'drishta', 'prysm'],
+    'prysm': ['prysm-engine', 'unbluff', 'driftcheck'],
+    'driftcheck': ['prysm-engine', 'auto-builder', 'buy-or-wait'],
+    'buy-or-wait': ['beforecook', 'auto-builder', 'unbluff'],
+    'aquaverse': ['vayu', 'drishta', 'ahal-ai'],
+    'vayu': ['aquaverse', 'prysm', 'ahal-ai'],
+    'prysm-engine': ['prysm', 'secure-support-rag', 'driftcheck'],
+    'auto-builder': ['driftcheck', 'buy-or-wait', 'beforecook'],
+    'grademind': ['unbluff', 'drishta', 'ahal-ai'],
+    'beforecook': ['buy-or-wait', 'auto-builder', 'prysm-engine'],
+    'secure-support-rag': ['prysm-engine', 'prysm', 'ahal-ai'],
+    'drishta': ['unbluff', 'grademind', 'aquaverse'],
+    'ahal-ai': ['auto-builder', 'secure-support-rag', 'driftcheck'],
+    'vidiyal': ['crowdera-ngo', 'frame-in-goa', 'unbluff'],
+    'frame-in-goa': ['vidiyal', 'crowdera-ngo', 'auto-builder'],
+    'crowdera-ngo': ['vidiyal', 'frame-in-goa', 'drishta'],
+}
+assert set(RELATED) == set(ORDER), 'RELATED must cover every project'
+assert all(len(v) == 3 and k not in v and set(v) <= set(ORDER) for k, v in RELATED.items()), 'bad RELATED entry'
+BY_SLUG = {p['slug']: p for p in PROJECTS}
+
 # ----------------------------------------------------------------------------- page building
 HEAD = '''<!DOCTYPE html>
 <html lang="en">
@@ -168,12 +194,20 @@ HEAD = '''<!DOCTYPE html>
 <meta property="og:title" content="{title} · Shreekumar B">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="article">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{og_image}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title} · Shreekumar B">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{og_image}">
 <meta name="theme-color" content="#282c20">
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 <link rel="preload" href="../assets/fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/design.css?v=19">
 <link rel="stylesheet" href="../css/site.css?v=19">
 <link rel="stylesheet" href="../css/project.css?v=19">
+<script type="application/ld+json">{jsonld_work}</script>
+<script type="application/ld+json">{jsonld_crumbs}</script>
 </head>
 <body class="is-ready pj-page">
 <header class="nav" data-nav-wrap data-nav-theme="light">
@@ -202,6 +236,27 @@ def render_section(label, s):
         body += '</ol><div class="pj-legend"><span><i class="k-core"></i>Deterministic code</span><span><i class="k-llm"></i>Language model</span></div></div>'
     return f'<section class="pj-sec"><div class="pj-sec-k text-eyebrow">{E(label)}</div><div class="pj-sec-b">{body}</div></section>'
 
+def jsonld(obj):
+    # '</' is escaped so the payload can never close the <script> element
+    return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
+def structured_data(p):
+    url = f'{SITE}/projects/{p["slug"]}.html'
+    has_repo = any('github.com' in href for _, href in p['links'])
+    work = {'@context': 'https://schema.org', '@type': 'SoftwareSourceCode' if has_repo else 'CreativeWork',
+            'name': p['title'], 'description': p['summary'], 'url': url, 'mainEntityOfPage': url,
+            'author': AUTHOR, 'keywords': ', '.join(p['tech'])}
+    crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Projects', 'item': SITE + '/#projects'},
+        {'@type': 'ListItem', 'position': 3, 'name': p['title'], 'item': url}]}
+    return jsonld(work), jsonld(crumbs)
+
+def related_nav(p):
+    links = ''.join(f'<a href="{BY_SLUG[s]["slug"]}.html">{E(BY_SLUG[s]["title"])}</a>' for s in RELATED[p['slug']])
+    return (f'<nav class="pj-foot" aria-label="Related projects"><div><a href="../index.html#projects">← All projects</a></div>'
+            f'<div class="pj-foot-l">{links}</div></nav>\n')
+
 def page(i, p):
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
     art = f'../assets/img/ph-proj-{i + 1}-hover.svg?v=2'
@@ -226,7 +281,9 @@ def page(i, p):
     principle = f'<blockquote class="pj-principle">{E(p["principle"])}</blockquote>' if p.get('principle') else ''
     secs = ''.join(render_section(l, s) for l, s in p['sections'])
     nart = f'../assets/img/ph-proj-{(i + 1) % len(PROJECTS) + 1}-base.svg?v=2'
-    out = HEAD.format(slug=p['slug'],title=E(p['title']), desc=E(p['summary']), resume=RESUME)
+    work_ld, crumbs_ld = structured_data(p)
+    out = HEAD.format(slug=p['slug'], title=E(p['title']), desc=E(p['summary']), resume=RESUME,
+                      url=f'{SITE}/projects/{p["slug"]}.html', og_image=OG_IMAGE, jsonld_work=work_ld, jsonld_crumbs=crumbs_ld)
     out += f'''<main class="pj-main">
 <section class="pj-hero">
   <a class="pj-back" href="../index.html#projects">← All projects</a>
@@ -243,7 +300,7 @@ def page(i, p):
 <div class="pj-body">{secs}</div>
 <a class="pj-next" href="{nxt['slug']}.html"><div><div class="text-eyebrow">Next project</div><div class="pj-next-t">{E(nxt['title'])}</div><div class="pj-next-s">{E(nxt['cat'])}</div></div><img src="{nart}" alt="" loading="lazy"></a>
 </main>
-<footer class="pj-foot"><div>© 2026 <strong>Shreekumar B.</strong> Coimbatore, India.</div>
+{related_nav(p)}<footer class="pj-foot"><div>© 2026 <strong>Shreekumar B.</strong> Coimbatore, India.</div>
 <div class="pj-foot-l"><a href="mailto:{EMAIL}">Email</a><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a href="{GH}" target="_blank" rel="noopener">GitHub</a><a href="../{RESUME}" target="_blank" rel="noopener">Résumé</a></div></footer>
 <script>
 (function(){{var b=document.getElementById('pjplay'),v=document.getElementById('pjv');if(!b||!v)return;
@@ -256,18 +313,18 @@ b.addEventListener('click',function(){{v.pause();v.removeAttribute('loop');v.mut
 
 os.makedirs(os.path.join(ROOT, 'projects'), exist_ok=True)
 for i, p in enumerate(PROJECTS):
-    open(os.path.join(ROOT, 'projects', p['slug'] + '.html'), 'w').write(page(i, p))
+    open(os.path.join(ROOT, 'projects', p['slug'] + '.html'), 'w', encoding='utf-8', newline=chr(10)).write(page(i, p))
 print('wrote', len(PROJECTS), 'project pages')
 
 # ----------------------------------------------------------------------------- wire the home page
 idx = os.path.join(ROOT, 'index.html')
-h = open(idx).read()
+h = open(idx, encoding='utf-8').read()
 cards = list(re.finditer(r'<a class="helmet-grid-item-w" href="[^"]*"[^>]*>', h))
 assert len(cards) == 16, len(cards)
 for m, p in zip(reversed(cards), reversed(PROJECTS)):
     tag = m.group(0)
-    new = re.sub(r'href="[^"]*"', f'href="projects/{p["slug"]}.html"', tag, 1)
+    new = re.sub(r'href="[^"]*"', f'href="projects/{p["slug"]}.html"', tag, count=1)
     new = new.replace(' target="_blank"', '').replace(' rel="noopener"', '')
     h = h[:m.start()] + new + h[m.end():]
-open(idx, 'w').write(h)
+open(idx, 'w', encoding='utf-8', newline=chr(10)).write(h)
 print('index.html: 16 cards now open the in-site project pages')

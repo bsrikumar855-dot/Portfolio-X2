@@ -9,12 +9,20 @@
 <meta property="og:title" content="DriftCheck · Shreekumar B">
 <meta property="og:description" content="An open-source CLI that verifies a live deployment actually works, catching failures a green build hides.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://shreekumarb.vercel.app/projects/driftcheck.html">
+<meta property="og:image" content="https://shreekumarb.vercel.app/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DriftCheck · Shreekumar B">
+<meta name="twitter:description" content="An open-source CLI that verifies a live deployment actually works, catching failures a green build hides.">
+<meta name="twitter:image" content="https://shreekumarb.vercel.app/assets/img/og.png">
 <meta name="theme-color" content="#282c20">
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 <link rel="preload" href="../assets/fonts/MonaSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/design.css?v=19">
 <link rel="stylesheet" href="../css/site.css?v=19">
 <link rel="stylesheet" href="../css/project.css?v=19">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"DriftCheck","description":"An open-source CLI that verifies a live deployment actually works, catching failures a green build hides.","url":"https://shreekumarb.vercel.app/projects/driftcheck.html","mainEntityOfPage":"https://shreekumarb.vercel.app/projects/driftcheck.html","author":{"@type":"Person","name":"Shreekumar B","url":"https://shreekumarb.vercel.app/"},"keywords":"TypeScript, Node.js, npm, GitHub Actions"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://shreekumarb.vercel.app/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://shreekumarb.vercel.app/#projects"},{"@type":"ListItem","position":3,"name":"DriftCheck","item":"https://shreekumarb.vercel.app/projects/driftcheck.html"}]}</script>
 </head>
 <body class="is-ready pj-page">
 <header class="nav" data-nav-wrap data-nav-theme="light">
@@ -42,6 +50,7 @@
 <div class="pj-body"><section class="pj-sec"><div class="pj-sec-k text-eyebrow">Context</div><div class="pj-sec-b"><p>A green build does not mean a working deployment. DriftCheck is an open-source CLI for post-deploy verification: it checks that the live deployment actually works.</p></div></section><section class="pj-sec"><div class="pj-sec-k text-eyebrow">Approach</div><div class="pj-sec-b"><p>Test the thing users reach, not the thing CI built. DriftCheck runs against the deployed site and is itself tested against a deliberately broken one.</p></div></section><section class="pj-sec"><div class="pj-sec-k text-eyebrow">System</div><div class="pj-sec-b"><div class="pj-diagram"><div class="pj-dcap">What a green build can hide</div><ol><li class=""><div class="pj-dname">Green build</div><div class="pj-dnote">CI passes</div></li><li class=""><div class="pj-dname">Live deployment</div><div class="pj-dnote">Can still be broken</div></li><li class="core"><div class="pj-dname">DriftCheck<em class="k-core">Code</em></div><div class="pj-dnote">Verifies the live deployment actually works</div></li></ol><div class="pj-legend"><span><i class="k-core"></i>Deterministic code</span><span><i class="k-llm"></i>Language model</span></div></div></div></section><section class="pj-sec"><div class="pj-sec-k text-eyebrow">Build</div><div class="pj-sec-b"><ul><li>Published to npm as @shreekumar007/driftcheck</li><li>TypeScript and Node.js CLI</li><li>CI on GitHub Actions</li><li>A deliberately broken Vercel fixture used as a negative test</li><li>91 passing tests</li></ul></div></section><section class="pj-sec"><div class="pj-sec-k text-eyebrow">Challenges</div><div class="pj-sec-b"><ul><li>Proving the tool fails when it should: the broken Vercel fixture exists so the negative case is tested, not assumed.</li></ul></div></section><section class="pj-sec"><div class="pj-sec-k text-eyebrow">Result</div><div class="pj-sec-b"><p>Published on npm with CI and 91 passing tests.</p></div></section><section class="pj-sec"><div class="pj-sec-k text-eyebrow">Learnings</div><div class="pj-sec-b"><p>A verifier needs a negative test. Without a known-broken target, a pass means nothing.</p></div></section></div>
 <a class="pj-next" href="buy-or-wait.html"><div><div class="text-eyebrow">Next project</div><div class="pj-next-t">Buy or Wait?</div><div class="pj-next-s">Agent / Claude Code</div></div><img src="../assets/img/ph-proj-4-base.svg?v=2" alt="" loading="lazy"></a>
 </main>
+<nav class="pj-foot" aria-label="Related projects"><div><a href="../index.html#projects">← All projects</a></div><div class="pj-foot-l"><a href="prysm-engine.html">PRYSM Engine</a><a href="auto-builder.html">AUTO-BUILDER</a><a href="buy-or-wait.html">Buy or Wait?</a></div></nav>
 <footer class="pj-foot"><div>© 2026 <strong>Shreekumar B.</strong> Coimbatore, India.</div>
 <div class="pj-foot-l"><a href="mailto:bsrikumar855@gmail.com">Email</a><a href="https://linkedin.com/in/shreekumar-b-103922381" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/bsrikumar855-dot" target="_blank" rel="noopener">GitHub</a><a href="../assets/Shreekumar-B-Resume.pdf" target="_blank" rel="noopener">Résumé</a></div></footer>
 <script>
