@@ -13,7 +13,7 @@ export function GET() {
     "## Main pages",
     "",
     `- [About Shreekumar B](${SITE_URL}/about.html): who he is, what he builds, selected projects, education and links, with an FAQ`,
-    `- [Home](${SITE_URL}/): portfolio overview, featured projects, skills, wins, stack and an FAQ`,
+    `- [Home](${SITE_URL}/): portfolio overview, featured projects, skills, wins, stack, education and certifications`,
     "",
     "## Projects",
     "",
