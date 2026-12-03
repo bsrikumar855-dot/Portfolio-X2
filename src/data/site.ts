@@ -1,0 +1,192 @@
+import { Icons } from "@/components/icons";
+import { FileText, FolderGit2, HomeIcon, UserRound } from "lucide-react";
+import { PROJECTS } from "@/data/projects";
+
+// Every fact below comes from the previous site (index.html, projects/*.html) or the résumé PDF.
+export const SITE_URL = "https://shreekumarb.vercel.app";
+export const OG_IMAGE = `${SITE_URL}/assets/img/og.png`;
+export const PROFILE_IMAGE = `${SITE_URL}/assets/img/profile.png`;
+export const RESUME = "/assets/Shreekumar-B-Resume.pdf";
+
+export const SOCIAL = {
+  github: "https://github.com/bsrikumar855-dot",
+  linkedin: "https://linkedin.com/in/shreekumar-b-103922381",
+  npm: "https://www.npmjs.com/package/@shreekumar007/driftcheck",
+  email: "mailto:bsrikumar855@gmail.com",
+};
+
+export const IDENTITY =
+  "Shreekumar B is an AI engineer and full-system builder based in Coimbatore, India, studying B.Tech Artificial Intelligence & Data Science at Sri Shakthi Institute of Engineering and Technology.";
+
+export const DATA = {
+  name: "Shreekumar B",
+  firstName: "Shreekumar",
+  initials: "SB",
+  location: "Coimbatore, India",
+  roles: ["AI Engineer", "Full-System Builder"],
+  description:
+    "AI engineer and full-system builder in Coimbatore. I ship the model, the backend and the interface as one system, and keep the LLM out of the decisions that have to be right.",
+  about: [
+    "I build products where AI meets interface: interview readiness, AI compliance and developer tooling.",
+    "What I care about is deterministic trust boundaries: a hard line between decision logic and the LLM language layer, treated as an architecture and safety requirement.",
+    "I work spec-driven and test-enforced, and I verify what agents and collaborators report against the real repository state instead of trusting summaries.",
+    "Right now: PRYSM as a continuous compliance operating system, and UNBLUFF toward cloud deployment.",
+  ],
+  avatarUrl: "/assets/img/profile.png",
+  navbar: [
+    { href: "/", icon: HomeIcon, label: "Home" },
+    { href: "/#projects", icon: FolderGit2, label: "Projects" },
+    { href: "/about.html", icon: UserRound, label: "About" },
+    { href: RESUME, icon: FileText, label: "Résumé" },
+  ],
+  social: {
+    GitHub: { url: SOCIAL.github, icon: Icons.github },
+    LinkedIn: { url: SOCIAL.linkedin, icon: Icons.linkedin },
+    Email: { url: SOCIAL.email, icon: Icons.email },
+  },
+  education: [
+    {
+      school: "Sri Shakthi Institute of Engineering and Technology",
+      degree: "B.Tech in Artificial Intelligence & Data Science",
+      place: "Coimbatore, India",
+      start: "",
+      end: "Expected 2029",
+    },
+  ],
+  // TODO(shreekumar): the résumé lists no employer or internship, so there is no Work Experience section.
+  achievements: [
+    {
+      title: "HackerRank Orchestrate",
+      win: "Global rank #51",
+      description:
+        "Score 70.7/100 with Buy or Wait?, an AI financial-affordability agent built with Claude Code. An earlier round ranked #209.",
+      href: "/projects/buy-or-wait.html",
+    },
+    {
+      title: "Crowdera UI/UX Hackathon",
+      win: "Winner",
+      description: "For Vidiyal, a donation and crisis-response platform.",
+      href: "/projects/vidiyal.html",
+    },
+    {
+      title: "HackXelerate 26'",
+      win: "National finalist",
+      description:
+        "National-level hackathon. Team Lead for Minchal, a photo-first electricity bill attribution tool.",
+      // TODO(shreekumar): Minchal has no project page; add one before linking it.
+    },
+    {
+      title: "ISRO Bharat Antariksh Hackathon 2026",
+      win: "Submission",
+      description:
+        "PS-3, surface AQI and HCHO hotspot identification, as Team Ragnarok. A submission, not a win.",
+      href: "/projects/vayu.html",
+    },
+  ],
+  skills: {
+    row1: [
+      "Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Python", "FastAPI",
+      "Node.js", "Fastify", "Express", "PostgreSQL", "Supabase", "MongoDB", "SQLite",
+    ],
+    row2: [
+      "LLMs", "RAG", "OCR", "YOLO", "Agentic systems", "Gemini API", "Claude Code",
+      "ChromaDB", "Firestore", "Git", "GitHub Actions", "npm", "Figma", "Cloud Run",
+    ],
+  },
+} as const;
+
+/** Projects shown on the home page, in this order. Every project keeps its own page and sitemap entry. */
+export const FEATURED = ["prysm-engine", "unbluff", "grademind", "bhoomi"] as const;
+
+export type Skillset = {
+  slug: string;
+  name: string;
+  tagline: string;
+  /** One or two sentences: what it is and the problem it solves. */
+  what: string;
+  stepsTitle: string;
+  steps: { name: string; note: string }[];
+  proof: { value: string; label: string }[];
+  limit: string;
+  tags: string[];
+  links: { label: string; href: string }[];
+};
+
+// Facts below come from each skill's own README (AUTO-BUILDER and NO-SHORTCUTS repositories).
+export const SKILLSETS: Skillset[] = [
+  {
+    slug: "auto-builder",
+    name: "AUTO-BUILDER",
+    tagline: "From idea to verified software.",
+    what: "An open-source Claude Code skill with nine specialist subagents. Agents often code too early and call it done once the build passes; this gives them an engineering process with verification at every milestone.",
+    stepsTitle: "How it works",
+    steps: [
+      { name: "Route", note: "12 task types; small changes take a light path" },
+      { name: "Discover", note: "users, scope, acceptance criteria, risks" },
+      { name: "Design", note: "research options, document the architecture" },
+      { name: "Plan", note: "milestones with owners and verification commands" },
+      { name: "Delegate", note: "only the specialists needed, in parallel when independent" },
+      { name: "Verify", note: "tests, independent review, security gate" },
+      { name: "Deliver", note: "evidence report; state saved so work can resume" },
+    ],
+    proof: [
+      { value: "9", label: "specialist agents" },
+      { value: "12", label: "task types" },
+      { value: "Apache-2.0", label: "early release" },
+    ],
+    limit: "No claim of a specific quality or speed gain; that needs benchmarks. You approve consequential decisions.",
+    tags: ["Claude Code", "Subagents", "Milestones"],
+    links: [
+      { label: "Website", href: "https://bsrikumar855-dot.github.io/ClaudeCODE-Autonomous-skills/" },
+      { label: "GitHub", href: "https://github.com/bsrikumar855-dot/ClaudeCODE-Autonomous-skills" },
+    ],
+  },
+  {
+    slug: "no-shortcuts",
+    name: "no-shortcuts",
+    tagline: "Stop AI coding agents from taking the easy way out.",
+    what: "A Claude Code plugin that blocks the cheapest route to green: editing the failing test, mocking the thing under test, hardcoding the expected value, or inventing fallback data. Instructions alone can be ignored, so it enforces them in four layers.",
+    stepsTitle: "Four layers",
+    steps: [
+      { name: "Skill", note: "writes down the easy vs production approach; evidence before \"done\"" },
+      { name: "Guard hook", note: "asks before test or CI edits; blocks --no-verify" },
+      { name: "Stop hook", note: "audits every change before the agent can finish" },
+      { name: "CI gate", note: "same audit on every pull request, out of the agent's reach" },
+    ],
+    proof: [
+      { value: "4/8 → 0/8", label: "unapproved test edits, without vs with" },
+      { value: "4 of 4", label: "reference cheats caught" },
+      { value: "77", label: "tests" },
+    ],
+    limit: "A pattern-based gate, not a proof. The benchmark is a small sample on one model, so read it as directional.",
+    tags: ["Claude Code", "Hooks", "GitHub Action"],
+    links: [{ label: "GitHub", href: "https://github.com/bsrikumar855-dot/NO-SHORTCUTS" }],
+  },
+];
+
+export const FAQ = [
+  {
+    q: "Who is Shreekumar B?",
+    a: "Shreekumar B is an AI engineer and full-system builder based in Coimbatore, India. He ships the model, the backend and the interface as one system, and keeps the LLM out of the decisions that have to be right.",
+  },
+  {
+    q: "Where is Shreekumar B based?",
+    a: "Shreekumar B is based in Coimbatore, India. He is studying B.Tech in Artificial Intelligence & Data Science (expected 2029) at Sri Shakthi Institute of Engineering and Technology.",
+  },
+  {
+    q: "What has Shreekumar B built?",
+    a: `Shreekumar B has built ${PROJECTS.length} projects across AI compliance, developer tooling, interview readiness and agriculture. Featured are PRYSM Engine, a runtime policy gate for AI agent tool calls, UNBLUFF, a mock placement interviewer, GradeMIND, examiner-assisted grading, and Bhoomi, a voice-first Marathi crop-health AI for paddy farmers. He also published DriftCheck, a CLI on npm.`,
+  },
+  {
+    q: "What is DriftCheck?",
+    a: "DriftCheck is an open-source CLI, published on npm as @shreekumar007/driftcheck, that verifies a live deployment actually works. It catches failures that a green build hides, and ships with CI on GitHub Actions and 91 passing tests.",
+  },
+  {
+    q: "What is PRYSM?",
+    a: "PRYSM is a continuous AI compliance operating system: an LLM gateway with a tamper-evident evidence trail. It turns AI regulations into versioned controls and enforces them inline, and an LLM finding never closes a control without human confirmation.",
+  },
+  {
+    q: "What has Shreekumar B won?",
+    a: "Shreekumar B holds global rank #51 in HackerRank Orchestrate (score 70.7/100) and won the Crowdera UI/UX Hackathon with Vidiyal. He was also a finalist at HackXelerate 26', a national-level hackathon, as Team Lead for Minchal.",
+  },
+];

@@ -1,0 +1,115 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
+import BlurFade from "@/components/magicui/blur-fade";
+import { Faq } from "@/components/sections/faq";
+import { Badge } from "@/components/ui/badge";
+import { getProject, projectHref } from "@/data/projects";
+import { DATA, FEATURED, IDENTITY, OG_IMAGE, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
+import { breadcrumbLd, faqLd, personLd } from "@/lib/seo";
+
+const TITLE = "About Shreekumar B — AI Engineer & Full-System Builder, Coimbatore";
+const URL = `${SITE_URL}/about.html`;
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: IDENTITY,
+  alternates: { canonical: URL },
+  openGraph: { title: TITLE, description: IDENTITY, url: URL, type: "profile", images: [{ url: OG_IMAGE, width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: IDENTITY, images: [OG_IMAGE] },
+};
+
+export default function AboutPage() {
+  const featured = FEATURED.map((s) => getProject(s)!);
+  return (
+    <main className="mx-auto flex max-w-3xl flex-col gap-16">
+      <JsonLd data={personLd(URL)} />
+      <JsonLd data={breadcrumbLd([{ name: "Home", url: SITE_URL + "/" }, { name: "About", url: URL }])} />
+      <JsonLd data={faqLd()} />
+
+      <header className="flex flex-col gap-6">
+        <BlurFade inView={false}>
+          <Badge variant="outline" className="border-brand/40 text-brand">About</Badge>
+        </BlurFade>
+        <BlurFade inView={false} delay={0.08} duration={0.8}>
+          <h1 className="text-5xl font-bold tracking-tighter sm:text-7xl">
+            Shreekumar <span className="font-serif font-normal italic text-brand">B</span>
+          </h1>
+        </BlurFade>
+        <BlurFade inView={false} delay={0.16}>
+          <p className="text-pretty text-xl/relaxed text-muted-foreground sm:text-2xl/relaxed">{IDENTITY}</p>
+        </BlurFade>
+      </header>
+
+      <section className="flex flex-col gap-4">
+        <BlurFade><h2 className="text-xs font-medium uppercase tracking-widest text-brand">What I build</h2></BlurFade>
+        {DATA.about.map((t) => (
+          <BlurFade key={t}><p className="text-pretty text-lg/relaxed text-muted-foreground">{t}</p></BlurFade>
+        ))}
+      </section>
+
+      <section className="flex flex-col gap-5">
+        <BlurFade><h2 className="text-xs font-medium uppercase tracking-widest text-brand">Selected projects</h2></BlurFade>
+        <ul className="flex flex-col gap-4">
+          {featured.map((p) => (
+            <li key={p.slug}>
+              <BlurFade>
+                <Link href={projectHref(p.slug)} className="font-semibold underline-offset-4 hover:text-brand hover:underline">{p.title}</Link>
+                <span className="text-muted-foreground">: {p.summary}</span>
+              </BlurFade>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <Link href="/#projects" className="text-sm font-medium text-brand underline-offset-4 hover:underline">See the featured projects on the home page</Link>
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-5">
+        <BlurFade><h2 className="text-xs font-medium uppercase tracking-widest text-brand">Skills</h2></BlurFade>
+        <ul className="flex flex-col gap-4">
+          {SKILLSETS.map((k) => (
+            <li key={k.slug}>
+              <BlurFade>
+                <a href={k.links[k.links.length - 1].href} target="_blank" rel="noopener noreferrer" className="font-semibold underline-offset-4 hover:text-brand hover:underline">{k.name}</a>
+                <span className="text-muted-foreground">: {k.tagline} {k.what}</span>
+              </BlurFade>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <BlurFade><h2 className="text-xs font-medium uppercase tracking-widest text-brand">Education</h2></BlurFade>
+        <BlurFade>
+          <p className="text-pretty text-lg/relaxed text-muted-foreground">
+            {DATA.education[0].degree} ({DATA.education[0].end.toLowerCase()}), {DATA.education[0].school}, Coimbatore. Team Lead, Team Ragnarok.
+          </p>
+        </BlurFade>
+      </section>
+
+      {/* TODO(shreekumar): the résumé lists no employer or internship, so there is no Experience section. Add one here if that changes. */}
+      {/* TODO(shreekumar): the résumé mentions Minchal (HackXelerate 26' finalist) and "Semifinalist, International Hackathon Farway, Delhi". Minchal has no project page and Farway is not on the site; confirm before publishing either as a section. */}
+
+      <section className="flex flex-col gap-4">
+        <BlurFade><h2 className="text-xs font-medium uppercase tracking-widest text-brand">Links</h2></BlurFade>
+        <BlurFade>
+          <ul className="flex flex-col gap-2 text-lg">
+            {[
+              ["GitHub: bsrikumar855-dot", SOCIAL.github],
+              ["LinkedIn: Shreekumar B", SOCIAL.linkedin],
+              ["npm: @shreekumar007/driftcheck", SOCIAL.npm],
+              ["Résumé (PDF)", RESUME],
+            ].map(([label, href]) => (
+              <li key={href}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-brand hover:underline">{label}</a>
+              </li>
+            ))}
+          </ul>
+        </BlurFade>
+      </section>
+
+      <Faq />
+    </main>
+  );
+}

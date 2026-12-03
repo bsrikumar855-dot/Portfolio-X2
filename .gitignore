@@ -3,3 +3,7 @@ node_modules/
 .vercel/
 .claude/
 *.log
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo

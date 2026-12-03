@@ -1,75 +1,73 @@
 # Shreekumar B — Portfolio
 
-AI engineer and full-system builder, Coimbatore, India. A static, dependency-free portfolio: hand-written HTML, CSS and JavaScript, no build step.
+AI engineer and full-system builder, Coimbatore, India. Live at <https://shreekumarb.vercel.app>.
 
-- **Home** (`index.html`): hero with résumé / email actions, a "proof" section (ranks, wins, how I work, stack, background), 16 projects, résumé, stack, contact.
-- **Project pages** (`projects/*.html`): case studies for every project, with real numbers where they exist (UNBLUFF, PRYSM, DriftCheck include launch videos).
-- **Résumé**: `assets/Shreekumar-B-Resume.pdf`.
+Built with Next.js 16 (App Router, static generation), React 19, Tailwind CSS 4, shadcn/ui and Magic UI-style components, `motion` for animation and Lenis for smooth scrolling. It started from the open-source [Magic UI portfolio template](https://github.com/magicuidesign/portfolio) and is filled with my own content, a black-and-white theme and SEO setup.
+
+- **Home** (`/`): hero, about, four featured projects, two skills, wins timeline, stack marquee, education, FAQ, contact.
+- **About** (`/about.html`): who I am, what I build, selected projects, education, links, FAQ.
+- **Project pages** (`/projects/<slug>.html`): a case study for every project (17 pages; four are featured on the home page) (UNBLUFF, PRYSM and DriftCheck include launch videos).
+- **Résumé**: `public/assets/Shreekumar-B-Resume.pdf`.
 
 ## Run locally
 
+Needs Node 20+ and pnpm.
+
 ```bash
-python3 -m http.server 5757
-# open http://127.0.0.1:5757/
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm lint
+pnpm build    # production build, also type-checks
+pnpm start    # serve the production build
 ```
 
 ## Edit content
 
 | What | Where |
 | --- | --- |
-| Hero, proof cards, background, stack, footer | `index.html` |
-| Project list, summaries, case-study text, links | `tools/build_projects.py` (data at the top), then `python3 tools/build_projects.py` regenerates `projects/*.html` and the card links |
-| Project card art (illustrations) | `assets/img/ph-proj-N-base.svg` / `-hover.svg` |
-| Photos | `assets/img/me-*.jpg`, `portrait.jpg`, `linkedin-photo.jpg` |
-| Colours, fonts, spacing tokens | `css/site.css` (`:root`) |
-| Motion and behaviour | `js/main.js` |
+| Name, bio, nav, wins, education, stack, FAQ, social links | `src/data/site.ts` |
+| Project list, summaries, case-study text, links | `src/data/projects.json` (types and helpers in `src/data/projects.ts`) |
+| Page sections | `src/components/sections/` |
+| Colours (light and dark) | `src/app/globals.css` (`:root` and `.dark`) |
+| Fonts (Mona Sans, Playfair Display) | `src/fonts/`, wired in `src/app/layout.tsx` |
+| Images, video, résumé, project art | `public/assets/` |
+| SEO: JSON-LD, sitemap, robots, `llms.txt` | `src/lib/seo.ts`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/llms.txt/route.ts` |
 
-After changing CSS or JS, bump the `?v=` number on the `<link>` / `<script>` tags so browsers fetch the new file.
+The sitemap, `llms.txt` and the FAQ JSON-LD are generated from the same data files, so they cannot drift from the pages.
+
+## URLs and SEO
+
+Public URLs from the previous static site are preserved. `next.config.mjs` rewrites `/about.html` and `/projects/<slug>.html` to the App Router routes, and every page declares the `.html` URL as its canonical. Older legacy URLs (`/work`, `/work/*`, `/experiments`, `/contact`) are permanently redirected (308, which Google treats like a 301). Security headers and asset caching are set in the same file.
+
+Motion respects `prefers-reduced-motion`: smooth scrolling, blur-fades and the rotating role text are switched off.
 
 ## Tooling
 
-Scripts in `tools/` (Python 3, run from the repo root). The pages they write are committed, so run them locally and commit the result.
+Scripts in `tools/` (Python 3, run from the repo root).
 
-| Script | Purpose | Command | Re-run when |
-| --- | --- | --- | --- |
-| `build_projects.py` | Writes `projects/*.html` (meta, JSON-LD, related links, About link) and the project-card links in `index.html` from the data at the top of the file. | `python tools/build_projects.py` | You add, rename or edit a project, or change the project-page head or footer. |
-| `build_faq.py` | Writes the FAQ section and `FAQPage` JSON-LD into `index.html` and `about.html` from one list, so they always match. | `python tools/build_faq.py` | You edit the FAQ list. If the project count changes, also update "16 projects" in that list and in `about.html`. |
-| `build_llms.py` | Writes `llms.txt` from each page's title and description. | `python tools/build_llms.py` | After `build_projects.py`, or whenever page descriptions change. |
-| `build_sitemap.py` | Writes `sitemap.xml` (home, `about.html`, every project) with `<lastmod>` set to today. | `python tools/build_sitemap.py` | You add or remove a page. A new top-level page must also be added to `top_level` in the script. |
-| `make_og_image.py` | Draws `assets/img/og.png` (1200x630) in the site's own font. Needs `pip install pillow fonttools brotli`. | `python tools/make_og_image.py` | The name or role text changes. |
-| `indexnow.py` | Submits every sitemap URL to IndexNow (Bing and others). Uses the `<key>.txt` file in the site root. | `python tools/indexnow.py` (add `--dry-run` to preview) | After each deploy that adds or changes pages. |
-
-After adding a project: `build_projects.py`, then `build_llms.py`, then `build_sitemap.py`, commit, deploy, then the post-deploy checklist below.
+| Script | Purpose | Command |
+| --- | --- | --- |
+| `make_og_image.py` | Draws `public/assets/img/og.png` (1200x630) in the site's font. Needs `pip install pillow fonttools brotli`. | `python tools/make_og_image.py` |
+| `indexnow.py` | Submits every URL in the live sitemap to IndexNow (Bing and others), using the `<key>.txt` file in `public/`. | `python tools/indexnow.py` (add `--dry-run` to preview) |
 
 `tools/aeo_prompts.md` is not a script. It is the list of test prompts and a results log for checking whether answer engines name the site.
 
-## SEO
+## Deploy
 
-Legacy URLs from an older build (`/work`, `/work/*`, `/experiments`, `/contact`) are permanently redirected in `vercel.json` (Vercel serves them as 308, which Google treats like a 301). The generators that keep the SEO files in sync are listed under Tooling above.
-
-### SEO checklist (after each deploy)
-
-1. In Google Search Console, use **URL Inspection → Request indexing** for `https://shreekumarb.vercel.app/` and for each project URL listed in `sitemap.xml`.
-2. Under **Sitemaps**, resubmit `sitemap.xml` and confirm it reads as "Success" with all URLs discovered.
-3. Under **Pages**, open the "Not found (404)" and "Discovered – currently not indexed" reports and click **Validate fix** for the old URLs (`/contact`, `/experiments`, `/work`, `/work/driftcheck`, `/work/grademind`, `/work/minchal`, `/work/prysm`). They now redirect with a 301.
-4. Check share previews: paste the home URL and one project URL into the LinkedIn Post Inspector and a Rich Results Test to confirm the image and structured data.
+Vercel, framework preset **Next.js** (also set in `vercel.json`). Push a branch to get a preview deployment; check it before merging to `main`.
 
 ## Post-deploy checklist
 
-1. Check production: `about.html`, `llms.txt`, `robots.txt`, `sitemap.xml`, the IndexNow key file and one project page return 200, and `/work/prysm` redirects to `/projects/prysm.html`.
+1. Check production: `/about.html`, `/llms.txt`, `/robots.txt`, `/sitemap.xml`, the IndexNow key file and one project page return 200, and `/work/prysm` redirects to `/projects/prysm.html`.
 2. Run `python tools/indexnow.py`.
 3. In Search Console, resubmit `sitemap.xml` and use **URL Inspection → Request indexing** for each new or changed URL.
-4. Re-run the prompts in `tools/aeo_prompts.md` and log the results.
-
-## Deploy
-
-It is plain static files, so any static host works. `vercel.json` tells Vercel to serve the repository root as-is (no framework, no build).
-
-The previous Next.js version of this portfolio is preserved in this repository's history on the `main` branch.
+4. Check share previews for the home URL and one project URL (LinkedIn Post Inspector, Rich Results Test).
+5. Re-run the prompts in `tools/aeo_prompts.md` and log the results.
 
 ## Credits and licences
 
-- Layout and motion are inspired by the website of a Formula 1 driver. This project is not affiliated with it and contains none of its photography, logos or fonts.
-- Fonts: **Mona Sans** and **Playfair Display**, both SIL Open Font License 1.1 (see `assets/fonts/LICENSES.md`).
-- Scripts: [GSAP](https://gsap.com) and ScrollTrigger (GreenSock standard licence), [Lenis](https://github.com/darkroomengineering/lenis) (MIT).
+- Starting point: the [Magic UI portfolio template](https://github.com/magicuidesign/portfolio) by Dillion Verma, MIT licence (see `LICENSE-portfolio-template`). Components in `src/components/magicui/` follow [Magic UI](https://magicui.design).
+- Click sound: `mx-master-3` from [`button-sounds`](https://github.com/joshwcomeau/button-sounds) by Josh W. Comeau, MIT licence. The one MP3 is self-hosted in `public/sounds/btn/`. Visitors can switch it off in the footer.
+- Fonts: **Mona Sans** and **Playfair Display**, both SIL Open Font License 1.1 (see `src/fonts/LICENSES.md`).
+- Libraries: Next.js, React, Tailwind CSS, Radix UI, `motion`, [Lenis](https://github.com/darkroomengineering/lenis) (MIT).
 - Photos, signature and project text: © Shreekumar B.

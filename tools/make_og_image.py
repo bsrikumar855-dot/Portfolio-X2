@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds assets/img/og.png (1200x630), the social-share image for the whole site.
+"""Builds public/assets/img/og.png (1200x630), the social-share image for the whole site.
 
 Run from anywhere:  python tools/make_og_image.py
 Needs:              pip install pillow fonttools brotli
@@ -10,8 +10,8 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONT = os.path.join(ROOT, 'assets', 'fonts', 'MonaSans-Variable.woff2')
-OUT = os.path.join(ROOT, 'assets', 'img', 'og.png')
+FONT = os.path.join(ROOT, 'src', 'fonts', 'MonaSans-Variable.woff2')
+OUT = os.path.join(ROOT, 'public', 'assets', 'img', 'og.png')
 
 W, H = 1200, 630
 BG, LIME, WHITE, MUTED = '#282c20', '#d2ff00', '#f4f4ed', '#b4b8a5'

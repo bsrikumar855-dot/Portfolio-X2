@@ -1,0 +1,118 @@
+import { ArrowUpRight } from "lucide-react";
+import BlurFade from "@/components/magicui/blur-fade";
+import { Marquee } from "@/components/magicui/marquee";
+import { SectionHeading } from "@/components/section-heading";
+import { SpotlightCard } from "@/components/spotlight-card";
+import { Badge } from "@/components/ui/badge";
+import { DATA, SKILLSETS, type Skillset } from "@/data/site";
+
+function Chip({ name }: { name: string }) {
+  return (
+    <span className="inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card/70 px-4 text-sm font-medium backdrop-blur transition-colors duration-300 hover:border-brand/50 hover:text-brand">
+      <span className="size-1.5 rounded-full bg-brand" aria-hidden />
+      {name}
+    </span>
+  );
+}
+
+function SkillCard({ skill }: { skill: Skillset }) {
+  return (
+    <SpotlightCard className="h-full hover:translate-y-0">
+      <article className="flex h-full flex-col gap-4 p-5 sm:p-6">
+        <header className="flex flex-col gap-1">
+          <h3 className="text-2xl font-bold tracking-tighter">{skill.name}</h3>
+          <p className="font-serif text-base italic text-brand">{skill.tagline}</p>
+        </header>
+
+        <p className="text-pretty text-sm leading-relaxed text-muted-foreground">{skill.what}</p>
+
+        <div className="flex flex-col gap-2">
+          <h4 className="text-[11px] font-medium uppercase tracking-widest text-foreground">{skill.stepsTitle}</h4>
+          <ol className="flex flex-col divide-y divide-border/60 rounded-xl border border-border/70 bg-background/40">
+            {skill.steps.map((s, i) => (
+              <li key={s.name} className="flex items-baseline gap-3 px-3 py-1.5 text-sm">
+                <span className="w-4 shrink-0 font-mono text-[11px] text-brand">{i + 1}</span>
+                <span className="shrink-0 font-semibold">{s.name}</span>
+                <span className="min-w-0 text-pretty text-xs leading-snug text-muted-foreground">{s.note}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <dl className="grid grid-cols-3 gap-3 border-t border-border pt-4">
+          {skill.proof.map((m) => (
+            <div key={m.label} className="flex flex-col">
+              <dd className="text-lg font-bold leading-tight tracking-tight">{m.value}</dd>
+              <dt className="text-[11px] leading-snug text-muted-foreground">{m.label}</dt>
+            </div>
+          ))}
+        </dl>
+
+        <p className="text-pretty text-xs leading-relaxed text-muted-foreground">{skill.limit}</p>
+
+        <div className="mt-auto flex flex-wrap items-center gap-1.5">
+          {skill.tags.map((t) => (
+            <Badge key={t} variant="outline" className="h-6 px-2 text-[11px] font-medium">
+              {t}
+            </Badge>
+          ))}
+          {skill.links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-6 items-center gap-0.5 rounded-full border border-border bg-background/60 px-2.5 text-[11px] font-medium transition-colors hover:border-brand/60 hover:text-brand"
+            >
+              {l.label}
+              <ArrowUpRight className="size-3" aria-hidden />
+            </a>
+          ))}
+        </div>
+      </article>
+    </SpotlightCard>
+  );
+}
+
+export function Skills() {
+  return (
+    <section id="skills" className="scroll-mt-24">
+      <div className="flex flex-col gap-y-8">
+        <SectionHeading
+          label="Skills"
+          title="Skills I've built"
+          lead="Two open-source Claude Code skills: one plans and ships a whole project, the other stops an agent cheating its way to a green build."
+        />
+        <ul className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 lg:grid-cols-2">
+          {SKILLSETS.map((k, i) => (
+            <li key={k.slug} className="h-full">
+              <BlurFade delay={i * 0.08} className="h-full">
+                <SkillCard skill={k} />
+              </BlurFade>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Stack() {
+  return (
+    <section id="stack" className="scroll-mt-24">
+      <div className="flex flex-col gap-y-5">
+        <BlurFade className="mx-auto w-full max-w-3xl">
+          <h2 className="text-2xl font-bold tracking-tight">Stack</h2>
+        </BlurFade>
+        <BlurFade delay={0.08} className="flex flex-col gap-3">
+          <Marquee duration="45s">
+            {DATA.skills.row1.map((s) => <Chip key={s} name={s} />)}
+          </Marquee>
+          <Marquee reverse duration="50s">
+            {DATA.skills.row2.map((s) => <Chip key={s} name={s} />)}
+          </Marquee>
+        </BlurFade>
+      </div>
+    </section>
+  );
+}
