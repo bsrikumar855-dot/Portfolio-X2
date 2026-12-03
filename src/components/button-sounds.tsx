@@ -2,6 +2,7 @@
 
 import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useSyncExternalStore } from "react";
+import { safeStorage } from "@/lib/safe-storage";
 
 // Click sound: "mx-master-3" from the MIT-licensed `button-sounds` package by Josh W. Comeau.
 // The one MP3 is self-hosted in public/sounds/btn so no third-party CDN is needed.
@@ -14,7 +15,7 @@ const isOff = () => document.documentElement.dataset.sound === "off";
 /** Plays a press sound on pointer-down and a release sound on pointer-up for every button and link. */
 export function ButtonSounds() {
   useEffect(() => {
-    document.documentElement.dataset.sound = localStorage.getItem(STORAGE_KEY) === "off" ? "off" : "on";
+    document.documentElement.dataset.sound = safeStorage.get(STORAGE_KEY) === "off" ? "off" : "on";
 
     let api: typeof import("button-sounds") | null = null;
     import("button-sounds").then((m) => {
@@ -45,7 +46,7 @@ const subscribe = (cb: () => void) => {
   window.addEventListener(EVENT, cb);
   return () => window.removeEventListener(EVENT, cb);
 };
-const getSnapshot = () => localStorage.getItem(STORAGE_KEY) !== "off";
+const getSnapshot = () => safeStorage.get(STORAGE_KEY) !== "off";
 
 /** Whether the visitor has click sounds on. Other sound effects follow the same switch. */
 export const useSoundEnabled = () => useSyncExternalStore(subscribe, getSnapshot, () => true);
@@ -56,7 +57,7 @@ export function SoundToggle() {
 
   function toggle() {
     const next = !on;
-    localStorage.setItem(STORAGE_KEY, next ? "on" : "off");
+    safeStorage.set(STORAGE_KEY, next ? "on" : "off");
     document.documentElement.dataset.sound = next ? "on" : "off";
     window.dispatchEvent(new Event(EVENT));
   }
