@@ -47,9 +47,12 @@ const subscribe = (cb: () => void) => {
 };
 const getSnapshot = () => localStorage.getItem(STORAGE_KEY) !== "off";
 
+/** Whether the visitor has click sounds on. Other sound effects follow the same switch. */
+export const useSoundEnabled = () => useSyncExternalStore(subscribe, getSnapshot, () => true);
+
 /** Small footer switch so visitors can turn the click sounds off. Remembered between visits. */
 export function SoundToggle() {
-  const on = useSyncExternalStore(subscribe, getSnapshot, () => true);
+  const on = useSoundEnabled();
 
   function toggle() {
     const next = !on;

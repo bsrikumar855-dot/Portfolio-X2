@@ -133,3 +133,24 @@
   from { background-position: 100% 0; }
   to { background-position: -100% 0; }
 }
+
+/* Pin UI droplet effect, run full-screen from the dock's theme button: the scene itself is transparent */
+.theme-fx .pts {
+  height: 100%;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Live theme reveal (View Transitions): the new page is shown through a circle we animate ourselves */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+/* the drop and ripples stay live on top, never cross-faded */
+.theme-fx { view-transition-name: theme-fx; }
+::view-transition-group(theme-fx) { animation: none; z-index: 3; }
+::view-transition-old(theme-fx) { display: none; }
+::view-transition-new(theme-fx) { animation: none; }
