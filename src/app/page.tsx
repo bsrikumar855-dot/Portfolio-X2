@@ -2,6 +2,7 @@ import { JsonLd } from "@/components/json-ld";
 import { About } from "@/components/sections/about";
 import { Achievements } from "@/components/sections/achievements";
 import { Contact } from "@/components/sections/contact";
+import { Certifications } from "@/components/sections/certifications";
 import { Education } from "@/components/sections/education";
 import { Faq } from "@/components/sections/faq";
 import { GithubHeatmap } from "@/components/sections/github-heatmap";
@@ -23,6 +24,7 @@ export default function Page() {
       <GithubHeatmap />
       <Stack />
       <Education />
+      <Certifications />
       <Faq />
       <Contact />
     </main>

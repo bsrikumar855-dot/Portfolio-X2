@@ -1,5 +1,5 @@
 import { PROJECTS, projectHref } from "@/data/projects";
-import { DATA, FAQ, FOCUS, IDENTITY, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
+import { CERTIFICATIONS, DATA, FAQ, FOCUS, IDENTITY, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
 
 /**
  * Everything the assistant is allowed to know. It is built from the same data files that drive the site,
@@ -13,6 +13,8 @@ export function buildKnowledge(): string {
   add("## Who", IDENTITY, DATA.description, "");
   add("## About", ...DATA.about.map((t) => `- ${t}`), "");
   add("## Education", ...DATA.education.map((e) => `- ${e.degree}, ${e.school}, ${e.place}. ${e.end}.`), "");
+
+  add("## Certifications (a selection; the full list is on LinkedIn)", ...CERTIFICATIONS.map((c) => `- ${c.title}, ${c.issuer}, ${c.issued}`), "");
 
   add("## Wins and hackathons", ...DATA.achievements.map((a) => `- ${a.title}: ${a.win}. ${a.description}`), "");
 

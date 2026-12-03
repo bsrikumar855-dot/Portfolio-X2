@@ -1,4 +1,4 @@
-import { DATA, FAQ, IDENTITY, PROFILE_IMAGE, SITE_URL, SOCIAL } from "@/data/site";
+import { CERTIFICATIONS, DATA, FAQ, IDENTITY, PROFILE_IMAGE, SITE_URL, SOCIAL } from "@/data/site";
 import type { Project } from "@/data/projects";
 
 export const personLd = (page = SITE_URL + "/") => ({
@@ -12,6 +12,12 @@ export const personLd = (page = SITE_URL + "/") => ({
   description: IDENTITY,
   jobTitle: "AI Engineer and Full-System Builder",
   address: { "@type": "PostalAddress", addressLocality: "Coimbatore", addressCountry: "IN" },
+  hasCredential: CERTIFICATIONS.map((c) => ({
+    "@type": "EducationalOccupationalCredential",
+    name: c.title,
+    credentialCategory: "certificate",
+    recognizedBy: { "@type": "Organization", name: c.issuer },
+  })),
   alumniOf: { "@type": "CollegeOrUniversity", name: "Sri Shakthi Institute of Engineering and Technology" },
   sameAs: [SOCIAL.linkedin, SOCIAL.github, SOCIAL.npm],
   knowsAbout: ["AI engineering", "LLM applications", "RAG", "OCR", "Agentic systems", "AI orchestration", "Loop engineering", "Graph engineering", "Python", "FastAPI", "Node.js", "Next.js", "TypeScript"],

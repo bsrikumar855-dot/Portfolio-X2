@@ -166,6 +166,19 @@ export const SKILLSETS: Skillset[] = [
   },
 ];
 
+// The strongest certificates from LinkedIn, DeepLearning.AI first. Titles, issuers and dates are as shown there.
+// Others (hackathon participation, HackerRank Orchestrate ranks, ISRO BAH) already appear under the wins.
+// TODO(shreekumar): add each "Show credential" URL as `href` to link the certificate itself.
+export const CERTIFICATIONS: { title: string; issuer: string; issued: string; href?: string }[] = [
+  { title: "Spec-Driven Development with Coding Agents", issuer: "DeepLearning.AI", issued: "Oct 2026" },
+  { title: "Building Adaptive AI Agents", issuer: "DeepLearning.AI", issued: "Sep 2026" },
+  { title: "AI Prompting for Everyone", issuer: "DeepLearning.AI", issued: "Sep 2026" },
+  { title: "AI Fluency: Framework & Foundations", issuer: "Anthropic", issued: "Jul 2026" },
+  { title: "Risk Job Simulation", issuer: "Goldman Sachs", issued: "Nov 2026" },
+  { title: "Hacktoberfest Organizer", issuer: "Major League Hacking", issued: "Oct 2026" },
+];
+export const CERTIFICATIONS_URL = `${SOCIAL.linkedin}/details/certifications/`;
+
 export type FocusArea = {
   slug: string;
   title: string;
