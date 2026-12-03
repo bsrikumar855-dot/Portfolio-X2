@@ -69,14 +69,27 @@ export function ThemeFx() {
         );
     };
 
+    // The overlay costs nothing while idle: it is display:none until a switch starts, and hidden again after.
+    // It is shown in the capture phase, so it is in place before the engine's own click handler measures it.
+    const show = () => {
+      wrap.classList.remove("hidden");
+      wrap.dataset.active = "";
+    };
+    const hide = () => {
+      wrap.classList.add("hidden");
+      delete wrap.dataset.active;
+    };
+
     // Fallback reveal: once the flood has covered the screen and the page has switched, fade the cover out
     const reveal = (next: "light" | "dark") => {
       const cover = document.createElement("div");
       cover.style.cssText = `position:absolute;inset:0;background:${COVER[next]}`;
       wrap.appendChild(cover);
-      cover
-        .animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: "ease-out", fill: "forwards" })
-        .finished.then(() => cover.remove(), () => cover.remove());
+      const done = () => {
+        cover.remove();
+        hide();
+      };
+      cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: "ease-out", fill: "forwards" }).finished.then(done, done);
     };
 
     const load = () =>
@@ -91,11 +104,14 @@ export function ThemeFx() {
           sound: () => false,
           reveal: live,
           onCommit: (next) => {
-            if (!usedLive) reveal(next);
+            if (usedLive) window.setTimeout(hide, 80);
+            else if (root.querySelector(".pts__flood")) reveal(next);
+            else window.setTimeout(hide, 0); // instant switch (reduced motion): nothing to cover
             usedLive = false;
             setThemeRef.current(next);
           },
         });
+        button.addEventListener("click", show, { capture: true });
         button.dataset.fx = "ready";
       });
 
@@ -106,12 +122,13 @@ export function ThemeFx() {
       window.clearTimeout(timer);
       engineRef.current?.destroy();
       engineRef.current = null;
+      button.removeEventListener("click", show, { capture: true });
       delete button.dataset.fx;
     };
   }, []);
 
   return (
-    <div ref={wrapRef} aria-hidden className="theme-fx pointer-events-none fixed inset-0 z-[70]">
+    <div ref={wrapRef} aria-hidden className="theme-fx pointer-events-none fixed inset-0 z-[70] hidden">
       <div ref={rootRef} className="pts" data-fill data-theme="dark">
         <div ref={fxRef} className="pts__fx" />
       </div>

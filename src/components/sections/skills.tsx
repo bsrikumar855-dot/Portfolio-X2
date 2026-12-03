@@ -8,7 +8,7 @@ import { DATA, SKILLSETS, type Skillset } from "@/data/site";
 
 function Chip({ name }: { name: string }) {
   return (
-    <span className="inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card/70 px-4 text-sm font-medium backdrop-blur transition-colors duration-300 hover:border-brand/50 hover:text-brand">
+    <span className="inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card/70 px-4 text-sm font-medium transition-colors duration-300 hover:border-brand/50 hover:text-brand">
       <span className="size-1.5 rounded-full bg-brand" aria-hidden />
       {name}
     </span>

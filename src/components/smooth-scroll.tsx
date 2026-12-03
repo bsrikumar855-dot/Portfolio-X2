@@ -11,15 +11,24 @@ export function SmoothScroll() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // A machine that cannot keep up gets native scrolling, which runs off the main thread
+    if (document.documentElement.dataset.perf === "low") return;
     const lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 3.2), anchors: true });
     lenisRef.current = lenis;
     let raf = 0;
+    const onLow = () => {
+      cancelAnimationFrame(raf);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+    window.addEventListener("perf-low", onLow, { once: true });
     const loop = (time: number) => {
       lenis.raf(time);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
     return () => {
+      window.removeEventListener("perf-low", onLow);
       cancelAnimationFrame(raf);
       lenis.destroy();
       lenisRef.current = null;

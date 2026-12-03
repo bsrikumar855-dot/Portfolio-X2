@@ -27,7 +27,7 @@ export function ProjectCard({ project }: { project: Project }) {
             <ArtFrame src={projectArt(project)} wide={project.artWide} className="[&_img]:transition-transform [&_img]:duration-700 group-hover/card:[&_img]:scale-[1.03]" />
           )}
           <div aria-hidden className="pointer-events-none absolute inset-0 shadow-[inset_0_-40px_40px_-30px_rgba(0,0,0,0.35),inset_0_0_0_1px_rgba(0,0,0,0.08)]" />
-          <Badge variant="secondary" className="absolute left-3 top-3 border border-white/15 bg-black/60 text-[11px] text-white backdrop-blur">
+          <Badge variant="secondary" className="absolute left-3 top-3 border border-white/15 bg-black/70 text-[11px] text-white">
             {project.cat}
           </Badge>
         </div>

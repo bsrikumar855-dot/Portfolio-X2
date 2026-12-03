@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LiquidGlass } from "@/components/liquid-glass";
 import { Dock, DockIcon } from "@/components/magicui/dock";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Separator } from "@/components/ui/separator";
@@ -6,7 +7,7 @@ import { Tooltip, TooltipArrow, TooltipContent, TooltipTrigger } from "@/compone
 import { DATA } from "@/data/site";
 
 const iconCls =
-  "rounded-3xl cursor-pointer size-full bg-background/80 p-0 text-muted-foreground hover:text-foreground hover:bg-muted border border-border transition-colors";
+  "rounded-3xl cursor-pointer size-full bg-transparent p-0 text-foreground/70 hover:text-foreground hover:bg-white/15 dark:hover:bg-white/10 transition-colors";
 
 function Tip({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -40,7 +41,8 @@ function NavLink({ href, label, children }: { href: string; label: string; child
 export default function Navbar() {
   return (
     <nav aria-label="Primary" className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center">
-      <Dock className="pointer-events-auto relative mx-0 flex h-14 w-max shrink-0 origin-bottom scale-[0.86] gap-1 border bg-card/70 p-2 shadow-[0_8px_40px_-8px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:scale-100 sm:gap-2">
+      <Dock className="pointer-events-auto relative mx-0 flex h-14 w-max shrink-0 origin-bottom scale-[0.86] gap-1 border-0 bg-transparent p-2 sm:scale-100 sm:gap-2">
+        <LiquidGlass />
         {DATA.navbar.map((item) => (
           <NavLink key={item.label} href={item.href} label={item.label}>
             <DockIcon className={iconCls}>
@@ -48,7 +50,7 @@ export default function Navbar() {
             </DockIcon>
           </NavLink>
         ))}
-        <Separator orientation="vertical" className="m-auto h-2/3 w-px bg-border" />
+        <Separator orientation="vertical" className="m-auto h-2/3 w-px bg-foreground/15" />
         {Object.entries(DATA.social).map(([name, social]) => (
           <NavLink key={name} href={social.url} label={name}>
             <DockIcon className={iconCls}>
@@ -56,7 +58,7 @@ export default function Navbar() {
             </DockIcon>
           </NavLink>
         ))}
-        <Separator orientation="vertical" className="m-auto h-2/3 w-px bg-border" />
+        <Separator orientation="vertical" className="m-auto h-2/3 w-px bg-foreground/15" />
         <Tip label="Theme">
           <DockIcon className={iconCls}>
             <ModeToggle className="size-full cursor-pointer" />
