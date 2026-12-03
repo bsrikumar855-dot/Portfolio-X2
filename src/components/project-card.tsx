@@ -1,6 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { ArtFrame } from "@/components/art-frame";
 import { Badge } from "@/components/ui/badge";
 import { SpotlightCard } from "@/components/spotlight-card";
 import { projectArt, projectHref, type Project } from "@/data/projects";
@@ -10,7 +10,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <SpotlightCard className="h-full">
       <Link href={href} className="flex h-full flex-col focus-visible:outline-offset-[-3px]">
-        <div className="relative h-44 shrink-0 overflow-hidden bg-muted/60">
+        <div className="relative shrink-0 overflow-hidden border-b border-border bg-neutral-950">
           {project.video ? (
             <video
               src={`/assets/video/${project.video}.preview.mp4`}
@@ -21,18 +21,13 @@ export function ProjectCard({ project }: { project: Project }) {
               playsInline
               preload="metadata"
               aria-hidden
-              className="size-full object-cover transition-transform duration-700 ease-out group-hover/card:scale-105"
+              className="aspect-video w-full object-cover transition duration-700 ease-out group-hover/card:scale-105"
             />
           ) : (
-            <img
-              src={projectArt(project)}
-              alt=""
-              loading="lazy"
-              className="size-full object-cover transition-transform duration-700 ease-out group-hover/card:scale-105"
-            />
+            <ArtFrame src={projectArt(project)} wide={project.artWide} className="[&_img]:transition-transform [&_img]:duration-700 group-hover/card:[&_img]:scale-[1.03]" />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent" />
-          <Badge variant="secondary" className="absolute left-3 top-3 border border-border/60 bg-background/70 text-[11px] backdrop-blur">
+          <div aria-hidden className="pointer-events-none absolute inset-0 shadow-[inset_0_-40px_40px_-30px_rgba(0,0,0,0.35),inset_0_0_0_1px_rgba(0,0,0,0.08)]" />
+          <Badge variant="secondary" className="absolute left-3 top-3 border border-white/15 bg-black/60 text-[11px] text-white backdrop-blur">
             {project.cat}
           </Badge>
         </div>

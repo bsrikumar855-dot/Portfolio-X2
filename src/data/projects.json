@@ -865,5 +865,96 @@
    "frame-in-goa",
    "drishta"
   ]
+ },
+ {
+  "slug": "bhoomi",
+  "title": "Bhoomi",
+  "cat": "AI / Agriculture",
+  "status": "Project",
+  "principle": "The model sees the leaf. The code decides what is safe to say.",
+  "summary": "A voice-first Marathi crop-health AI for paddy farmers. Send a leaf photo, speak in Marathi, and a deterministic confidence gate decides whether to advise, ask or escalate.",
+  "tech": [
+   "EfficientNet-B0",
+   "Sarvam speech",
+   "Confidence gate",
+   "Marathi voice"
+  ],
+  "metrics": [
+   {
+    "value": "97.9%",
+    "label": "Validation accuracy (EfficientNet-B0)"
+   },
+   {
+    "value": "3",
+    "label": "Outcomes: advise, ask, escalate"
+   }
+  ],
+  "links": [],
+  "sections": [
+   {
+    "title": "Context",
+    "paragraphs": [
+     "Paddy farmers need a quick, trustworthy answer when a crop looks sick, in their own language and without typing. Wrong or overconfident chemical advice can harm a crop, so the system has to know when not to answer."
+    ]
+   },
+   {
+    "title": "Approach",
+    "paragraphs": [
+     "A farmer sends a leaf photo and speaks in Marathi. An EfficientNet-B0 classifier returns a diagnosis. A deterministic confidence gate then decides whether to advise, ask a clarifying question or escalate to an agronomist. Speech uses Sarvam."
+    ]
+   },
+   {
+    "title": "System",
+    "paragraphs": [
+     "The classifier proposes. Code decides what reaches the farmer."
+    ],
+    "diagram": {
+     "caption": "The model diagnoses, the gate decides",
+     "steps": [
+      {
+       "name": "Leaf photo and Marathi voice",
+       "note": "The farmer sends a photo and speaks; no typing needed",
+       "kind": ""
+      },
+      {
+       "name": "Speech (Sarvam)",
+       "note": "Marathi speech in and out",
+       "kind": "llm"
+      },
+      {
+       "name": "EfficientNet-B0 classifier",
+       "note": "Diagnosis from the leaf photo, 97.9% validation accuracy",
+       "kind": "llm"
+      },
+      {
+       "name": "Confidence gate",
+       "note": "Deterministic: advise, ask a clarifying question, or escalate to an agronomist",
+       "kind": "core"
+      },
+      {
+       "name": "Chemical veto",
+       "note": "Chemical advice is veto-only, checked against a registered-use table",
+       "kind": "core"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Guardrails",
+    "bullets": [
+     "A deterministic confidence gate, not the model, decides whether to advise, ask or escalate.",
+     "Low-confidence cases go to an agronomist instead of a guess.",
+     "Chemical advice is veto-only, checked against a registered-use table.",
+     "The system never says a pesticide is \"safe\"."
+    ]
+   }
+  ],
+  "index": 17,
+  "related": [
+   "unbluff",
+   "prysm-engine",
+   "driftcheck"
+  ],
+  "artWide": true
  }
 ]

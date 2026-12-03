@@ -24,7 +24,7 @@ export function ProjectMedia({ video, title }: { video?: string; title: string; 
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_80px_-30px_color-mix(in_oklab,var(--brand)_30%,transparent)]">
+    <div className="relative overflow-hidden rounded-2xl border border-border bg-neutral-950 shadow-[0_30px_80px_-30px_color-mix(in_oklab,var(--brand)_30%,transparent)]">
       <video
         ref={ref}
         className="aspect-video w-full object-cover"

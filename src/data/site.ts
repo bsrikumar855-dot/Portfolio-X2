@@ -1,10 +1,11 @@
 import { Icons } from "@/components/icons";
 import { FileText, FolderGit2, HomeIcon, UserRound } from "lucide-react";
+import { PROJECTS } from "@/data/projects";
 
 // Every fact below comes from the previous site (index.html, projects/*.html) or the résumé PDF.
 export const SITE_URL = "https://shreekumarb.vercel.app";
 export const OG_IMAGE = `${SITE_URL}/assets/img/og.png`;
-export const PROFILE_IMAGE = `${SITE_URL}/assets/img/linkedin-photo.jpg`;
+export const PROFILE_IMAGE = `${SITE_URL}/assets/img/profile.png`;
 export const RESUME = "/assets/Shreekumar-B-Resume.pdf";
 
 export const SOCIAL = {
@@ -31,7 +32,7 @@ export const DATA = {
     "I work spec-driven and test-enforced, and I verify what agents and collaborators report against the real repository state instead of trusting summaries.",
     "Right now: PRYSM as a continuous compliance operating system, and UNBLUFF toward cloud deployment.",
   ],
-  avatarUrl: "/assets/img/linkedin-photo.jpg",
+  avatarUrl: "/assets/img/profile.png",
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
     { href: "/#projects", icon: FolderGit2, label: "Projects" },
@@ -94,6 +95,75 @@ export const DATA = {
   },
 } as const;
 
+/** Projects shown on the home page, in this order. Every project keeps its own page and sitemap entry. */
+export const FEATURED = ["prysm-engine", "unbluff", "grademind", "bhoomi"] as const;
+
+export type Skillset = {
+  slug: string;
+  name: string;
+  tagline: string;
+  /** One or two sentences: what it is and the problem it solves. */
+  what: string;
+  stepsTitle: string;
+  steps: { name: string; note: string }[];
+  proof: { value: string; label: string }[];
+  limit: string;
+  tags: string[];
+  links: { label: string; href: string }[];
+};
+
+// Facts below come from each skill's own README (AUTO-BUILDER and NO-SHORTCUTS repositories).
+export const SKILLSETS: Skillset[] = [
+  {
+    slug: "auto-builder",
+    name: "AUTO-BUILDER",
+    tagline: "From idea to verified software.",
+    what: "An open-source Claude Code skill with nine specialist subagents. Agents often code too early and call it done once the build passes; this gives them an engineering process with verification at every milestone.",
+    stepsTitle: "How it works",
+    steps: [
+      { name: "Route", note: "12 task types; small changes take a light path" },
+      { name: "Discover", note: "users, scope, acceptance criteria, risks" },
+      { name: "Design", note: "research options, document the architecture" },
+      { name: "Plan", note: "milestones with owners and verification commands" },
+      { name: "Delegate", note: "only the specialists needed, in parallel when independent" },
+      { name: "Verify", note: "tests, independent review, security gate" },
+      { name: "Deliver", note: "evidence report; state saved so work can resume" },
+    ],
+    proof: [
+      { value: "9", label: "specialist agents" },
+      { value: "12", label: "task types" },
+      { value: "Apache-2.0", label: "early release" },
+    ],
+    limit: "No claim of a specific quality or speed gain; that needs benchmarks. You approve consequential decisions.",
+    tags: ["Claude Code", "Subagents", "Milestones"],
+    links: [
+      { label: "Website", href: "https://bsrikumar855-dot.github.io/ClaudeCODE-Autonomous-skills/" },
+      { label: "GitHub", href: "https://github.com/bsrikumar855-dot/ClaudeCODE-Autonomous-skills" },
+    ],
+  },
+  {
+    slug: "no-shortcuts",
+    name: "no-shortcuts",
+    tagline: "Stop AI coding agents from taking the easy way out.",
+    what: "A Claude Code plugin that blocks the cheapest route to green: editing the failing test, mocking the thing under test, hardcoding the expected value, or inventing fallback data. Instructions alone can be ignored, so it enforces them in four layers.",
+    stepsTitle: "Four layers",
+    steps: [
+      { name: "Skill", note: "writes down the easy vs production approach; evidence before \"done\"" },
+      { name: "Guard hook", note: "asks before test or CI edits; blocks --no-verify" },
+      { name: "Stop hook", note: "audits every change before the agent can finish" },
+      { name: "CI gate", note: "same audit on every pull request, out of the agent's reach" },
+    ],
+    proof: [
+      { value: "4/8 → 0/8", label: "unapproved test edits, without vs with" },
+      { value: "4 of 4", label: "reference cheats caught" },
+      { value: "77", label: "tests" },
+    ],
+    limit: "A pattern-based gate, not a proof. The benchmark is a small sample on one model, so read it as directional.",
+    tags: ["Claude Code", "Hooks", "GitHub Action"],
+    links: [{ label: "GitHub", href: "https://github.com/bsrikumar855-dot/NO-SHORTCUTS" }],
+  },
+];
+
 export const FAQ = [
   {
     q: "Who is Shreekumar B?",
@@ -105,7 +175,7 @@ export const FAQ = [
   },
   {
     q: "What has Shreekumar B built?",
-    a: "Shreekumar B has built 16 projects across AI compliance, developer tooling and interview readiness. Examples are UNBLUFF, a mock placement interviewer, PRYSM, a continuous AI compliance operating system, and DriftCheck, a CLI published on npm.",
+    a: `Shreekumar B has built ${PROJECTS.length} projects across AI compliance, developer tooling, interview readiness and agriculture. Featured are PRYSM Engine, a runtime policy gate for AI agent tool calls, UNBLUFF, a mock placement interviewer, GradeMIND, examiner-assisted grading, and Bhoomi, a voice-first Marathi crop-health AI for paddy farmers. He also published DriftCheck, a CLI on npm.`,
   },
   {
     q: "What is DriftCheck?",

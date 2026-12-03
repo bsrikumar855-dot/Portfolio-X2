@@ -4,8 +4,8 @@ import { JsonLd } from "@/components/json-ld";
 import BlurFade from "@/components/magicui/blur-fade";
 import { Faq } from "@/components/sections/faq";
 import { Badge } from "@/components/ui/badge";
-import { PROJECTS, getProject, projectHref } from "@/data/projects";
-import { DATA, IDENTITY, OG_IMAGE, RESUME, SITE_URL, SOCIAL } from "@/data/site";
+import { getProject, projectHref } from "@/data/projects";
+import { DATA, FEATURED, IDENTITY, OG_IMAGE, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
 import { breadcrumbLd, faqLd, personLd } from "@/lib/seo";
 
 const TITLE = "About Shreekumar B — AI Engineer & Full-System Builder, Coimbatore";
@@ -18,8 +18,6 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: IDENTITY, url: URL, type: "profile", images: [{ url: OG_IMAGE, width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: TITLE, description: IDENTITY, images: [OG_IMAGE] },
 };
-
-const FEATURED = ["unbluff", "prysm", "driftcheck", "grademind", "ahal-ai", "prysm-engine", "vidiyal", "buy-or-wait"];
 
 export default function AboutPage() {
   const featured = FEATURED.map((s) => getProject(s)!);
@@ -63,8 +61,22 @@ export default function AboutPage() {
           ))}
         </ul>
         <p>
-          <Link href="/#projects" className="text-sm font-medium text-brand underline-offset-4 hover:underline">See all {PROJECTS.length} projects</Link>
+          <Link href="/#projects" className="text-sm font-medium text-brand underline-offset-4 hover:underline">See the featured projects on the home page</Link>
         </p>
+      </section>
+
+      <section className="flex flex-col gap-5">
+        <BlurFade><h2 className="text-xs font-medium uppercase tracking-widest text-brand">Skills</h2></BlurFade>
+        <ul className="flex flex-col gap-4">
+          {SKILLSETS.map((k) => (
+            <li key={k.slug}>
+              <BlurFade>
+                <a href={k.links[k.links.length - 1].href} target="_blank" rel="noopener noreferrer" className="font-semibold underline-offset-4 hover:text-brand hover:underline">{k.name}</a>
+                <span className="text-muted-foreground">: {k.tagline} {k.what}</span>
+              </BlurFade>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="flex flex-col gap-4">

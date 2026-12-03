@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Arial, Helvetica, sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050505"/><stop offset="1" stop-color="#1a1a1a"/></linearGradient>
+<radialGradient id="g1" cx=".2" cy=".15" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#g1)"/><rect width="1280" height="720" fill="url(#grid)"/>
+<g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+<path d="M150 270c0-92 72-160 176-166 8 104-58 184-160 188" stroke-width="5" stroke-opacity=".9"/>
+<path d="M150 270c38-42 80-82 140-122" stroke-width="3" stroke-opacity=".55"/>
+<path d="M226 214l-26-4M254 186l-6-32M208 244l-32 2" stroke-width="3" stroke-opacity=".4"/>
+<path d="M880 190v70M916 160v130M952 130v190M988 160v130M1024 190v70" stroke-width="11" stroke-opacity=".85"/>
+</g>
+<g stroke="#fff" fill="none" stroke-width="2">
+<rect x="80" y="380" width="340" height="96" rx="18" stroke-opacity=".7"/>
+<rect x="470" y="380" width="340" height="96" rx="18" stroke-opacity=".7"/>
+<rect x="860" y="380" width="340" height="96" rx="18" stroke-opacity=".7"/>
+<path d="M420 428h50M810 428h50" stroke-opacity=".5" stroke-dasharray="6 6"/>
+</g>
+<g fill="#fff" text-anchor="middle">
+<text x="250" y="426" font-size="28" fill-opacity=".95">EfficientNet-B0</text><text x="250" y="458" font-size="20" fill-opacity=".55">97.9% validation accuracy</text>
+<text x="640" y="426" font-size="28" fill-opacity=".95">Confidence gate</text><text x="640" y="458" font-size="20" fill-opacity=".55">deterministic code, not the model</text>
+<text x="1030" y="426" font-size="28" fill-opacity=".95">Chemical veto</text><text x="1030" y="458" font-size="20" fill-opacity=".55">registered-use table only</text>
+</g>
+<g font-size="24" text-anchor="middle" fill="#fff">
+<rect x="80" y="530" width="340" height="62" rx="31" fill-opacity=".12"/><text x="250" y="570" fill-opacity=".9">Advise</text>
+<rect x="470" y="530" width="340" height="62" rx="31" fill-opacity=".12"/><text x="640" y="570" fill-opacity=".9">Ask a clarifying question</text>
+<rect x="860" y="530" width="340" height="62" rx="31" fill-opacity=".12"/><text x="1030" y="570" fill-opacity=".9">Escalate to an agronomist</text>
+</g>
+<text x="80" y="672" fill="#fff" font-size="40" font-weight="700" letter-spacing="-1">Bhoomi</text>
+</svg>

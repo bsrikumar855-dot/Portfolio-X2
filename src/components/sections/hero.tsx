@@ -31,7 +31,7 @@ export function Hero() {
         <BlurFade inView={false} delay={0.05}>
           <div className="relative rounded-full">
             <Avatar className="size-28 border-2 border-background shadow-xl ring-4 ring-border md:size-36">
-              <AvatarImage alt={DATA.name} src={DATA.avatarUrl} className="object-cover" />
+              <AvatarImage alt={DATA.name} src={DATA.avatarUrl} className="origin-[50%_26%] scale-[1.55] object-cover" />
               <AvatarFallback>{DATA.initials}</AvatarFallback>
             </Avatar>
             <BorderBeam size={60} duration={6} />

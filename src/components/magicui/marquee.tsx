@@ -19,7 +19,7 @@ export function Marquee({ className, reverse, pauseOnHover = true, children, rep
           key={i}
           aria-hidden={i > 0}
           className={cn(
-            "flex shrink-0 animate-marquee justify-around [gap:var(--gap)]",
+            "flex shrink-0 animate-marquee justify-around will-change-transform [gap:var(--gap)]",
             pauseOnHover && "group-hover:[animation-play-state:paused]",
             reverse && "[animation-direction:reverse]"
           )}

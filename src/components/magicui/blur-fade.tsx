@@ -15,7 +15,7 @@ interface BlurFadeProps {
   blur?: string;
 }
 
-const BlurFade = ({ children, className, duration = 0.6, delay = 0, yOffset = 14, inView = true, inViewMargin = "-8% 0px", blur = "8px" }: BlurFadeProps) => {
+const BlurFade = ({ children, className, duration = 0.6, delay = 0, yOffset = 14, inView = true, inViewMargin = "-8% 0px", blur = "5px" }: BlurFadeProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const seen = useInView(ref, { once: true, margin: inViewMargin as never });

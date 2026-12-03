@@ -19,6 +19,8 @@ export type Project = {
   team?: string;
   principle?: string;
   video?: string;
+  /** Art is already 16:9 (most art is square). */
+  artWide?: boolean;
   metrics: { value: string; label: string }[];
   links: { label: string; href: string }[];
   sections: Section[];
@@ -33,4 +35,4 @@ export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug
 /** Public URL of a project page. The `.html` form is the canonical, already-indexed URL. */
 export const projectHref = (slug: string) => `/projects/${slug}.html`;
 
-export const projectArt = (p: Project) => `/assets/img/ph-proj-${p.index}-base.svg?v=2`;
+export const projectArt = (p: Project) => `/assets/img/ph-proj-${p.index}-base.svg?v=6`;

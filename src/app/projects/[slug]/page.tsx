@@ -1,8 +1,8 @@
-/* eslint-disable @next/next/no-img-element */
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArtFrame } from "@/components/art-frame";
 import { JsonLd } from "@/components/json-ld";
 import BlurFade from "@/components/magicui/blur-fade";
 import { ProjectCard } from "@/components/project-card";
@@ -106,8 +106,8 @@ export default async function ProjectPage({ params }: Props) {
         {p.video ? (
           <ProjectMedia video={p.video} title={p.title} />
         ) : (
-          <div className="overflow-hidden rounded-2xl border border-border bg-card">
-            <img src={projectArt(p).replace("-base", "-hover")} alt={`${p.title} illustration`} className="aspect-video w-full object-cover" />
+          <div className="overflow-hidden rounded-2xl border border-border">
+            <ArtFrame wide={p.artWide} src={projectArt(p).replace("-base", "-hover")} alt={`${p.title} illustration`} lazy={false} />
           </div>
         )}
       </BlurFade>
@@ -158,7 +158,7 @@ export default async function ProjectPage({ params }: Props) {
                           <div>
                             <div className="flex items-center gap-2 font-medium">
                               {st.name}
-                              {st.kind === "llm" && <Badge className="h-5 bg-amber-400 px-2 text-[10px] text-black hover:bg-amber-400">LLM</Badge>}
+                              {st.kind === "llm" && <Badge variant="outline" className="h-5 px-2 text-[10px]">Model</Badge>}
                               {st.kind === "core" && <Badge className="h-5 px-2 text-[10px]">Code</Badge>}
                             </div>
                             <p className="text-sm text-muted-foreground">{st.note}</p>

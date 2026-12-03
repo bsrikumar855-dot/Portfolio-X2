@@ -6,7 +6,7 @@ import { Education } from "@/components/sections/education";
 import { Faq } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
 import { Projects } from "@/components/sections/projects";
-import { Skills } from "@/components/sections/skills";
+import { Skills, Stack } from "@/components/sections/skills";
 import { faqLd, personLd } from "@/lib/seo";
 
 export default function Page() {
@@ -17,8 +17,9 @@ export default function Page() {
       <Hero />
       <About />
       <Projects />
-      <Achievements />
       <Skills />
+      <Achievements />
+      <Stack />
       <Education />
       <Faq />
       <Contact />

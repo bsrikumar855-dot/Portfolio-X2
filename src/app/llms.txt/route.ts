@@ -1,5 +1,5 @@
 import { PROJECTS, projectHref } from "@/data/projects";
-import { IDENTITY, RESUME, SITE_URL, SOCIAL } from "@/data/site";
+import { IDENTITY, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
 
 export const dynamic = "force-static";
 
@@ -13,11 +13,15 @@ export function GET() {
     "## Main pages",
     "",
     `- [About Shreekumar B](${SITE_URL}/about.html): who he is, what he builds, selected projects, education and links, with an FAQ`,
-    `- [Home](${SITE_URL}/): portfolio overview, ${PROJECTS.length} projects, wins, stack and an FAQ`,
+    `- [Home](${SITE_URL}/): portfolio overview, featured projects, skills, wins, stack and an FAQ`,
     "",
     "## Projects",
     "",
     ...[...PROJECTS].sort((a, b) => a.slug.localeCompare(b.slug)).map((p) => `- [${p.title}](${SITE_URL}${projectHref(p.slug)}): ${p.summary}`),
+    "",
+    "## Skills",
+    "",
+    ...SKILLSETS.map((k) => `- [${k.name}](${k.links[k.links.length - 1].href}): ${k.tagline} ${k.what}`),
     "",
     "## Optional",
     "",
