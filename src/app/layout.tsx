@@ -28,7 +28,7 @@ const playfair = localFont({
   display: "swap",
 });
 
-const TITLE = "Shreekumar B — AI Engineer & Full-System Builder, Coimbatore";
+const TITLE = "Shreekumar B - AI Engineer & Full-System Builder";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -73,7 +73,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <div className="relative z-10 mx-auto w-full max-w-5xl px-6 pb-40 pt-16 sm:pt-24">{children}</div>
             <footer className="relative z-10 mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 border-t border-border px-6 pb-28 pt-8 text-sm text-muted-foreground">
               <p>
-                © 2026 <strong className="font-semibold text-foreground">Shreekumar B.</strong> Coimbatore, India.
+                © 2026 <strong className="font-semibold text-foreground">Shreekumar B.</strong>
               </p>
               <nav aria-label="Footer" className="flex flex-wrap gap-5">
                 <Link href="/about.html" className="hover:text-brand">About</Link>

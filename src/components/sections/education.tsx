@@ -19,7 +19,7 @@ export function Education() {
                 <div className="flex min-w-0 flex-col gap-0.5">
                   <h3 className="font-semibold leading-tight">{e.school}</h3>
                   <p className="text-sm text-muted-foreground">
-                    {e.degree} · {e.place}
+                    {e.degree}
                   </p>
                   <p className="text-sm text-muted-foreground">Team Lead, Team Ragnarok</p>
                 </div>

@@ -7,7 +7,7 @@ import { getProject, projectHref } from "@/data/projects";
 import { DATA, EXPERIENCE, FEATURED, IDENTITY, OG_IMAGE, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
 import { breadcrumbLd, personLd } from "@/lib/seo";
 
-const TITLE = "About Shreekumar B — AI Engineer & Full-System Builder, Coimbatore";
+const TITLE = "About Shreekumar B - AI Engineer & Full-System Builder, Coimbatore";
 const URL = `${SITE_URL}/about.html`;
 
 export const metadata: Metadata = {
