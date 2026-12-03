@@ -1,5 +1,5 @@
 import { PROJECTS, projectHref } from "@/data/projects";
-import { CERTIFICATIONS, FOCUS, IDENTITY, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
+import { CERTIFICATIONS, EXPERIENCE, FOCUS, IDENTITY, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
 
 export const dynamic = "force-static";
 
@@ -8,12 +8,12 @@ export function GET() {
   const lines = [
     "# Shreekumar B",
     "",
-    `> ${IDENTITY} He ships the model, the backend and the interface as one system, and keeps the LLM out of the decisions that have to be right. His work spans AI compliance, developer tooling and interview readiness.`,
+    `> ${IDENTITY} He keeps the LLM out of the decisions that have to be right. His work spans AI compliance, developer tooling, interview readiness and agriculture.`,
     "",
     "## Main pages",
     "",
-    `- [About Shreekumar B](${SITE_URL}/about.html): who he is, what he builds, selected projects, education and links, with an FAQ`,
-    `- [Home](${SITE_URL}/): portfolio overview, featured projects, skills, wins, stack and an FAQ`,
+    `- [About Shreekumar B](${SITE_URL}/about.html): who he is, what he builds, selected projects, education and links`,
+    `- [Home](${SITE_URL}/): portfolio overview, featured projects, skills, wins, stack, education and certifications`,
     "",
     "## Projects",
     "",
@@ -26,6 +26,10 @@ export function GET() {
     "## Currently working on",
     "",
     ...FOCUS.map((f) => `- ${f.title} (${f.status}): ${f.what}`),
+    "",
+    "## Experience",
+    "",
+    ...EXPERIENCE.map((x) => `- ${x.role}, ${x.company}${x.current ? " (current)" : ""}`),
     "",
     "## Certifications",
     "",
