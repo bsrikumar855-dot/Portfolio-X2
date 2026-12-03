@@ -8,6 +8,8 @@ export const OG_IMAGE = `${SITE_URL}/assets/img/og.png`;
 export const PROFILE_IMAGE = `${SITE_URL}/assets/img/profile.png`;
 export const RESUME = "/assets/Shreekumar-B-Resume.pdf";
 
+export const GITHUB_USER = "bsrikumar855-dot";
+
 export const SOCIAL = {
   github: "https://github.com/bsrikumar855-dot",
   linkedin: "https://linkedin.com/in/shreekumar-b-103922381",

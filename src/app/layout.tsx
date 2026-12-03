@@ -4,6 +4,7 @@ import Link from "next/link";
 import "./globals.css";
 import { Aurora } from "@/components/aurora";
 import { ButtonSounds, SoundToggle } from "@/components/button-sounds";
+import { ChatMount } from "@/components/chat/chat-mount";
 import { PerfGuard } from "@/components/perf-guard";
 import { ThemeFx } from "@/components/theme-fx";
 import Navbar from "@/components/navbar";
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </nav>
             </footer>
             <Navbar />
+            <ChatMount />
             <ThemeFx />
           </TooltipProvider>
         </ThemeProvider>
