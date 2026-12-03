@@ -67,6 +67,7 @@ Vercel, framework preset **Next.js** (also set in `vercel.json`). Push a branch 
 ## Credits and licences
 
 - Starting point: the [Magic UI portfolio template](https://github.com/magicuidesign/portfolio) by Dillion Verma, MIT licence (see `LICENSE-portfolio-template`). Components in `src/components/magicui/` follow [Magic UI](https://magicui.design).
+- Click sound: `mx-master-3` from [`button-sounds`](https://github.com/joshwcomeau/button-sounds) by Josh W. Comeau, MIT licence. The one MP3 is self-hosted in `public/sounds/btn/`. Visitors can switch it off in the footer.
 - Fonts: **Mona Sans** and **Playfair Display**, both SIL Open Font License 1.1 (see `src/fonts/LICENSES.md`).
 - Libraries: Next.js, React, Tailwind CSS, Radix UI, `motion`, [Lenis](https://github.com/darkroomengineering/lenis) (MIT).
 - Photos, signature and project text: © Shreekumar B.

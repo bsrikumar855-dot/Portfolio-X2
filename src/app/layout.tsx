@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import "./globals.css";
 import { Aurora } from "@/components/aurora";
+import { ButtonSounds, SoundToggle } from "@/components/button-sounds";
 import Navbar from "@/components/navbar";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SmoothScroll } from "@/components/smooth-scroll";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange>
           <TooltipProvider delayDuration={0}>
             <SmoothScroll />
+            <ButtonSounds />
             <ScrollProgress />
             <Aurora />
             <div className="relative z-10 mx-auto w-full max-w-5xl px-6 pb-40 pt-16 sm:pt-24">{children}</div>
@@ -72,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer" className="hover:text-brand">GitHub</a>
                 <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-brand">LinkedIn</a>
                 <a href={RESUME} target="_blank" rel="noopener noreferrer" className="hover:text-brand">Résumé</a>
+                <SoundToggle />
               </nav>
             </footer>
             <Navbar />
