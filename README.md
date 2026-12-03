@@ -4,7 +4,7 @@ AI engineer and full-system builder, Coimbatore, India. Live at <https://shreeku
 
 Built with Next.js 16 (App Router, static generation), React 19, Tailwind CSS 4, shadcn/ui and Magic UI-style components, `motion` for animation and Lenis for smooth scrolling. It started from the open-source [Magic UI portfolio template](https://github.com/magicuidesign/portfolio) and is filled with my own content, a black-and-white theme and SEO setup.
 
-- **Home** (`/`): hero, about, four featured projects, two skills, wins timeline, stack marquee, education, FAQ, contact.
+- **Home** (`/`): hero, about, four featured projects, two skills, wins timeline, stack marquee, education, certifications, contact (the FAQ lives on the About page).
 - **About** (`/about.html`): who I am, what I build, selected projects, education, links, FAQ.
 - **Project pages** (`/projects/<slug>.html`): a case study for every project (17 pages; four are featured on the home page) (UNBLUFF, PRYSM and DriftCheck include launch videos).
 - **Résumé**: `public/assets/Shreekumar-B-Resume.pdf`.
