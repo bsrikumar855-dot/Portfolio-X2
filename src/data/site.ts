@@ -178,7 +178,7 @@ export const EXPERIENCE: Experience[] = [
 
 // The stack as listed on the portfolio. The chat repeats it to recruiters, so keep only what is really used.
 export const STACK: { name: string; items: string[] }[] = [
-  { name: "Languages", items: ["Python", "TypeScript", "JavaScript", "Java", "SQL"] },
+  { name: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL"] },
   {
     name: "AI & ML",
     items: ["MCP", "LLM agents", "Agentic systems", "Multi-agent systems", "LLMs", "RAG", "Embeddings", "Evaluation sets", "Claude API", "Claude Code", "Codex", "Gemini API", "ChromaDB", "OCR", "YOLO", "PyTorch", "TensorFlow", "pandas", "matplotlib"],

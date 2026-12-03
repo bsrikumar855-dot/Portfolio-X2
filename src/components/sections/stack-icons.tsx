@@ -6,7 +6,7 @@ import {
 
 type Icon = { path: string; title: string };
 
-// Brand marks from simple-icons (CC0), drawn in the text colour. Items without a mark (LLMs, RAG, OCR, Java, SQL…) show text only.
+// Brand marks from simple-icons (CC0), drawn in the text colour. Items without a mark (LLMs, RAG, OCR, SQL…) show text only.
 const ICONS: Record<string, Icon> = {
   Python: siPython,
   TypeScript: siTypescript,
