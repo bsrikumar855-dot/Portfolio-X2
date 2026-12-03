@@ -18,11 +18,15 @@ export function ButtonSounds() {
     document.documentElement.dataset.sound = safeStorage.get(STORAGE_KEY) === "off" ? "off" : "on";
 
     let api: typeof import("button-sounds") | null = null;
-    import("button-sounds").then((m) => {
-      m.setPath("/sounds/btn");
-      m.load(SOUND);
-      api = m;
-    });
+    // Wait until the page has finished opening (and the browser is idle) before fetching the sound
+    const start = () =>
+      import("button-sounds").then((m) => {
+        m.setPath("/sounds/btn");
+        m.load(SOUND);
+        api = m;
+      });
+    const after = () => window.setTimeout(() => ("requestIdleCallback" in window ? window.requestIdleCallback(start, { timeout: 4000 }) : start()), 2500);
+    const timer = document.readyState === "complete" ? after() : (window.addEventListener("load", after, { once: true }), 0);
 
     const onDown = (e: PointerEvent) => {
       if (!api || isOff() || (e.pointerType === "mouse" && e.button !== 0)) return;
@@ -35,7 +39,11 @@ export function ButtonSounds() {
     };
 
     document.addEventListener("pointerdown", onDown, { capture: true });
-    return () => document.removeEventListener("pointerdown", onDown, { capture: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("load", after);
+      document.removeEventListener("pointerdown", onDown, { capture: true });
+    };
   }, []);
 
   return null;

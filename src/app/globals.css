@@ -317,3 +317,13 @@ html[data-perf="low"] .hb-spot,
 html[data-perf="low"] .lg-glass::after {
   display: none;
 }
+
+/* Opening animation: pure CSS, so the page is visible at first paint instead of waiting for JavaScript.
+   Stagger with --d (delay), --t (duration) and --y (rise). */
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, var(--y, 14px), 0); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise var(--t, 0.6s) cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
+}

@@ -41,7 +41,7 @@ function NavLink({ href, label, children }: { href: string; label: string; child
 
 export default function Navbar() {
   return (
-    <nav aria-label="Primary" className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center">
+    <nav aria-label="Primary" className="rise pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center" style={{ "--d": "0.45s", "--t": "0.6s", "--y": "18px" } as React.CSSProperties}>
       <Dock className="pointer-events-auto relative mx-0 flex h-14 w-max shrink-0 origin-bottom scale-[0.74] gap-1 min-[400px]:scale-[0.86] border-0 bg-transparent p-2 sm:scale-100 sm:gap-2">
         <LiquidGlass />
         {DATA.navbar.map((item) => (

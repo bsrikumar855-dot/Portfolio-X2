@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  images: { formats: ["image/avif", "image/webp"] },
   reactStrictMode: true,
 
   // The previous static site served pages as /about.html and /projects/<slug>.html, and Google has
