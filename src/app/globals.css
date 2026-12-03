@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --animate-marquee: marquee var(--duration, 40s) linear infinite;
+  --animate-aurora-a: aurora-a 22s ease-in-out infinite alternate;
+  --animate-aurora-b: aurora-b 28s ease-in-out infinite alternate;
+}
+
+/* Brand: dark green #282c20 with lime #d2ff00, carried over from the previous site. */
+:root {
+  --radius: 0.75rem;
+  --background: #f4f4ed;
+  --foreground: #1d2117;
+  --card: #fbfbf6;
+  --card-foreground: #1d2117;
+  --popover: #fbfbf6;
+  --popover-foreground: #1d2117;
+  --primary: #282c20;
+  --primary-foreground: #f4f4ed;
+  --secondary: #e9ebdf;
+  --secondary-foreground: #282c20;
+  --muted: #e9ebdf;
+  --muted-foreground: #5c6150;
+  --accent: #e9ebdf;
+  --accent-foreground: #282c20;
+  --destructive: #c0392b;
+  --border: #d6d9c8;
+  --input: #d6d9c8;
+  --ring: #6a8300;
+  --brand: #55690a;
+}
+
+.dark {
+  --background: #1f231a;
+  --foreground: #f4f4ed;
+  --card: #282c20;
+  --card-foreground: #f4f4ed;
+  --popover: #282c20;
+  --popover-foreground: #f4f4ed;
+  --primary: #d2ff00;
+  --primary-foreground: #1d2117;
+  --secondary: #30352a;
+  --secondary-foreground: #f4f4ed;
+  --muted: #30352a;
+  --muted-foreground: #b4b8a5;
+  --accent: #30352a;
+  --accent-foreground: #f4f4ed;
+  --destructive: #ff6b5e;
+  --border: rgb(180 184 165 / 0.2);
+  --input: rgb(180 184 165 / 0.25);
+  --ring: #d2ff00;
+  --brand: #d2ff00;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap, 1rem))); }
+}
+@keyframes aurora-a {
+  0% { transform: translate3d(-8%, -6%, 0) scale(1); }
+  100% { transform: translate3d(10%, 8%, 0) scale(1.25); }
+}
+@keyframes aurora-b {
+  0% { transform: translate3d(8%, 4%, 0) scale(1.1); }
+  100% { transform: translate3d(-10%, -8%, 0) scale(0.95); }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: var(--brand);
+    color: var(--background);
+  }
+  /* Lenis owns the scrolling, so native smooth scrolling must be off while it runs */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}

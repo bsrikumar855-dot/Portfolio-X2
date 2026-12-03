@@ -1,0 +1,869 @@
+[
+ {
+  "slug": "unbluff",
+  "title": "UNBLUFF",
+  "cat": "AI / Education",
+  "role": "Builder",
+  "status": "Working build · live Gemini grading",
+  "video": "unbluff",
+  "principle": "Your resume says you’re ready. Let’s prove it.",
+  "summary": "A mock placement interviewer that checks every claim on a resume against a target role and shows what the student can defend.",
+  "tech": [
+   "Gemini API",
+   "TypeScript",
+   "React",
+   "Express",
+   "Firestore",
+   "Cloud Run"
+  ],
+  "metrics": [
+   {
+    "value": "1,168",
+    "label": "Backend tests"
+   },
+   {
+    "value": "3",
+    "label": "Interrogation levels per claim"
+   }
+  ],
+  "links": [],
+  "sections": [
+   {
+    "title": "Context",
+    "paragraphs": [
+     "A student needs to know what to prepare, where they stand, what to improve and how to prepare. A resume full of claims says nothing about which of them the student can actually defend in an interview.",
+     "UNBLUFF turns the resume into a list of verifiable claims for a chosen role, then interrogates each one."
+    ]
+   },
+   {
+    "title": "Approach",
+    "paragraphs": [
+     "Every claim is probed on three levels: what you built, how it works, and why, including when not to use it. One follow-up is allowed per level when an answer is too vague. Each claim ends Defended, Shaky, Bluff or Honest gap.",
+     "The LLM only returns per-criterion booleans plus quotes. A criterion counts only if its quote is a verbatim substring of the student’s answer. Everything else is plain, unit-tested code, so the same answers always get the same score."
+    ]
+   },
+   {
+    "title": "System",
+    "paragraphs": [
+     "The model grades against criteria and quotes evidence. Code decides pass or fail, verdicts, readiness and priorities."
+    ],
+    "diagram": {
+     "caption": "The model quotes, the code decides",
+     "steps": [
+      {
+       "name": "Resume to claims",
+       "note": "Claims mapped to the role’s weighted skills; unclaimed required skills become blind spots",
+       "kind": ""
+      },
+      {
+       "name": "Three-level interrogation",
+       "note": "What, how and why, with one follow-up per level",
+       "kind": "llm"
+      },
+      {
+       "name": "Evidence guard",
+       "note": "A criterion counts only if its quote is verbatim in the answer",
+       "kind": "core"
+      },
+      {
+       "name": "Deterministic scoring",
+       "note": "Verdicts, proficiency, readiness, coverage and priorities",
+       "kind": "core"
+      },
+      {
+       "name": "Fix tasks and retest",
+       "note": "A targeted task per weak claim, then a delayed fresh-scenario retest",
+       "kind": ""
+      }
+     ]
+    }
+   },
+   {
+    "title": "Build",
+    "bullets": [
+     "Report with readiness (0 to 100), role coverage, a resume heatmap and per-skill states, each backed by verbatim quotes",
+     "Top three priorities ranked by weight times one minus proficiency, with a root cause per weak claim and honest resume rewrites",
+     "Root-cause diagnosis from a per-skill prerequisite list, kept only if it matches the list exactly, at no extra LLM call",
+     "A 7-day plan, a 4-week roadmap preview and a delayed, interleaved retest that unlocks after two other claims",
+     "Gemini through the official Google Gen AI SDK with structured output and a fallback model; Firestore, Cloud Run and Secret Manager implemented for deployment",
+     "Strict request schemas, rate limits, prompt-injection defence and an accessible interface"
+    ]
+   },
+   {
+    "title": "Challenges",
+    "bullets": [
+     "Keeping the model from deciding the score. A fooled model still cannot pass a criterion, because the evidence guard checks the quote against the real answer.",
+     "Proving improvement rather than memorisation. The retest is a new scenario, never a repeat, and records how many other claims came between.",
+     "Keeping cost down: report output is cached per claim, calls are limited to two at a time, and a quota cooldown keeps the free tier usable."
+    ]
+   },
+   {
+    "title": "Result",
+    "paragraphs": [
+     "A working build with live Gemini grading. The deterministic core has 100% line coverage, with 1,168 backend tests and 382 frontend tests passing at the latest run. Cloud deployment is implemented but not yet deployed."
+    ]
+   },
+   {
+    "title": "Learnings",
+    "paragraphs": [
+     "Let the model gather evidence and let code make the judgement. That is what makes a score repeatable and defensible."
+    ]
+   }
+  ],
+  "index": 1,
+  "related": [
+   "grademind",
+   "drishta",
+   "prysm"
+  ]
+ },
+ {
+  "slug": "prysm",
+  "title": "PRYSM",
+  "cat": "AI / Compliance",
+  "role": "Team Lead",
+  "team": "Team Ragnarok",
+  "status": "Current build",
+  "video": "prysm",
+  "principle": "Deterministic core, LLM language layer.",
+  "summary": "A continuous AI compliance operating system: an LLM gateway with a tamper-evident evidence trail.",
+  "tech": [
+   "Fastify",
+   "Next.js",
+   "FastAPI",
+   "Postgres / RLS",
+   "BullMQ"
+  ],
+  "metrics": [
+   {
+    "value": "11",
+    "label": "Architecture decision records"
+   },
+   {
+    "value": "5",
+    "label": "Services in the M0 monorepo"
+   }
+  ],
+  "links": [
+   {
+    "label": "GitHub",
+    "href": "https://github.com/bsrikumar855-dot/PRYSM"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Context",
+    "paragraphs": [
+     "PRYSM is a multi-tenant compliance platform, built by Team Ragnarok. It turns AI regulations into versioned controls and enforces them inline through an LLM gateway.",
+     "It began as a GST, ROC and statutory audit-intelligence platform: FastAPI, React, Groq with LLaMA 3.3, an 18-point deterministic compliance rule engine, ChromaDB and ReportLab. The current version is the operating system that grew from it."
+    ]
+   },
+   {
+    "title": "Approach",
+    "paragraphs": [
+     "Compliance cannot rest on a model’s say-so, so the design rules are written down in 11 ADRs. LLM findings never close a control: a human has to confirm. Every obligation must cite exact source text, and code checks the citation. Tenant isolation is enforced twice, with Postgres RLS and in the application layer."
+    ]
+   },
+   {
+    "title": "System",
+    "diagram": {
+     "caption": "How a control is enforced",
+     "steps": [
+      {
+       "name": "Versioned controls",
+       "note": "AI regulations turned into controls, each citing exact source text",
+       "kind": "core"
+      },
+      {
+       "name": "LLM gateway",
+       "note": "Enforces controls inline on language-model calls",
+       "kind": "llm"
+      },
+      {
+       "name": "Human confirmation",
+       "note": "An LLM finding never closes a control on its own",
+       "kind": "core"
+      },
+      {
+       "name": "Hash-chained evidence trail",
+       "note": "Tamper-evident and verifiable offline",
+       "kind": "core"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Build",
+    "bullets": [
+     "M0 monorepo: pnpm and Turbo with uv, five services, Drizzle and SQL migrations, Valkey, OpenTelemetry",
+     "CI gates for wording rules and TODO tracking",
+     "LLM gateway and hash-chained evidence trail",
+     "11 ADRs recording the design rules",
+     "First version: 18-point deterministic compliance rule engine on FastAPI, React, Groq/LLaMA 3.3, ChromaDB and ReportLab"
+    ]
+   },
+   {
+    "title": "Challenges",
+    "bullets": [
+     "Multi-tenant isolation that does not rest on one layer: Postgres RLS plus app-layer checks.",
+     "Keeping LLM findings advisory. They never close a control without human confirmation.",
+     "Making obligations checkable: each one must cite exact source text, and code verifies the citation.",
+     "An evidence trail that can be verified offline, which is why it is hash-chained."
+    ]
+   },
+   {
+    "title": "Result",
+    "paragraphs": [
+     "The M0 foundation is built: a five-service monorepo with migrations, Valkey, OpenTelemetry and CI gates, governed by 11 ADRs. The platform itself is still being architected."
+    ]
+   },
+   {
+    "title": "Learnings",
+    "paragraphs": [
+     "Trust is an architecture decision. Deciding where the model may speak, and where it may not, comes first."
+    ]
+   }
+  ],
+  "index": 2,
+  "related": [
+   "prysm-engine",
+   "unbluff",
+   "driftcheck"
+  ]
+ },
+ {
+  "slug": "driftcheck",
+  "title": "DriftCheck",
+  "cat": "Developer Tools / CLI",
+  "role": "Creator",
+  "status": "Published on npm",
+  "video": "driftcheck",
+  "summary": "An open-source CLI that verifies a live deployment actually works, catching failures a green build hides.",
+  "tech": [
+   "TypeScript",
+   "Node.js",
+   "npm",
+   "GitHub Actions"
+  ],
+  "metrics": [
+   {
+    "value": "91",
+    "label": "Tests passing"
+   }
+  ],
+  "links": [
+   {
+    "label": "npm",
+    "href": "https://www.npmjs.com/package/@shreekumar007/driftcheck"
+   },
+   {
+    "label": "GitHub",
+    "href": "https://github.com/bsrikumar855-dot/DriftCheck"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Context",
+    "paragraphs": [
+     "A green build does not mean a working deployment. DriftCheck is an open-source CLI for post-deploy verification: it checks that the live deployment actually works."
+    ]
+   },
+   {
+    "title": "Approach",
+    "paragraphs": [
+     "Test the thing users reach, not the thing CI built. DriftCheck runs against the deployed site and is itself tested against a deliberately broken one."
+    ]
+   },
+   {
+    "title": "System",
+    "diagram": {
+     "caption": "What a green build can hide",
+     "steps": [
+      {
+       "name": "Green build",
+       "note": "CI passes",
+       "kind": ""
+      },
+      {
+       "name": "Live deployment",
+       "note": "Can still be broken",
+       "kind": ""
+      },
+      {
+       "name": "DriftCheck",
+       "note": "Verifies the live deployment actually works",
+       "kind": "core"
+      }
+     ]
+    }
+   },
+   {
+    "title": "Build",
+    "bullets": [
+     "Published to npm as @shreekumar007/driftcheck",
+     "TypeScript and Node.js CLI",
+     "CI on GitHub Actions",
+     "A deliberately broken Vercel fixture used as a negative test",
+     "91 passing tests"
+    ]
+   },
+   {
+    "title": "Challenges",
+    "bullets": [
+     "Proving the tool fails when it should: the broken Vercel fixture exists so the negative case is tested, not assumed."
+    ]
+   },
+   {
+    "title": "Result",
+    "paragraphs": [
+     "Published on npm with CI and 91 passing tests."
+    ]
+   },
+   {
+    "title": "Learnings",
+    "paragraphs": [
+     "A verifier needs a negative test. Without a known-broken target, a pass means nothing."
+    ]
+   }
+  ],
+  "index": 3,
+  "related": [
+   "prysm-engine",
+   "auto-builder",
+   "buy-or-wait"
+  ]
+ },
+ {
+  "slug": "buy-or-wait",
+  "title": "Buy or Wait?",
+  "cat": "Agent / Claude Code",
+  "status": "HackerRank Orchestrate · Global rank #51",
+  "summary": "An AI financial-affordability agent built with Claude Code for HackerRank Orchestrate.",
+  "tech": [
+   "Claude Code",
+   "AI agent"
+  ],
+  "metrics": [
+   {
+    "value": "#51",
+    "label": "Global rank"
+   },
+   {
+    "value": "70.7",
+    "label": "Score out of 100"
+   }
+  ],
+  "links": [],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "An AI financial-affordability agent built with Claude Code for HackerRank Orchestrate."
+    ]
+   },
+   {
+    "title": "Result",
+    "paragraphs": [
+     "Global rank #51 with a score of 70.7/100. In an earlier round of the same competition the global rank was #209."
+    ]
+   }
+  ],
+  "index": 4,
+  "related": [
+   "beforecook",
+   "auto-builder",
+   "unbluff"
+  ]
+ },
+ {
+  "slug": "aquaverse",
+  "title": "Aquaverse",
+  "cat": "Aquaculture / FastAPI",
+  "status": "Project",
+  "summary": "A predictive analytics backend for fish and shrimp aquaculture in Tamil Nadu.",
+  "tech": [
+   "FastAPI",
+   "Forecasting"
+  ],
+  "metrics": [],
+  "links": [],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "A predictive analytics backend for fish and shrimp aquaculture in Tamil Nadu."
+    ]
+   },
+   {
+    "title": "Highlights",
+    "bullets": [
+     "Water-quality forecasting",
+     "Pond digital twins",
+     "A guardrailed advisory LLM"
+    ]
+   }
+  ],
+  "index": 5,
+  "related": [
+   "vayu",
+   "drishta",
+   "ahal-ai"
+  ]
+ },
+ {
+  "slug": "vayu",
+  "title": "VAYU",
+  "cat": "ISRO BAH 2026",
+  "team": "Team Ragnarok",
+  "status": "Submission (not a win)",
+  "summary": "Team Ragnarok’s submission for ISRO Bharat Antariksh Hackathon 2026, PS-3: surface AQI and HCHO hotspot identification.",
+  "tech": [
+   "ISRO BAH 2026",
+   "PS-3"
+  ],
+  "metrics": [],
+  "links": [],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "Team Ragnarok’s submission for ISRO Bharat Antariksh Hackathon 2026, problem statement 3: surface AQI and HCHO hotspot identification."
+    ]
+   },
+   {
+    "title": "Result",
+    "paragraphs": [
+     "A submission to the hackathon. It was not a win, and it is listed here as part of the record."
+    ]
+   }
+  ],
+  "index": 6,
+  "related": [
+   "aquaverse",
+   "prysm",
+   "ahal-ai"
+  ]
+ },
+ {
+  "slug": "prysm-engine",
+  "title": "PRYSM Engine",
+  "cat": "Agent Security",
+  "status": "MVP, not released",
+  "team": "Team Ragnarok",
+  "summary": "A deterministic runtime policy gate for AI agent tool calls. It sits between an agent and its tools and decides allow or deny from a versioned policy, never from prompt text.",
+  "tech": [
+   "TypeScript",
+   "Policy engine",
+   "Hash-chained audit"
+  ],
+  "metrics": [],
+  "links": [
+   {
+    "label": "GitHub",
+    "href": "https://github.com/bsrikumar855-dot/PRYSM-ENGINE"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "PRYSM Engine is a deterministic, runtime policy gate for AI agent tool calls. It decides allow or deny from a versioned policy (never from prompt text) and records a privacy-aware, hash-chained audit trail."
+    ]
+   },
+   {
+    "title": "What it does",
+    "bullets": [
+     "Enforces policy on tool calls routed through it: unknown tools, unauthorised tools, bad arguments and tainted-session external actions are blocked before the tool runs.",
+     "In the default fail-closed mode, a call it cannot decide on does not go through."
+    ]
+   },
+   {
+    "title": "What it does not do",
+    "bullets": [
+     "It does not detect or stop prompt injection itself. It limits what an injected agent can do.",
+     "Provenance and session taint are asserted by the host and not verified by PRYSM.",
+     "The audit chain is tamper-evident, not tamper-proof."
+    ]
+   },
+   {
+    "title": "Status",
+    "paragraphs": [
+     "MVP, not released. Milestones M0 to M5 are complete; M6, the final review and delivery report, is in progress. Measured results, with their limits, are documented in the repository."
+    ]
+   }
+  ],
+  "index": 7,
+  "related": [
+   "prysm",
+   "secure-support-rag",
+   "driftcheck"
+  ]
+ },
+ {
+  "slug": "auto-builder",
+  "title": "AUTO-BUILDER",
+  "cat": "Claude Code",
+  "status": "Open source",
+  "summary": "An autonomous engineering system for Claude Code: from idea to verified software.",
+  "tech": [
+   "Claude Code",
+   "Agent workflows"
+  ],
+  "metrics": [],
+  "links": [
+   {
+    "label": "Website",
+    "href": "https://bsrikumar855-dot.github.io/ClaudeCODE-Autonomous-skills/"
+   },
+   {
+    "label": "GitHub",
+    "href": "https://github.com/bsrikumar855-dot/ClaudeCODE-Autonomous-skills"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "AUTO-BUILDER transforms high-level project goals into structured engineering workflows inside Claude Code."
+    ]
+   },
+   {
+    "title": "What it does",
+    "bullets": [
+     "Discovers requirements",
+     "Researches solutions",
+     "Designs the architecture",
+     "Coordinates specialist agents",
+     "Implements features",
+     "Verifies the result"
+    ]
+   }
+  ],
+  "index": 8,
+  "related": [
+   "driftcheck",
+   "buy-or-wait",
+   "beforecook"
+  ]
+ },
+ {
+  "slug": "grademind",
+  "title": "GradeMIND v2",
+  "cat": "AI Grading",
+  "status": "Rebuild in progress",
+  "summary": "Examiner-assisted grading of handwritten answer scripts.",
+  "tech": [
+   "OCR",
+   "Docker Compose",
+   "FastAPI"
+  ],
+  "metrics": [],
+  "links": [
+   {
+    "label": "GitHub (v2)",
+    "href": "https://github.com/bsrikumar855-dot/GradeMIND-Reloded"
+   },
+   {
+    "label": "GitHub (v1)",
+    "href": "https://github.com/bsrikumar855-dot/GradeMIND"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "GradeMIND v2 is a rebuild of GradeMIND focused on examiner-assisted grading of handwritten answer scripts. It runs as a local stack with an OCR service and an end-to-end smoke check."
+    ]
+   },
+   {
+    "title": "GradeMIND v1",
+    "paragraphs": [
+     "AI-assisted grading for handwritten exam answer sheets. Upload a scanned answer sheet; GradeMIND OCRs it, evaluates it against an answer key (or autonomously, with no answer key at all) and produces a per-question score breakdown with concept coverage, feedback and a downloadable report."
+    ],
+    "bullets": [
+     "Backend: FastAPI, SQLAlchemy and PostgreSQL, with JWT authentication"
+    ]
+   }
+  ],
+  "index": 9,
+  "related": [
+   "unbluff",
+   "drishta",
+   "ahal-ai"
+  ]
+ },
+ {
+  "slug": "beforecook",
+  "title": "BeforeCOOK",
+  "cat": "AI Agent",
+  "status": "HackerRank Orchestrate · October 2026",
+  "summary": "A deletion-audit agent: for every deletion request, it decides what was asked, finds the subject’s records and reports whether deletion is complete.",
+  "tech": [
+   "Python",
+   "AI agent"
+  ],
+  "metrics": [],
+  "links": [
+   {
+    "label": "GitHub",
+    "href": "https://github.com/bsrikumar855-dot/BeforeCOOK"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "Ghost Data Still Exists: for every request in a dataset of deletion requests, the agent decides whether deletion was requested, reconstructs the subject’s current and historical identifiers, attributes records to the subject and rebuilds each record’s state at the audit date from the evidence."
+    ]
+   },
+   {
+    "title": "Output",
+    "paragraphs": [
+     "It applies the deletion rules and writes COMPLETE, INCOMPLETE or NOT_APPLICABLE for each request, together with an ordered plan of steps."
+    ]
+   },
+   {
+    "title": "Documentation",
+    "paragraphs": [
+     "The design, decisions and rejected alternatives are written up in the repository, along with measured results and a usage report."
+    ]
+   }
+  ],
+  "index": 10,
+  "related": [
+   "buy-or-wait",
+   "auto-builder",
+   "prysm-engine"
+  ]
+ },
+ {
+  "slug": "secure-support-rag",
+  "title": "Secure Support RAG",
+  "cat": "RAG",
+  "status": "Project",
+  "summary": "A security-hardened customer support RAG system built for a fictional electronics retailer.",
+  "tech": [
+   "Python",
+   "FastAPI",
+   "ChromaDB"
+  ],
+  "metrics": [],
+  "links": [
+   {
+    "label": "GitHub",
+    "href": "https://github.com/bsrikumar855-dot/Rag-Chatbot"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "An enterprise-style, security-hardened customer support RAG system for “Acme Electronics Customer Support”. It evolved from a traditional RAG chatbot into a production-style support system."
+    ]
+   },
+   {
+    "title": "Highlights",
+    "bullets": [
+     "Metadata-aware vector database query authorisation before the LLM is called",
+     "Non-bypassable input, retrieval and output guardrails"
+    ]
+   }
+  ],
+  "index": 11,
+  "related": [
+   "prysm-engine",
+   "prysm",
+   "ahal-ai"
+  ]
+ },
+ {
+  "slug": "drishta",
+  "title": "Drishta",
+  "cat": "Education AI",
+  "status": "Project",
+  "summary": "An explainable, signal-based early-warning system for student mentors.",
+  "tech": [
+   "Python"
+  ],
+  "metrics": [],
+  "links": [
+   {
+    "label": "GitHub",
+    "href": "https://github.com/bsrikumar855-dot/Student-AI-Mentor"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "Drishta continuously tracks academic and engagement signals for every student in a cohort, converts them into a transparent risk score, forecasts where each student is headed and turns risk into action for the mentor."
+    ]
+   }
+  ],
+  "index": 12,
+  "related": [
+   "unbluff",
+   "grademind",
+   "aquaverse"
+  ]
+ },
+ {
+  "slug": "ahal-ai",
+  "title": "AHAL AI",
+  "cat": "Dev Tools",
+  "status": "Project",
+  "summary": "An AI-powered developer intelligence system: turn any codebase into structured, queryable knowledge.",
+  "tech": [
+   "LLM analysis",
+   "Developer tools"
+  ],
+  "metrics": [],
+  "links": [
+   {
+    "label": "GitHub",
+    "href": "https://github.com/bsrikumar855-dot/AHAL-AI"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "AHAL AI converts any codebase (a pasted snippet, a zipped project or a live GitHub repository) into structured, queryable knowledge using multi-pass LLM analysis."
+    ]
+   },
+   {
+    "title": "What it extracts",
+    "bullets": [
+     "Architecture",
+     "Execution flows",
+     "Dependencies",
+     "Risks",
+     "Answers to natural-language questions about the code"
+    ]
+   }
+  ],
+  "index": 13,
+  "related": [
+   "auto-builder",
+   "secure-support-rag",
+   "driftcheck"
+  ]
+ },
+ {
+  "slug": "vidiyal",
+  "title": "Vidiyal",
+  "cat": "Hackathon Winner",
+  "status": "Winner · Crowdera UI/UX Hackathon",
+  "summary": "A cinematic nonprofit donation and crisis-response platform, designed and built within hours for a UI/UX hackathon.",
+  "tech": [
+   "Next.js",
+   "TypeScript"
+  ],
+  "metrics": [],
+  "links": [
+   {
+    "label": "GitHub",
+    "href": "https://github.com/bsrikumar855-dot/Vidiyal-UI-UX"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "Vidiyal (“A new dawn for every life”) is a cinematic nonprofit donation platform. It combines premium UI/UX, cinematic storytelling, immersive animation and an India-centred visual identity to connect people with real human stories."
+    ]
+   },
+   {
+    "title": "Result",
+    "paragraphs": [
+     "Winner of the Crowdera UI/UX Hackathon."
+    ]
+   }
+  ],
+  "index": 14,
+  "related": [
+   "crowdera-ngo",
+   "frame-in-goa",
+   "unbluff"
+  ]
+ },
+ {
+  "slug": "frame-in-goa",
+  "title": "Frame In Goa",
+  "cat": "Web App",
+  "status": "Built for HH Goa 2026 shortlisting task",
+  "summary": "Upload a photo and get a branded Hacker House Goa 2026 graphic back in a couple of seconds. No signup, no cropping step.",
+  "tech": [
+   "TypeScript",
+   "Web app"
+  ],
+  "metrics": [],
+  "links": [
+   {
+    "label": "Live",
+    "href": "https://hacker-house-goa-phi.vercel.app"
+   },
+   {
+    "label": "GitHub",
+    "href": "https://github.com/bsrikumar855-dot/HackerHouse-GOA-"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "A frame and ID generator for Hacker House Goa 2026, built for the shortlisting task."
+    ]
+   },
+   {
+    "title": "Formats",
+    "bullets": [
+     "PFP frame, 1080 × 1080: a circular frame that survives X’s avatar crop, with branding inside the circle",
+     "Builder ID, 1200 × 630: an event-pass layout with photo, name, stack and role, a generated builder class and a pass number"
+    ]
+   }
+  ],
+  "index": 15,
+  "related": [
+   "vidiyal",
+   "crowdera-ngo",
+   "auto-builder"
+  ]
+ },
+ {
+  "slug": "crowdera-ngo",
+  "title": "CrowderaNGO",
+  "cat": "Web Template",
+  "status": "Built for Crowdera Hackathon 2026",
+  "summary": "Reusable, responsive website templates for registered non-profit organisations.",
+  "tech": [
+   "TypeScript",
+   "Templates"
+  ],
+  "metrics": [],
+  "links": [
+   {
+    "label": "Live demo",
+    "href": "https://crowderango.netlify.app/"
+   },
+   {
+    "label": "GitHub",
+    "href": "https://github.com/bsrikumar855-dot/NGO_Template_Crowdera-"
+   }
+  ],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "Instead of one NGO website, CrowderaNGO delivers a reusable template architecture: a component-driven system that lets organisations across sectors launch professional websites quickly through configurable content."
+    ]
+   }
+  ],
+  "index": 16,
+  "related": [
+   "vidiyal",
+   "frame-in-goa",
+   "drishta"
+  ]
+ }
+]

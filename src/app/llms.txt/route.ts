@@ -1,0 +1,31 @@
+import { PROJECTS, projectHref } from "@/data/projects";
+import { IDENTITY, RESUME, SITE_URL, SOCIAL } from "@/data/site";
+
+export const dynamic = "force-static";
+
+// llms.txt (https://llmstxt.org), built from the same data as the site so it cannot drift.
+export function GET() {
+  const lines = [
+    "# Shreekumar B",
+    "",
+    `> ${IDENTITY} He ships the model, the backend and the interface as one system, and keeps the LLM out of the decisions that have to be right. His work spans AI compliance, developer tooling and interview readiness.`,
+    "",
+    "## Main pages",
+    "",
+    `- [About Shreekumar B](${SITE_URL}/about.html): who he is, what he builds, selected projects, education and links, with an FAQ`,
+    `- [Home](${SITE_URL}/): portfolio overview, ${PROJECTS.length} projects, wins, stack and an FAQ`,
+    "",
+    "## Projects",
+    "",
+    ...[...PROJECTS].sort((a, b) => a.slug.localeCompare(b.slug)).map((p) => `- [${p.title}](${SITE_URL}${projectHref(p.slug)}): ${p.summary}`),
+    "",
+    "## Optional",
+    "",
+    `- [Résumé (PDF)](${SITE_URL}${RESUME}): résumé`,
+    `- [GitHub](${SOCIAL.github}): source repositories`,
+    `- [LinkedIn](${SOCIAL.linkedin}): professional profile`,
+    `- [DriftCheck on npm](${SOCIAL.npm}): published CLI`,
+    "",
+  ];
+  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}
