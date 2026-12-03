@@ -41,6 +41,16 @@ Public URLs from the previous static site are preserved. `next.config.mjs` rewri
 
 Motion respects `prefers-reduced-motion`: smooth scrolling, blur-fades and the rotating role text are switched off.
 
+## Recruiter chatbot
+
+The chat button in the dock opens an assistant that answers recruiters' questions about Shreekumar, powered by the Gemini API (free tier).
+
+- **Fenced to this site.** It is given only content built from the site's own data (`src/lib/chat/knowledge.ts`), so it cannot say anything the site does not. Anything not about Shreekumar and his work gets a fixed refusal, and it says "I don't have that" instead of guessing. It never gives out an email address or phone number.
+- **Guardrails** (`src/lib/chat/guard.ts`, `prompt.ts`, `src/app/api/chat/route.ts`): the endpoint only accepts calls from this site, its Vercel previews and localhost; request size, turn count and message length are capped; obvious prompt-injection attempts never reach the model; the system prompt treats visitor text and earlier turns as untrusted; the model's safety filters are on; output is capped; a canary token cuts the reply if the prompt ever leaks; chat content is never logged.
+- **Rate limits** (`src/lib/chat/rate-limit.ts`): 5 messages a minute, 25 an hour and 50 a day per visitor, plus a global daily cap (`CHAT_DAILY_CAP`, default 400) that protects the free quota. Counters are in memory per server instance unless `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are set (a free Upstash Redis), which makes them shared and durable.
+- **Setup:** add `GEMINI_API_KEY` (see `.env.example`) locally in `.env.local` and on Vercel under Environment Variables, then redeploy. Without it the button shows a polite "not available" message.
+- **Privacy:** on the free tier Google may use prompts to improve its products, so the chat window tells visitors not to share anything sensitive.
+
 ## Tooling
 
 Scripts in `tools/` (Python 3, run from the repo root).
