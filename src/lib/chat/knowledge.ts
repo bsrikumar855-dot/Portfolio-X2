@@ -1,5 +1,5 @@
 import { PROJECTS, projectHref } from "@/data/projects";
-import { CERTIFICATIONS, DATA, FAQ, FOCUS, IDENTITY, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
+import { CERTIFICATIONS, DATA, EXPERIENCE, FAQ, FOCUS, IDENTITY, RESUME, SITE_URL, SKILLSETS, SOCIAL, STACK } from "@/data/site";
 
 /**
  * Everything the assistant is allowed to know. It is built from the same data files that drive the site,
@@ -12,7 +12,12 @@ export function buildKnowledge(): string {
 
   add("## Who", IDENTITY, DATA.description, "");
   add("## About", ...DATA.about.map((t) => `- ${t}`), "");
-  add("## Education", ...DATA.education.map((e) => `- ${e.degree}, ${e.school}, ${e.place}. ${e.end}.`), "");
+  add(
+    "## Experience",
+    ...EXPERIENCE.map((x) => `- ${x.role}, ${x.company}${x.kind ? ` (${x.kind.toLowerCase()})` : ""}${x.start ? `, since ${x.start}` : ""}${x.current ? " (current)" : ""}${x.mode ? `, ${x.mode.toLowerCase()}` : ""}${x.tags?.length ? `. Area: ${x.tags.join(", ")}` : ""}`),
+    "",
+  );
+  add("## Education (only mention if the visitor asks about education, experience level or availability)", ...DATA.education.map((e) => `- ${e.degree}, ${e.school}, ${e.place}. ${e.end}.`), "");
 
   add("## Certifications (a selection; the full list is on LinkedIn)", ...CERTIFICATIONS.map((c) => `- ${c.title}, ${c.issuer}, ${c.issued}`), "");
 
@@ -28,7 +33,7 @@ export function buildKnowledge(): string {
   add("## What he is working on now");
   for (const f of FOCUS) add(`### ${f.title} (${f.status})`, f.what, ...f.how.map((h) => `- ${h}`), `In his work: ${f.seenIn}`, "");
 
-  add("## Tech stack", `Web and backend: ${DATA.skills.row1.join(", ")}.`, `AI and tooling: ${DATA.skills.row2.join(", ")}.`, "");
+  add("## Tech stack", ...STACK.map((g) => `${g.name}: ${g.items.join(", ")}.`), "");
 
   add(`## Projects (${PROJECTS.length}; the home page features PRYSM Engine, UNBLUFF, GradeMIND and Bhoomi)`);
   for (const p of PROJECTS) {

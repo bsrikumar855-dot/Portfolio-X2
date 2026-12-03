@@ -5,7 +5,7 @@ import BlurFade from "@/components/magicui/blur-fade";
 import { Faq } from "@/components/sections/faq";
 import { Badge } from "@/components/ui/badge";
 import { getProject, projectHref } from "@/data/projects";
-import { DATA, FEATURED, IDENTITY, OG_IMAGE, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
+import { DATA, EXPERIENCE, FEATURED, IDENTITY, OG_IMAGE, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
 import { breadcrumbLd, faqLd, personLd } from "@/lib/seo";
 
 const TITLE = "About Shreekumar B — AI Engineer & Full-System Builder, Coimbatore";
@@ -80,6 +80,20 @@ export default function AboutPage() {
       </section>
 
       <section className="flex flex-col gap-4">
+        <BlurFade><h2 className="text-xs font-medium uppercase tracking-widest text-brand">Experience</h2></BlurFade>
+        <ul className="flex flex-col gap-3">
+          {EXPERIENCE.map((x) => (
+            <li key={x.company}>
+              <BlurFade>
+                <span className="font-semibold">{x.role}</span>
+                <span className="text-muted-foreground">, {x.company}{x.kind ? ` (${x.kind.toLowerCase()})` : ""}{x.current ? ", current" : ""}.</span>
+              </BlurFade>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="flex flex-col gap-4">
         <BlurFade><h2 className="text-xs font-medium uppercase tracking-widest text-brand">Education</h2></BlurFade>
         <BlurFade>
           <p className="text-pretty text-lg/relaxed text-muted-foreground">
@@ -88,7 +102,6 @@ export default function AboutPage() {
         </BlurFade>
       </section>
 
-      {/* TODO(shreekumar): the résumé lists no employer or internship, so there is no Experience section. Add one here if that changes. */}
       {/* TODO(shreekumar): the résumé mentions Minchal (HackXelerate 26' finalist) and "Semifinalist, International Hackathon Farway, Delhi". Minchal has no project page and Farway is not on the site; confirm before publishing either as a section. */}
 
       <section className="flex flex-col gap-4">

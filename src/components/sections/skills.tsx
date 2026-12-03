@@ -1,19 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
 import BlurFade from "@/components/magicui/blur-fade";
-import { Marquee } from "@/components/magicui/marquee";
 import { SectionHeading } from "@/components/section-heading";
 import { SpotlightCard } from "@/components/spotlight-card";
 import { Badge } from "@/components/ui/badge";
-import { DATA, FOCUS, SKILLSETS, type Skillset } from "@/data/site";
-
-function Chip({ name }: { name: string }) {
-  return (
-    <span className="inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card/70 px-4 text-sm font-medium transition-colors duration-300 hover:border-brand/50 hover:text-brand">
-      <span className="size-1.5 rounded-full bg-brand" aria-hidden />
-      {name}
-    </span>
-  );
-}
+import { stackIcon } from "@/components/sections/stack-icons";
+import { FOCUS, SKILLSETS, STACK, type Skillset } from "@/data/site";
 
 function SkillCard({ skill }: { skill: Skillset }) {
   return (
@@ -152,17 +143,36 @@ function Focus() {
 export function Stack() {
   return (
     <section id="stack" className="scroll-mt-24">
-      <div className="flex flex-col gap-y-5">
-        <BlurFade className="mx-auto w-full max-w-3xl">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-y-5">
+        <BlurFade>
           <h2 className="text-2xl font-bold tracking-tight">Stack</h2>
         </BlurFade>
-        <BlurFade delay={0.08} className="flex flex-col gap-3">
-          <Marquee duration="45s">
-            {DATA.skills.row1.map((s) => <Chip key={s} name={s} />)}
-          </Marquee>
-          <Marquee reverse duration="50s">
-            {DATA.skills.row2.map((s) => <Chip key={s} name={s} />)}
-          </Marquee>
+        <BlurFade delay={0.06}>
+          <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card/40">
+            {STACK.map((g, i) => (
+              <div key={g.name} className="grid sm:grid-cols-[12rem_1fr]">
+                <div className="flex items-baseline gap-3 px-4 pt-4 text-sm font-medium sm:border-r sm:border-dashed sm:border-border sm:py-4">
+                  <span className="font-mono text-xs tabular-nums text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                  {g.name}
+                </div>
+                <ul className="flex flex-wrap gap-2 px-4 pb-4 pt-3 sm:py-4">
+                  {g.items.map((item) => {
+                    const icon = stackIcon(item);
+                    return (
+                      <li key={item} className="inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-background/60 px-3 font-mono text-xs transition-colors hover:border-brand/50 hover:text-brand">
+                        {icon && (
+                          <svg viewBox="0 0 24 24" aria-hidden className="size-3.5 flex-none fill-current text-muted-foreground">
+                            <path d={icon.path} />
+                          </svg>
+                        )}
+                        {item}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
         </BlurFade>
       </div>
     </section>

@@ -3,6 +3,7 @@ import { About } from "@/components/sections/about";
 import { Achievements } from "@/components/sections/achievements";
 import { Contact } from "@/components/sections/contact";
 import { Certifications } from "@/components/sections/certifications";
+import { Experience } from "@/components/sections/experience";
 import { Education } from "@/components/sections/education";
 import { Faq } from "@/components/sections/faq";
 import { GithubHeatmap } from "@/components/sections/github-heatmap";
@@ -23,6 +24,7 @@ export default function Page() {
       <Achievements />
       <GithubHeatmap />
       <Stack />
+      <Experience />
       <Education />
       <Certifications />
       <Faq />

@@ -18,7 +18,7 @@ export const SOCIAL = {
 };
 
 export const IDENTITY =
-  "Shreekumar B is an AI engineer and full-system builder based in Coimbatore, India, studying B.Tech Artificial Intelligence & Data Science at Sri Shakthi Institute of Engineering and Technology.";
+  "Shreekumar B is an AI engineer and full-system builder based in Coimbatore, India. He designs, builds and ships AI agents and products end to end: spec-driven, with deterministic trust boundaries and test-enforced quality.";
 
 export const DATA = {
   name: "Shreekumar B",
@@ -55,7 +55,6 @@ export const DATA = {
       end: "Expected 2029",
     },
   ],
-  // TODO(shreekumar): the résumé lists no employer or internship, so there is no Work Experience section.
   achievements: [
     {
       title: "HackerRank Orchestrate",
@@ -85,16 +84,6 @@ export const DATA = {
       href: "/projects/vayu.html",
     },
   ],
-  skills: {
-    row1: [
-      "Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Python", "FastAPI",
-      "Node.js", "Fastify", "Express", "PostgreSQL", "Supabase", "MongoDB", "SQLite",
-    ],
-    row2: [
-      "LLMs", "RAG", "OCR", "YOLO", "Agentic systems", "Gemini API", "Claude Code",
-      "ChromaDB", "Firestore", "Git", "GitHub Actions", "npm", "Figma", "Cloud Run",
-    ],
-  },
 } as const;
 
 /** Projects shown on the home page, in this order. Every project keeps its own page and sitemap entry. */
@@ -164,6 +153,36 @@ export const SKILLSETS: Skillset[] = [
     tags: ["Claude Code", "Hooks", "GitHub Action"],
     links: [{ label: "GitHub", href: "https://github.com/bsrikumar855-dot/NO-SHORTCUTS" }],
   },
+];
+
+export type Experience = {
+  company: string;
+  role: string;
+  kind?: "Internship";
+  /** Start month, YYYY-MM. Left out when it is not known. */
+  start?: string;
+  current?: boolean;
+  mode?: "Remote";
+  tags?: string[];
+};
+
+// Roles from LinkedIn (Whimsi, InAmigos) and from Shreekumar (Internshala, Quantumard), newest first.
+// TODO(shreekumar): Internshala is "Dec - present": the year is assumed to be 2026. Quantumard has no dates or
+// location yet, so none are shown; add `start`, `current` and `mode` when you have them.
+export const EXPERIENCE: Experience[] = [
+  { company: "Internshala", role: "Student Program Ambassador", start: "2026-12", current: true },
+  { company: "Whimsi", role: "Campus Ambassador", kind: "Internship", start: "2026-11", current: true, mode: "Remote" },
+  { company: "InAmigos Foundation (IAF)", role: "Artificial Intelligence Intern", kind: "Internship", start: "2026-11", current: true, mode: "Remote", tags: ["Artificial Intelligence"] },
+  { company: "Quantumard", role: "Ambassador" },
+];
+
+// Everything below already appears on the site (the stack row, the project pages, the skills, or what you told me).
+export const STACK: { name: string; items: string[] }[] = [
+  { name: "Languages", items: ["Python", "TypeScript"] },
+  { name: "AI & Agents", items: ["LLMs", "Agentic systems", "RAG", "OCR", "YOLO", "Gemini API", "Claude Code", "Codex", "ChromaDB"] },
+  { name: "Frontend", items: ["Next.js", "React", "Tailwind CSS", "shadcn/ui", "Figma"] },
+  { name: "Backend & Data", items: ["Node.js", "FastAPI", "Fastify", "Express", "PostgreSQL", "Supabase", "MongoDB", "SQLite", "Firestore"] },
+  { name: "Infrastructure", items: ["Git", "GitHub Actions", "npm", "Docker Compose", "Cloud Run"] },
 ];
 
 // The strongest certificates from LinkedIn, DeepLearning.AI first. Titles, issuers and dates are as shown there.
@@ -238,7 +257,7 @@ export const FAQ = [
   },
   {
     q: "Where is Shreekumar B based?",
-    a: "Shreekumar B is based in Coimbatore, India. He is studying B.Tech in Artificial Intelligence & Data Science (expected 2029) at Sri Shakthi Institute of Engineering and Technology.",
+    a: "Shreekumar B is based in Coimbatore, India, where he designs and ships AI agents and products. He is also completing a B.Tech in Artificial Intelligence & Data Science at Sri Shakthi Institute of Engineering and Technology.",
   },
   {
     q: "What has Shreekumar B built?",
