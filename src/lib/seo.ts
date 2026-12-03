@@ -14,7 +14,7 @@ export const personLd = (page = SITE_URL + "/") => ({
   address: { "@type": "PostalAddress", addressLocality: "Coimbatore", addressCountry: "IN" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Sri Shakthi Institute of Engineering and Technology" },
   sameAs: [SOCIAL.linkedin, SOCIAL.github, SOCIAL.npm],
-  knowsAbout: ["AI engineering", "LLM applications", "RAG", "OCR", "Agentic systems", "Python", "FastAPI", "Node.js", "Next.js", "TypeScript"],
+  knowsAbout: ["AI engineering", "LLM applications", "RAG", "OCR", "Agentic systems", "AI orchestration", "Loop engineering", "Graph engineering", "Python", "FastAPI", "Node.js", "Next.js", "TypeScript"],
 });
 
 export const faqLd = () => ({

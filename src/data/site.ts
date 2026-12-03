@@ -30,7 +30,7 @@ export const DATA = {
     "I build products where AI meets interface: interview readiness, AI compliance and developer tooling.",
     "What I care about is deterministic trust boundaries: a hard line between decision logic and the LLM language layer, treated as an architecture and safety requirement.",
     "I work spec-driven and test-enforced, and I verify what agents and collaborators report against the real repository state instead of trusting summaries.",
-    "Right now: PRYSM as a continuous compliance operating system, and UNBLUFF toward cloud deployment.",
+    "Right now: PRYSM as a continuous compliance operating system, UNBLUFF toward cloud deployment, and AI orchestration with Claude and Codex, plus loop and graph engineering.",
   ],
   avatarUrl: "/assets/img/profile.png",
   navbar: [
@@ -161,6 +161,58 @@ export const SKILLSETS: Skillset[] = [
     limit: "A pattern-based gate, not a proof. The benchmark is a small sample on one model, so read it as directional.",
     tags: ["Claude Code", "Hooks", "GitHub Action"],
     links: [{ label: "GitHub", href: "https://github.com/bsrikumar855-dot/NO-SHORTCUTS" }],
+  },
+];
+
+export type FocusArea = {
+  slug: string;
+  title: string;
+  status: string;
+  what: string;
+  how: string[];
+  /** Where this already shows up in the skills above. */
+  seenIn: string;
+};
+
+// TODO(shreekumar): the three areas and the "Claude with Codex" detail come from you; the "how" lines describe
+// the practice in general, and "seenIn" lines come from the AUTO-BUILDER and NO-SHORTCUTS READMEs. Adjust anything
+// that does not match how you actually work.
+export const FOCUS: FocusArea[] = [
+  {
+    slug: "orchestration",
+    title: "AI orchestration",
+    status: "Using daily: Claude with Codex",
+    what: "Running more than one coding agent on one project, with a lead session that owns the plan, the integration and the final call.",
+    how: [
+      "Split the work into bounded tasks, each with an owner and acceptance criteria",
+      "Hand each task to the agent that suits it; run independent work in parallel",
+      "Have one agent review another, and check reports against the real repository, not the summary",
+    ],
+    seenIn: "AUTO-BUILDER: nine specialist subagents, with the lead session owning integration",
+  },
+  {
+    slug: "loops",
+    title: "Loop engineering",
+    status: "Working on",
+    what: "Designing the loop an agent runs in, not only its prompt: act, check, correct, and know when to stop.",
+    how: [
+      "End every pass with a check that can fail: tests, a build, an audit",
+      "Send failures back as concrete findings to fix, with a retry limit so a loop cannot spin",
+      "Keep a human on anything consequential",
+    ],
+    seenIn: "no-shortcuts: the Stop hook audits the work and sends findings back, at most twice",
+  },
+  {
+    slug: "graphs",
+    title: "Graph engineering",
+    status: "Working on",
+    what: "Modelling an agent workflow as a graph: steps are nodes, dependencies and decisions are edges, and state flows between them.",
+    how: [
+      "Give every node explicit inputs and outputs, and an acceptance check",
+      "Let edges carry dependencies, branches and retry paths; run independent branches in parallel",
+      "Persist state at each node, so a run can resume where it stopped",
+    ],
+    seenIn: "AUTO-BUILDER: milestone plans built around dependencies, with saved project state for recovery",
   },
 ];
 

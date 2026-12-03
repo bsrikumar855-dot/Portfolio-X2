@@ -1,5 +1,5 @@
 import { PROJECTS, projectHref } from "@/data/projects";
-import { IDENTITY, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
+import { FOCUS, IDENTITY, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
 
 export const dynamic = "force-static";
 
@@ -22,6 +22,10 @@ export function GET() {
     "## Skills",
     "",
     ...SKILLSETS.map((k) => `- [${k.name}](${k.links[k.links.length - 1].href}): ${k.tagline} ${k.what}`),
+    "",
+    "## Currently working on",
+    "",
+    ...FOCUS.map((f) => `- ${f.title} (${f.status}): ${f.what}`),
     "",
     "## Optional",
     "",
