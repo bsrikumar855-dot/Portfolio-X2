@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { ArtFrame } from "@/components/art-frame";
+import { LazyVideo } from "@/components/lazy-video";
 import { Badge } from "@/components/ui/badge";
 import { SpotlightCard } from "@/components/spotlight-card";
 import { projectArt, projectHref, type Project } from "@/data/projects";
@@ -12,17 +13,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <Link href={href} className="flex h-full flex-col focus-visible:outline-offset-[-3px]">
         <div className="relative shrink-0 overflow-hidden border-b border-border bg-neutral-950">
           {project.video ? (
-            <video
-              src={`/assets/video/${project.video}.preview.mp4`}
-              poster={`/assets/video/${project.video}.poster-sm.jpg`}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              aria-hidden
-              className="aspect-video w-full object-cover transition duration-700 ease-out group-hover/card:scale-105"
-            />
+            <LazyVideo name={project.video} className="aspect-video w-full object-cover transition duration-700 ease-out group-hover/card:scale-105" />
           ) : (
             <ArtFrame src={projectArt(project)} wide={project.artWide} className="[&_img]:transition-transform [&_img]:duration-700 group-hover/card:[&_img]:scale-[1.03]" />
           )}

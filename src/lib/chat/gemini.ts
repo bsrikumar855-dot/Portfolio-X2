@@ -19,18 +19,25 @@ export async function* streamGemini(opts: { system: string; messages: ChatMessag
   if (!key) throw new GeminiError(503);
   const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
-  const res = await fetch(`${API}/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
-    method: "POST",
-    headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
-    signal: opts.signal,
-    cache: "no-store",
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: opts.system }] },
-      contents: opts.messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
-      generationConfig: { maxOutputTokens: 1024 },
-      safetySettings: SAFETY,
-    }),
-  });
+  const request = () =>
+    fetch(`${API}/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
+      method: "POST",
+      headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
+      signal: opts.signal,
+      cache: "no-store",
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: opts.system }] },
+        contents: opts.messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+        generationConfig: { maxOutputTokens: 1024 },
+        safetySettings: SAFETY,
+      }),
+    });
+  let res = await request();
+  // The model is occasionally overloaded for a moment: one quick retry, before anything has been sent
+  if ([500, 502, 503, 504].includes(res.status)) {
+    await new Promise((r) => setTimeout(r, 700));
+    res = await request();
+  }
   if (!res.ok || !res.body) throw new GeminiError(res.status);
 
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
