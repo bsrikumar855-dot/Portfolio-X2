@@ -4,6 +4,7 @@ import Link from "next/link";
 import "./globals.css";
 import { Aurora } from "@/components/aurora";
 import { ButtonSounds, SoundToggle } from "@/components/button-sounds";
+import { PerfGuard } from "@/components/perf-guard";
 import { ThemeFx } from "@/components/theme-fx";
 import Navbar from "@/components/navbar";
 import { ScrollProgress } from "@/components/scroll-progress";
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className={cn("relative min-h-screen overflow-x-clip font-sans", mona.variable, playfair.variable)}>
         <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange>
           <TooltipProvider delayDuration={0}>
+            <PerfGuard />
             <SmoothScroll />
             <ButtonSounds />
             <ScrollProgress />

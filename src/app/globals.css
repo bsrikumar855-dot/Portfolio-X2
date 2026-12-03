@@ -150,48 +150,57 @@
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; }
 /* the drop and ripples stay live on top, never cross-faded */
-.theme-fx { view-transition-name: theme-fx; }
+.theme-fx[data-active] { view-transition-name: theme-fx; }
 ::view-transition-group(theme-fx) { animation: none; z-index: 3; }
 ::view-transition-old(theme-fx) { display: none; }
 ::view-transition-new(theme-fx) { animation: none; }
 
-/* Backdrop: line grid, travelling light pulses and a cursor spotlight */
+/* Backdrop: line grid, travelling light pulses and a cursor spotlight.
+   Built so that nothing repaints while it animates: the pulses and the spotlight only move (compositor),
+   and every mask sits on a static element. */
 .hb {
   --line: color-mix(in oklab, var(--foreground) 10%, transparent);
   --line-hi: color-mix(in oklab, var(--foreground) 38%, transparent);
   overflow: hidden; /* positioned by the caller (absolute) */
+  contain: strict;
 }
-.hb-fade {
+.hb-grid,
+.hb-spotwrap {
   position: absolute;
   inset: 0;
   mask-image: radial-gradient(95% 62% at 50% 36%, #000 28%, transparent 100%);
   -webkit-mask-image: radial-gradient(95% 62% at 50% 36%, #000 28%, transparent 100%);
 }
-.hb-grid,
-.hb-lit {
-  position: absolute;
-  inset: 0;
-  background-size: var(--cell) var(--cell);
-}
 .hb-grid {
+  background-size: var(--cell) var(--cell);
   background-image: linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px);
 }
-.hb-lit {
-  background-image: linear-gradient(to right, var(--line-hi) 1px, transparent 1px), linear-gradient(to bottom, var(--line-hi) 1px, transparent 1px);
-  mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 30%), #000, transparent);
-  -webkit-mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 30%), #000, transparent);
-}
-.hb-glow {
+/* the spotlight: a small square that follows the cursor, with its own static soft mask */
+.hb-spot {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 30%), color-mix(in oklab, var(--foreground) 8%, transparent), transparent 70%);
+  left: 0;
+  top: 0;
+  width: 560px;
+  height: 560px;
+  opacity: 0; /* shown by the script once it has placed the spotlight */
+  will-change: transform;
+  mask-image: radial-gradient(closest-side, #000 20%, transparent);
+  -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent);
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--foreground) 9%, transparent), transparent);
+}
+.hb-spot-grid {
+  position: absolute;
+  inset: calc(var(--cell) * -1);
+  will-change: transform;
+  background-size: var(--cell) var(--cell);
+  background-image: linear-gradient(to right, var(--line-hi) 1px, transparent 1px), linear-gradient(to bottom, var(--line-hi) 1px, transparent 1px);
 }
 .hb-pulse {
   position: absolute;
+  opacity: 0;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
-  will-change: transform;
-  box-shadow: 0 0 8px color-mix(in oklab, var(--foreground) 35%, transparent);
+  will-change: transform, opacity;
 }
 .hb-pulse[data-axis="x"] {
   left: 0;
@@ -207,8 +216,19 @@
   background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--foreground) 85%, transparent));
   animation-name: hb-y;
 }
-@keyframes hb-x { from { transform: translateX(-220px); } to { transform: translateX(calc(100vw + 20px)); } }
-@keyframes hb-y { from { transform: translateY(-220px); } to { transform: translateY(760px); } }
+@keyframes hb-x {
+  0% { opacity: 0; transform: translate3d(-220px, 0, 0); }
+  14% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(calc(100vw + 20px), 0, 0); }
+}
+@keyframes hb-y {
+  0% { opacity: 0; transform: translate3d(0, -220px, 0); }
+  22% { opacity: 1; }
+  52% { opacity: 1; }
+  76% { opacity: 0; }
+  100% { opacity: 0; transform: translate3d(0, 760px, 0); }
+}
 @media (prefers-reduced-motion: reduce) {
   .hb-pulse { display: none; }
 }
@@ -283,4 +303,17 @@
     inset 0 1px 0 rgb(255 255 255 / 0.95),
     inset 0 -1px 0 rgb(255 255 255 / 0.6),
     inset 0 0 22px rgb(255 255 255 / 0.4);
+}
+
+/* Low-power mode: set automatically when scrolling cannot keep up (see PerfGuard). Keeps the look, drops the heavy parts. */
+html[data-perf="low"] .lg-glass,
+html[data-perf="low"] .lg-glass[data-refract] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: color-mix(in oklab, var(--card) 88%, transparent);
+}
+html[data-perf="low"] .hb-pulse,
+html[data-perf="low"] .hb-spot,
+html[data-perf="low"] .lg-glass::after {
+  display: none;
 }

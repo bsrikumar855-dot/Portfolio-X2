@@ -53,11 +53,11 @@ export function Hero() {
             View projects
             <ArrowDownRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden />
           </Link>
-          <a href={RESUME} target="_blank" rel="noopener noreferrer" className={`${btn} border border-border bg-card/60 backdrop-blur hover:border-brand/50`}>
+          <a href={RESUME} target="_blank" rel="noopener noreferrer" className={`${btn} border border-border bg-card/60 hover:border-brand/50`}>
             <Download className="size-4" aria-hidden />
             Résumé
           </a>
-          <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer" className={`${btn} border border-border bg-card/60 backdrop-blur hover:border-brand/50`}>
+          <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer" className={`${btn} border border-border bg-card/60 hover:border-brand/50`}>
             <Icons.github className="size-4" />
             GitHub
           </a>

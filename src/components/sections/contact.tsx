@@ -8,7 +8,7 @@ export function Contact() {
   return (
     <section id="contact" className="scroll-mt-24">
       <BlurFade>
-        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl border border-border bg-card/60 p-10 backdrop-blur sm:p-16">
+        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl border border-border bg-card/60 p-10 sm:p-16">
           <Backdrop cell={44} className="absolute inset-x-0 top-0 h-full" />
           <div className="relative flex flex-col items-center gap-5 text-center">
             <h2 className="text-balance text-3xl font-bold tracking-tighter sm:text-5xl">

@@ -11,7 +11,7 @@ export function Faq() {
         <dl className="mx-auto grid w-full max-w-5xl gap-4 md:grid-cols-2">
           {FAQ.map((item, i) => (
             <BlurFade key={item.q} delay={(i % 2) * 0.06}>
-              <div className="h-full rounded-2xl border border-border bg-card/60 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-brand/40">
+              <div className="h-full rounded-2xl border border-border bg-card/60 p-6 transition-colors duration-300 hover:border-brand/40">
                 <dt className="font-semibold leading-snug">{item.q}</dt>
                 <dd className="mt-2 text-pretty text-sm/relaxed text-muted-foreground">{item.a}</dd>
               </div>
