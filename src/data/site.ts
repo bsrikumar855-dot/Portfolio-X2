@@ -176,13 +176,16 @@ export const EXPERIENCE: Experience[] = [
   { company: "Quantumard", role: "Ambassador" },
 ];
 
-// Everything below already appears on the site (the stack row, the project pages, the skills, or what you told me).
+// The stack as listed on the portfolio. The chat repeats it to recruiters, so keep only what is really used.
 export const STACK: { name: string; items: string[] }[] = [
-  { name: "Languages", items: ["Python", "TypeScript"] },
-  { name: "AI & Agents", items: ["LLMs", "Agentic systems", "RAG", "OCR", "YOLO", "Gemini API", "Claude Code", "Codex", "ChromaDB"] },
-  { name: "Frontend", items: ["Next.js", "React", "Tailwind CSS", "shadcn/ui", "Figma"] },
-  { name: "Backend & Data", items: ["Node.js", "FastAPI", "Fastify", "Express", "PostgreSQL", "Supabase", "MongoDB", "SQLite", "Firestore"] },
-  { name: "Infrastructure", items: ["Git", "GitHub Actions", "npm", "Docker Compose", "Cloud Run"] },
+  { name: "Languages", items: ["Python", "TypeScript", "JavaScript", "Java", "SQL"] },
+  {
+    name: "AI & ML",
+    items: ["MCP", "LLM agents", "Agentic systems", "Multi-agent systems", "LLMs", "RAG", "Embeddings", "Evaluation sets", "Claude API", "Claude Code", "Codex", "Gemini API", "ChromaDB", "OCR", "YOLO", "PyTorch", "TensorFlow", "pandas", "matplotlib"],
+  },
+  { name: "Frontend", items: ["Next.js", "React", "Tailwind CSS", "shadcn/ui", "Android", "Flutter", "Figma"] },
+  { name: "Backend & Data", items: ["Node.js", "FastAPI", "Flask", "Django", "Fastify", "Express", "PostgreSQL", "Supabase", "MongoDB", "SQLite", "Firestore"] },
+  { name: "Infrastructure", items: ["Git", "GitHub Actions", "npm", "Docker Compose", "Cloud Run", "pytest", "Vitest"] },
 ];
 
 // The strongest certificates from LinkedIn, DeepLearning.AI first. Titles, issuers and dates are as shown there.

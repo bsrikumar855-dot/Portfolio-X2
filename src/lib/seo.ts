@@ -20,7 +20,7 @@ export const personLd = (page = SITE_URL + "/") => ({
   })),
   alumniOf: { "@type": "CollegeOrUniversity", name: "Sri Shakthi Institute of Engineering and Technology" },
   sameAs: [SOCIAL.linkedin, SOCIAL.github, SOCIAL.npm],
-  knowsAbout: ["AI engineering", "LLM applications", "RAG", "OCR", "Agentic systems", "AI orchestration", "Loop engineering", "Graph engineering", "Python", "FastAPI", "Node.js", "Next.js", "TypeScript"],
+  knowsAbout: ["AI engineering", "LLM applications", "RAG", "OCR", "Agentic systems", "AI orchestration", "Loop engineering", "Graph engineering", "Python", "TypeScript", "JavaScript", "Java", "SQL", "FastAPI", "Flask", "Django", "Node.js", "Next.js"],
 });
 
 export const breadcrumbLd = (items: { name: string; url: string }[]) => ({
