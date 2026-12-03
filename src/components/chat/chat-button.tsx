@@ -8,7 +8,7 @@ export function ChatButton({ className }: { className?: string }) {
     <button
       type="button"
       data-chat-open=""
-      aria-label="Ask about Shreekumar"
+      aria-label="Chat with Shreekumar"
       aria-haspopup="dialog"
       className={className}
       onClick={() => window.dispatchEvent(new Event("toggle-chat"))}

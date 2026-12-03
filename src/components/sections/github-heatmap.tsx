@@ -80,11 +80,10 @@ export async function GithubHeatmap() {
             </div>
             <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-muted-foreground">
               <span>
-                <span className="font-medium text-foreground">{data.total.toLocaleString("en-US")} contributions</span>, {fmt(data.from, { month: "short", day: "numeric", year: "numeric" })} to {fmt(data.to, { month: "short", day: "numeric", year: "numeric" })}. Source:{" "}
+                <span className="font-medium text-foreground">{data.total.toLocaleString("en-US")} contributions</span> ·{" "}
                 <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
-                  GitHub
-                </a>{" "}
-                (@{GITHUB_USER}).
+                  @{GITHUB_USER}
+                </a>
               </span>
               <span className="inline-flex items-center gap-1.5" aria-hidden>
                 Less

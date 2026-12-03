@@ -43,7 +43,7 @@ Motion respects `prefers-reduced-motion`: smooth scrolling, blur-fades and the r
 
 ## Recruiter chatbot
 
-The chat button in the dock opens an assistant that answers recruiters' questions about Shreekumar, powered by the Gemini API (free tier).
+The chat button in the dock opens an assistant that answers recruiters' questions in the first person, as Shreekumar (it says it is an AI version of him if asked), powered by the Gemini API (free tier).
 
 - **Fenced to this site.** It is given only content built from the site's own data (`src/lib/chat/knowledge.ts`), so it cannot say anything the site does not. Anything not about Shreekumar and his work gets a fixed refusal, and it says "I don't have that" instead of guessing. It never gives out an email address or phone number.
 - **Guardrails** (`src/lib/chat/guard.ts`, `prompt.ts`, `src/app/api/chat/route.ts`): the endpoint only accepts calls from this site, its Vercel previews and localhost; request size, turn count and message length are capped; obvious prompt-injection attempts never reach the model; the system prompt treats visitor text and earlier turns as untrusted; the model's safety filters are on; output is capped; a canary token cuts the reply if the prompt ever leaks; chat content is never logged.

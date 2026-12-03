@@ -1,19 +1,20 @@
 "use client";
 
-import { SendHorizontal, Sparkles, X } from "lucide-react";
+import { SendHorizontal, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MarkdownLite } from "@/components/chat/markdown-lite";
+import { MeAvatar } from "@/components/chat/me-avatar";
 import { cn } from "@/lib/utils";
 
 type Msg = { id: number; role: "user" | "assistant"; text: string; /** left out of the history sent to the model */ skip?: boolean; error?: boolean };
 
 const MAX_CHARS = 500;
 const SUGGESTIONS = [
-  "Give me a quick summary of his background",
-  "What has he built?",
+  "Give me a quick summary of your background",
+  "What have you built?",
   "What is PRYSM Engine?",
-  "What is he working on now?",
-  "How can I contact him?",
+  "What are you working on now?",
+  "How can I contact you?",
 ];
 
 /** Recruiter assistant: answers only about Shreekumar, from this site's own content. */
@@ -107,7 +108,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
   return (
     <div
       role="dialog"
-      aria-label="Ask about Shreekumar"
+      aria-label="Chat with Shreekumar"
       aria-hidden={!open}
       className={cn(
         "fixed bottom-24 right-3 z-50 flex h-[min(72vh,560px)] w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] transition-[opacity,transform] duration-200 ease-out sm:right-6 sm:w-[400px]",
@@ -117,12 +118,10 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
     >
       <header className="flex items-start justify-between gap-3 border-b border-border px-4 py-3">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-full bg-foreground text-background">
-            <Sparkles className="size-4" aria-hidden />
-          </span>
+          <MeAvatar className="size-9" />
           <div className="leading-tight">
-            <h2 className="text-sm font-semibold">Ask about Shreekumar</h2>
-            <p className="text-xs text-muted-foreground">AI assistant · answers only from this site</p>
+            <h2 className="text-sm font-semibold">Shreekumar B</h2>
+            <p className="text-xs text-muted-foreground">Ask me about my work</p>
           </div>
         </div>
         <button type="button" onClick={onClose} aria-label="Close chat" className="rounded-full p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
@@ -133,7 +132,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
       <div ref={listRef} data-lenis-prevent className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4 text-sm leading-relaxed" aria-live="polite">
         {messages.length === 0 ? (
           <div className="space-y-3">
-            <p className="text-muted-foreground">Hi! I can answer questions about Shreekumar&apos;s background, projects, skills and wins. Try one of these:</p>
+            <p className="text-muted-foreground">Hi, I&apos;m Shreekumar! Ask me about my background, projects, skills and wins. Try one of these:</p>
             <div className="flex flex-wrap gap-2">
               {SUGGESTIONS.map((s) => (
                 <button key={s} type="button" onClick={() => send(s)} className="rounded-full border border-border bg-background px-3 py-1.5 text-left text-xs font-medium transition-colors hover:border-brand/60 hover:bg-muted">
@@ -144,10 +143,11 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
           </div>
         ) : (
           messages.map((m) => (
-            <div key={m.id} className={cn("flex", m.role === "user" ? "justify-end" : "justify-start")}>
+            <div key={m.id} className={cn("flex items-end gap-2", m.role === "user" ? "justify-end" : "justify-start")}>
+              {m.role === "assistant" && <MeAvatar className="size-6" />}
               <div
                 className={cn(
-                  "max-w-[88%] rounded-2xl px-3.5 py-2",
+                  "max-w-[82%] rounded-2xl px-3.5 py-2",
                   m.role === "user" ? "rounded-br-md bg-foreground text-background" : "rounded-bl-md border border-border bg-background",
                   m.error && "border-destructive/50 text-destructive",
                 )}
@@ -191,7 +191,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
             }}
             rows={1}
             maxLength={MAX_CHARS}
-            placeholder="Ask about his work…"
+            placeholder="Ask me about my work…"
             aria-label="Your question"
             className="max-h-24 min-h-6 flex-1 resize-none bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
@@ -204,10 +204,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
             <SendHorizontal className="size-4" aria-hidden />
           </button>
         </div>
-        <p className="mt-2 text-[11px] leading-snug text-muted-foreground">
-          AI-generated from this site&apos;s content, so it can be wrong. Messages are processed by Google&apos;s Gemini API: please don&apos;t share anything sensitive.
-          {input.length > 400 && <span className="ml-1 font-medium text-foreground">{MAX_CHARS - input.length} left</span>}
-        </p>
+        {input.length > 400 && <p className="mt-1.5 text-right text-[11px] font-medium text-muted-foreground">{MAX_CHARS - input.length} left</p>}
       </form>
     </div>
   );

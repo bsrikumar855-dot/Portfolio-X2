@@ -12,10 +12,10 @@ export const LIMITS = {
 } as const;
 
 export const MESSAGES = {
-  deflect: "I can only answer questions about Shreekumar B and his work: his background, projects, skills and how to reach him. Try asking about one of those.",
-  blocked: "That looks like an attempt to change how I work, so I can't help with it. I'm here to answer questions about Shreekumar B's background, projects and skills.",
-  busy: "The assistant is getting a lot of questions right now. Please try again in a little while, or reach Shreekumar on LinkedIn.",
-  unavailable: "The assistant is not available at the moment. You can reach Shreekumar on LinkedIn or with the Email me button.",
+  deflect: "I can only talk about myself and my work: my background, projects, skills and how to reach me. Ask me about any of those.",
+  blocked: "That looks like an attempt to change how I work, so I can't help with it. Ask me about my background, projects or skills.",
+  busy: "I'm getting a lot of questions right now. Please try again in a little while, or message me on LinkedIn.",
+  unavailable: "I can't chat right now. You can reach me on LinkedIn or with the Email me button.",
   tooMany: "You're sending messages quickly. Please wait a moment and try again.",
 } as const;
 
