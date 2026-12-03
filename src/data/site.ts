@@ -27,7 +27,7 @@ export const DATA = {
   location: "Coimbatore, India",
   roles: ["AI Engineer", "Full-System Builder"],
   description:
-    "AI engineer and full-system builder in Coimbatore. I ship the model, the backend and the interface as one system, and keep the LLM out of the decisions that have to be right.",
+    "AI engineer and full-system builder. I ship the model, the backend and the interface as one system, and keep the LLM out of the decisions that have to be right.",
   about: [
     "I build products where AI meets interface: interview readiness, AI compliance and developer tooling.",
     "What I care about is deterministic trust boundaries: a hard line between decision logic and the LLM language layer, treated as an architecture and safety requirement.",

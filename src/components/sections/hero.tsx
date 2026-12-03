@@ -48,7 +48,6 @@ export function Hero() {
           <BlurFade inView={false} delay={0.2} duration={0.5}>
             <p className="flex items-center justify-center gap-2 text-xl font-medium sm:text-2xl">
               <WordRotate words={DATA.roles} className="text-brand" />
-              <span className="text-muted-foreground">· {DATA.location.split(",")[0]}</span>
             </p>
           </BlurFade>
           <BlurFade inView={false} delay={0.26} duration={0.5}>
