@@ -167,22 +167,25 @@ export type Experience = {
 };
 
 // Roles from LinkedIn (Whimsi, InAmigos) and from Shreekumar (Internshala, Quantumard), newest first.
-// TODO(shreekumar): Internshala is "Dec - present": the year is assumed to be 2026. Quantumard has no dates or
-// location yet, so none are shown; add `start`, `current` and `mode` when you have them.
+// TODO(shreekumar): Internshala and Quantumard are both "Dec - present": the year is assumed to be 2026. Neither has a
+// location yet, so none is shown; add `mode` when you have it.
 export const EXPERIENCE: Experience[] = [
   { company: "Internshala", role: "Student Program Ambassador", start: "2026-12", current: true },
+  { company: "Quantumard", role: "Ambassador", start: "2026-12", current: true },
   { company: "Whimsi", role: "Campus Ambassador", kind: "Internship", start: "2026-11", current: true, mode: "Remote" },
   { company: "InAmigos Foundation (IAF)", role: "Artificial Intelligence Intern", kind: "Internship", start: "2026-11", current: true, mode: "Remote", tags: ["Artificial Intelligence"] },
-  { company: "Quantumard", role: "Ambassador" },
 ];
 
-// Everything below already appears on the site (the stack row, the project pages, the skills, or what you told me).
+// The stack as listed on the portfolio. The chat repeats it to recruiters, so keep only what is really used.
 export const STACK: { name: string; items: string[] }[] = [
-  { name: "Languages", items: ["Python", "TypeScript"] },
-  { name: "AI & Agents", items: ["LLMs", "Agentic systems", "RAG", "OCR", "YOLO", "Gemini API", "Claude Code", "Codex", "ChromaDB"] },
-  { name: "Frontend", items: ["Next.js", "React", "Tailwind CSS", "shadcn/ui", "Figma"] },
-  { name: "Backend & Data", items: ["Node.js", "FastAPI", "Fastify", "Express", "PostgreSQL", "Supabase", "MongoDB", "SQLite", "Firestore"] },
-  { name: "Infrastructure", items: ["Git", "GitHub Actions", "npm", "Docker Compose", "Cloud Run"] },
+  { name: "Languages", items: ["Python", "TypeScript", "JavaScript", "SQL"] },
+  {
+    name: "AI & ML",
+    items: ["MCP", "LLM agents", "Agentic systems", "Multi-agent systems", "LLMs", "RAG", "Embeddings", "Evaluation sets", "Claude API", "Claude Code", "Codex", "Gemini API", "ChromaDB", "OCR", "YOLO", "PyTorch", "TensorFlow", "pandas", "matplotlib"],
+  },
+  { name: "Frontend", items: ["Next.js", "React", "Tailwind CSS", "shadcn/ui", "Android", "Flutter", "Figma"] },
+  { name: "Backend & Data", items: ["Node.js", "FastAPI", "Flask", "Django", "Fastify", "Express", "PostgreSQL", "Supabase", "MongoDB", "SQLite", "Firestore"] },
+  { name: "Infrastructure", items: ["Git", "GitHub Actions", "npm", "Docker Compose", "Cloud Run", "pytest", "Vitest"] },
 ];
 
 // The strongest certificates from LinkedIn, DeepLearning.AI first. Titles, issuers and dates are as shown there.

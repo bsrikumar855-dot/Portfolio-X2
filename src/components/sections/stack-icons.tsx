@@ -1,14 +1,26 @@
 import {
-  siClaude, siDocker, siExpress, siFastapi, siFastify, siFigma, siFirebase, siGit, siGithubactions, siGooglecloud, siGooglegemini,
-  siMongodb, siNextdotjs, siNodedotjs, siNpm, siPostgresql, siPython, siReact, siShadcnui, siSqlite, siSupabase, siTailwindcss, siTypescript,
+  siAndroid, siClaude, siDjango, siDocker, siExpress, siFastapi, siFastify, siFigma, siFirebase, siFlask, siFlutter, siGit, siGithubactions,
+  siGooglecloud, siGooglegemini, siJavascript, siModelcontextprotocol, siMongodb, siNextdotjs, siNodedotjs, siNpm, siPandas, siPostgresql,
+  siPytest, siPython, siPytorch, siReact, siShadcnui, siSqlite, siSupabase, siTailwindcss, siTensorflow, siTypescript, siVitest,
 } from "simple-icons";
 
 type Icon = { path: string; title: string };
 
-// Brand marks from simple-icons (CC0), drawn in the text colour. Items without a mark (LLMs, RAG, OCR…) show text only.
+// Brand marks from simple-icons (CC0), drawn in the text colour. Items without a mark (LLMs, RAG, OCR, SQL…) show text only.
 const ICONS: Record<string, Icon> = {
   Python: siPython,
   TypeScript: siTypescript,
+  JavaScript: siJavascript,
+  MCP: siModelcontextprotocol,
+  PyTorch: siPytorch,
+  TensorFlow: siTensorflow,
+  pandas: siPandas,
+  Android: siAndroid,
+  Flutter: siFlutter,
+  Flask: siFlask,
+  Django: siDjango,
+  pytest: siPytest,
+  Vitest: siVitest,
   "Next.js": siNextdotjs,
   React: siReact,
   "Tailwind CSS": siTailwindcss,
