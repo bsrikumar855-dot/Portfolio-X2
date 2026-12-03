@@ -4,7 +4,7 @@ import { Marquee } from "@/components/magicui/marquee";
 import { SectionHeading } from "@/components/section-heading";
 import { SpotlightCard } from "@/components/spotlight-card";
 import { Badge } from "@/components/ui/badge";
-import { DATA, SKILLSETS, type Skillset } from "@/data/site";
+import { DATA, FOCUS, SKILLSETS, type Skillset } from "@/data/site";
 
 function Chip({ name }: { name: string }) {
   return (
@@ -92,8 +92,60 @@ export function Skills() {
             </li>
           ))}
         </ul>
+        <Focus />
       </div>
     </section>
+  );
+}
+
+function FocusCard({ area, index }: { area: (typeof FOCUS)[number]; index: number }) {
+  return (
+    <SpotlightCard className="h-full hover:translate-y-0">
+      <article className="flex h-full flex-col gap-3 p-5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-xs text-brand">{String(index + 1).padStart(2, "0")}</span>
+          <Badge variant="outline" className="h-6 px-2 text-[11px] font-medium">
+            {area.status}
+          </Badge>
+        </div>
+        <h4 className="text-lg font-bold tracking-tight">{area.title}</h4>
+        <p className="text-pretty text-sm leading-relaxed text-muted-foreground">{area.what}</p>
+        <ul className="flex flex-col gap-1.5 text-xs leading-snug text-muted-foreground">
+          {area.how.map((h) => (
+            <li key={h} className="flex gap-2">
+              <span className="mt-1.5 size-1 shrink-0 rounded-full bg-brand" aria-hidden />
+              <span className="text-pretty">{h}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-auto border-t border-border pt-3 text-xs leading-snug">
+          <span className="font-medium text-foreground">In my work: </span>
+          <span className="text-muted-foreground">{area.seenIn}</span>
+        </p>
+      </article>
+    </SpotlightCard>
+  );
+}
+
+function Focus() {
+  return (
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-4">
+      <BlurFade>
+        <div className="flex flex-col gap-1">
+          <h3 className="text-xs font-medium uppercase tracking-widest text-foreground">What I&apos;m working on now</h3>
+          <p className="text-sm text-muted-foreground">Where the two skills above are heading: orchestrating several agents, and engineering the loops and graphs they run in.</p>
+        </div>
+      </BlurFade>
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {FOCUS.map((a, i) => (
+          <li key={a.slug} className="h-full">
+            <BlurFade delay={i * 0.07} className="h-full">
+              <FocusCard area={a} index={i} />
+            </BlurFade>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
