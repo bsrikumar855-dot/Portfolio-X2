@@ -1,4 +1,4 @@
-import { CERTIFICATIONS, DATA, FAQ, IDENTITY, PROFILE_IMAGE, SITE_URL, SOCIAL } from "@/data/site";
+import { CERTIFICATIONS, DATA, IDENTITY, PROFILE_IMAGE, SITE_URL, SOCIAL } from "@/data/site";
 import type { Project } from "@/data/projects";
 
 export const personLd = (page = SITE_URL + "/") => ({
@@ -21,12 +21,6 @@ export const personLd = (page = SITE_URL + "/") => ({
   alumniOf: { "@type": "CollegeOrUniversity", name: "Sri Shakthi Institute of Engineering and Technology" },
   sameAs: [SOCIAL.linkedin, SOCIAL.github, SOCIAL.npm],
   knowsAbout: ["AI engineering", "LLM applications", "RAG", "OCR", "Agentic systems", "AI orchestration", "Loop engineering", "Graph engineering", "Python", "FastAPI", "Node.js", "Next.js", "TypeScript"],
-});
-
-export const faqLd = () => ({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 });
 
 export const breadcrumbLd = (items: { name: string; url: string }[]) => ({

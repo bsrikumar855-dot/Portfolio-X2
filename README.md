@@ -4,8 +4,8 @@ AI engineer and full-system builder, Coimbatore, India. Live at <https://shreeku
 
 Built with Next.js 16 (App Router, static generation), React 19, Tailwind CSS 4, shadcn/ui and Magic UI-style components, `motion` for animation and Lenis for smooth scrolling. It started from the open-source [Magic UI portfolio template](https://github.com/magicuidesign/portfolio) and is filled with my own content, a black-and-white theme and SEO setup.
 
-- **Home** (`/`): hero, about, four featured projects, two skills, wins timeline, stack marquee, education, certifications, contact (the FAQ lives on the About page).
-- **About** (`/about.html`): who I am, what I build, selected projects, education, links, FAQ.
+- **Home** (`/`): hero, about, four featured projects, two skills, wins timeline, GitHub activity, stack, experience, education, certifications, contact.
+- **About** (`/about.html`): who I am, what I build, selected projects, experience, education, links.
 - **Project pages** (`/projects/<slug>.html`): a case study for every project (17 pages; four are featured on the home page) (UNBLUFF, PRYSM and DriftCheck include launch videos).
 - **Résumé**: `public/assets/Shreekumar-B-Resume.pdf`.
 
@@ -25,7 +25,7 @@ pnpm start    # serve the production build
 
 | What | Where |
 | --- | --- |
-| Name, bio, nav, wins, education, stack, FAQ, social links | `src/data/site.ts` |
+| Name, bio, nav, wins, experience, education, stack, certifications, social links, and the FAQ answers the chat draws on | `src/data/site.ts` |
 | Project list, summaries, case-study text, links | `src/data/projects.json` (types and helpers in `src/data/projects.ts`) |
 | Page sections | `src/components/sections/` |
 | Colours (light and dark) | `src/app/globals.css` (`:root` and `.dark`) |
@@ -33,7 +33,7 @@ pnpm start    # serve the production build
 | Images, video, résumé, project art | `public/assets/` |
 | SEO: JSON-LD, sitemap, robots, `llms.txt` | `src/lib/seo.ts`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/llms.txt/route.ts` |
 
-The sitemap, `llms.txt` and the FAQ JSON-LD are generated from the same data files, so they cannot drift from the pages.
+The sitemap, `llms.txt`, the chat's knowledge and the JSON-LD are generated from the same data files, so they cannot drift from the pages.
 
 ## URLs and SEO
 

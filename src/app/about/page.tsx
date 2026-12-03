@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import BlurFade from "@/components/magicui/blur-fade";
-import { Faq } from "@/components/sections/faq";
 import { Badge } from "@/components/ui/badge";
 import { getProject, projectHref } from "@/data/projects";
 import { DATA, EXPERIENCE, FEATURED, IDENTITY, OG_IMAGE, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
-import { breadcrumbLd, faqLd, personLd } from "@/lib/seo";
+import { breadcrumbLd, personLd } from "@/lib/seo";
 
 const TITLE = "About Shreekumar B — AI Engineer & Full-System Builder, Coimbatore";
 const URL = `${SITE_URL}/about.html`;
@@ -25,7 +24,6 @@ export default function AboutPage() {
     <main className="mx-auto flex max-w-3xl flex-col gap-16">
       <JsonLd data={personLd(URL)} />
       <JsonLd data={breadcrumbLd([{ name: "Home", url: SITE_URL + "/" }, { name: "About", url: URL }])} />
-      <JsonLd data={faqLd()} />
 
       <header className="flex flex-col gap-6">
         <BlurFade inView={false}>
@@ -122,7 +120,6 @@ export default function AboutPage() {
         </BlurFade>
       </section>
 
-      <Faq />
     </main>
   );
 }
