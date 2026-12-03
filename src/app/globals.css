@@ -154,3 +154,61 @@
 ::view-transition-group(theme-fx) { animation: none; z-index: 3; }
 ::view-transition-old(theme-fx) { display: none; }
 ::view-transition-new(theme-fx) { animation: none; }
+
+/* Backdrop: line grid, travelling light pulses and a cursor spotlight */
+.hb {
+  --line: color-mix(in oklab, var(--foreground) 10%, transparent);
+  --line-hi: color-mix(in oklab, var(--foreground) 38%, transparent);
+  overflow: hidden; /* positioned by the caller (absolute) */
+}
+.hb-fade {
+  position: absolute;
+  inset: 0;
+  mask-image: radial-gradient(95% 62% at 50% 36%, #000 28%, transparent 100%);
+  -webkit-mask-image: radial-gradient(95% 62% at 50% 36%, #000 28%, transparent 100%);
+}
+.hb-grid,
+.hb-lit {
+  position: absolute;
+  inset: 0;
+  background-size: var(--cell) var(--cell);
+}
+.hb-grid {
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+}
+.hb-lit {
+  background-image: linear-gradient(to right, var(--line-hi) 1px, transparent 1px), linear-gradient(to bottom, var(--line-hi) 1px, transparent 1px);
+  mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 30%), #000, transparent);
+  -webkit-mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 30%), #000, transparent);
+}
+.hb-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 30%), color-mix(in oklab, var(--foreground) 8%, transparent), transparent 70%);
+}
+.hb-pulse {
+  position: absolute;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+  box-shadow: 0 0 8px color-mix(in oklab, var(--foreground) 35%, transparent);
+}
+.hb-pulse[data-axis="x"] {
+  left: 0;
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, color-mix(in oklab, var(--foreground) 85%, transparent));
+  animation-name: hb-x;
+}
+.hb-pulse[data-axis="y"] {
+  top: 0;
+  width: 1px;
+  height: 200px;
+  background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--foreground) 85%, transparent));
+  animation-name: hb-y;
+}
+@keyframes hb-x { from { transform: translateX(-220px); } to { transform: translateX(calc(100vw + 20px)); } }
+@keyframes hb-y { from { transform: translateY(-220px); } to { transform: translateY(760px); } }
+@media (prefers-reduced-motion: reduce) {
+  .hb-pulse { display: none; }
+}

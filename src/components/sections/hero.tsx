@@ -1,6 +1,6 @@
 import { ArrowDownRight, Download } from "lucide-react";
 import Link from "next/link";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import { Backdrop } from "@/components/backdrop";
 import { BorderBeam } from "@/components/magicui/border-beam";
 import BlurFade from "@/components/magicui/blur-fade";
 import { WordRotate } from "@/components/magicui/word-rotate";
@@ -14,19 +14,7 @@ const btn =
 export function Hero() {
   return (
     <section id="hero" className="relative">
-      <div className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[34rem] w-screen -translate-x-1/2 overflow-hidden">
-        <FlickeringGrid
-          className="size-full"
-          squareSize={3}
-          gridGap={5}
-          maxOpacity={0.35}
-          flickerChance={0.18}
-          style={{
-            maskImage: "radial-gradient(60% 70% at 50% 35%, black, transparent)",
-            WebkitMaskImage: "radial-gradient(60% 70% at 50% 35%, black, transparent)",
-          }}
-        />
-      </div>
+      <Backdrop interactive className="absolute -top-24 left-1/2 -z-10 h-[34rem] w-screen -translate-x-1/2" />
       <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-8 text-center">
         <BlurFade inView={false} delay={0.05}>
           <div className="relative rounded-full">
