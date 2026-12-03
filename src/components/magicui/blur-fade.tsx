@@ -19,16 +19,15 @@ const BlurFade = ({ children, className, duration = 0.6, delay = 0, yOffset = 14
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const seen = useInView(ref, { once: true, margin: inViewMargin as never });
-  const show = !inView || seen;
-
-  if (reduce) return <div className={className}>{children}</div>;
+  // Same markup on the server and the client (so hydration always matches); reduced motion just skips the animation
+  const show = !inView || seen || !!reduce;
 
   return (
     <motion.div
       ref={ref}
       initial={{ y: yOffset, opacity: 0 }}
       animate={show ? { y: 0, opacity: 1 } : undefined}
-      transition={{ delay, duration, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduce ? { duration: 0 } : { delay, duration, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
