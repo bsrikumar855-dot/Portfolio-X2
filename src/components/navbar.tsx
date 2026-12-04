@@ -1,26 +1,14 @@
 import Link from "next/link";
 import { ChatButton } from "@/components/chat/chat-button";
+import { DockTip as Tip } from "@/components/dock-tip";
 import { LiquidGlass } from "@/components/liquid-glass";
 import { Dock, DockIcon } from "@/components/magicui/dock";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Separator } from "@/components/ui/separator";
-import { Tooltip, TooltipArrow, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { DATA } from "@/data/site";
 
 const iconCls =
   "rounded-3xl cursor-pointer size-full bg-transparent p-0 text-foreground/70 hover:text-foreground hover:bg-white/15 dark:hover:bg-white/10 transition-colors";
-
-function Tip({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>{children}</TooltipTrigger>
-      <TooltipContent side="top" sideOffset={10} className="rounded-xl bg-primary px-4 py-2 text-sm text-primary-foreground">
-        <p>{label}</p>
-        <TooltipArrow className="fill-primary" />
-      </TooltipContent>
-    </Tooltip>
-  );
-}
 
 function NavLink({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
   const external = href.startsWith("http") || href.startsWith("mailto:") || href.endsWith(".pdf");
@@ -60,16 +48,12 @@ export default function Navbar() {
           </NavLink>
         ))}
         <Separator orientation="vertical" className="m-auto h-2/3 w-px bg-foreground/15" />
-        <Tip label="Ask about me">
-          <DockIcon className={iconCls}>
-            <ChatButton className="size-full cursor-pointer" />
-          </DockIcon>
-        </Tip>
-        <Tip label="Theme">
-          <DockIcon className={iconCls}>
-            <ModeToggle className="size-full cursor-pointer" />
-          </DockIcon>
-        </Tip>
+        <DockIcon className={iconCls}>
+          <ChatButton />
+        </DockIcon>
+        <DockIcon className={iconCls}>
+          <ModeToggle />
+        </DockIcon>
       </Dock>
     </nav>
   );

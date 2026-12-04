@@ -3,11 +3,12 @@
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { flushSync } from "react-dom";
-import { cn } from "@/lib/utils";
+import { DockTip } from "@/components/dock-tip";
 
 type WithTransitions = Document & { startViewTransition?: (update: () => void) => unknown };
 
-export function ModeToggle({ className }: { className?: string }) {
+/** The dock's theme button: icons scale with the dock, and the real button covers the whole circle. */
+export function ModeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
 
   function toggle() {
@@ -29,9 +30,12 @@ export function ModeToggle({ className }: { className?: string }) {
   }
 
   return (
-    <button type="button" aria-label="Toggle light and dark theme" className={cn("flex items-center justify-center", className)} onClick={toggle}>
+    <>
       <Sun className="hidden size-full dark:block" aria-hidden />
       <Moon className="size-full dark:hidden" aria-hidden />
-    </button>
+      <DockTip label="Theme">
+        <button type="button" aria-label="Toggle light and dark theme" className="absolute inset-0 cursor-pointer rounded-full" onClick={toggle} />
+      </DockTip>
+    </>
   );
 }
