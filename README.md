@@ -78,7 +78,6 @@ Vercel, framework preset **Next.js** (also set in `vercel.json`). Push a branch 
 
 - Starting point: the [Magic UI portfolio template](https://github.com/magicuidesign/portfolio) by Dillion Verma, MIT licence (see `LICENSE-portfolio-template`). Components in `src/components/magicui/` follow [Magic UI](https://magicui.design).
 - Click sound: `mx-master-3` from [`button-sounds`](https://github.com/joshwcomeau/button-sounds) by Josh W. Comeau, MIT licence. The one MP3 is self-hosted in `public/sounds/btn/`. Visitors can switch it off in the footer.
-- Theme-change droplet effect: the engine from the [Pin UI](https://pinui.xyz) Theme Switch by Rachit Thakur, MIT licence, in `src/components/pinui/` (colours changed to this site's palette, a hook added so the new theme is revealed live through the circle with the View Transitions API, a shorter fall; only the droplet effect is used). `src/components/theme-fx.tsx` runs it full-screen from the dock's theme button, with a flat-flood fallback where view transitions are unsupported.
 - Fonts: **Mona Sans** and **Playfair Display**, both SIL Open Font License 1.1 (see `src/fonts/LICENSES.md`).
 - Libraries: Next.js, React, Tailwind CSS, Radix UI, `motion`, [Lenis](https://github.com/darkroomengineering/lenis) (MIT).
 - Photos, signature and project text: © Shreekumar B.

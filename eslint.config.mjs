@@ -10,8 +10,6 @@ const eslintConfig = defineConfig([
         'out/**',
         'build/**',
         'next-env.d.ts',
-        // Vendored Pin UI component (MIT), kept as published
-        'src/components/pinui/**',
     ]),
 ])
 
