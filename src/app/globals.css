@@ -134,26 +134,12 @@
   to { background-position: -100% 0; }
 }
 
-/* Pin UI droplet effect, run full-screen from the dock's theme button: the scene itself is transparent */
-.theme-fx .pts {
-  height: 100%;
-  border-radius: 0;
-  background: transparent;
-}
-
-/* Live theme reveal (View Transitions): the new page is shown through a circle we animate ourselves */
+/* Theme change: a short, soft crossfade of the whole page (View Transitions) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
-::view-transition-old(root) { z-index: 1; }
-::view-transition-new(root) { z-index: 2; }
-/* the drop and ripples stay live on top, never cross-faded */
-.theme-fx[data-active] { view-transition-name: theme-fx; }
-::view-transition-group(theme-fx) { animation: none; z-index: 3; }
-::view-transition-old(theme-fx) { display: none; }
-::view-transition-new(theme-fx) { animation: none; }
 
 /* Backdrop: line grid, travelling light pulses and a cursor spotlight.
    Built so that nothing repaints while it animates: the pulses and the spotlight only move (compositor),
