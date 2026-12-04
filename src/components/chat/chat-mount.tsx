@@ -62,11 +62,12 @@ export function ChatMount() {
   }, []);
 
   useEffect(() => {
-    const toggle = () => {
-      // A second press right after the first (a double click, or an impatient one) must not undo it
-      const now = performance.now();
-      if (now - lastToggle.current < 400) return;
-      lastToggle.current = now;
+    const toggle = (e: Event) => {
+      // A second press right after the first (a double click, or an impatient one) must not undo it. The time is
+      // taken from the click itself, not from when this handler happens to run on a busy page.
+      const t = (e as CustomEvent<{ t?: number }>).detail?.t ?? performance.now();
+      if (t - lastToggle.current < 500) return;
+      lastToggle.current = t;
       setOpen((o) => !o);
       fetchPanel();
     };
