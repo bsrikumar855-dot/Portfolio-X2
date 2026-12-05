@@ -316,7 +316,7 @@
    {
     "title": "Result",
     "paragraphs": [
-     "Published on npm with CI and 91 passing tests."
+     "Published on npm with CI and 91 passing tests. In the documented demo, Vercel marked the deployment ready, but DriftCheck’s browser pass caught a request that returned HTTP 404 because a runtime environment variable was unset. The CLI exited with code 1, so CI could flag the deployment."
     ]
    },
    {
