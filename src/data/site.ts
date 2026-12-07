@@ -151,7 +151,10 @@ export const SKILLSETS: Skillset[] = [
     ],
     limit: "A pattern-based gate, not a proof. The benchmark is a small sample on one model, so read it as directional.",
     tags: ["Claude Code", "Hooks", "GitHub Action"],
-    links: [{ label: "GitHub", href: "https://github.com/bsrikumar855-dot/NO-SHORTCUTS" }],
+    links: [
+      { label: "GitHub", href: "https://github.com/bsrikumar855-dot/NO-SHORTCUTS" },
+      { label: "v1.5.1 benchmark", href: "https://github.com/bsrikumar855-dot/NO-SHORTCUTS/releases/tag/v1.5.1" },
+    ],
   },
 ];
 
