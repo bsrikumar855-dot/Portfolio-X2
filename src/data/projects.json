@@ -863,7 +863,8 @@
    {
     "title": "Overview",
     "paragraphs": [
-     "Instead of one NGO website, CrowderaNGO delivers a reusable template architecture: a component-driven system that lets organisations across sectors launch professional websites quickly through configurable content."
+     "Instead of one NGO website, CrowderaNGO delivers a reusable template architecture: a component-driven system that lets organisations across sectors launch professional websites quickly through configurable content.",
+     "The customiser can export a site configuration as JSON and import it later, so organisations can reuse their settings without editing the template code."
     ]
    }
   ],
