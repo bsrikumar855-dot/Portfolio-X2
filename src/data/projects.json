@@ -574,6 +574,10 @@
    {
     "label": "GitHub (v1)",
     "href": "https://github.com/bsrikumar855-dot/GradeMIND"
+   },
+   {
+    "label": "Keyboard-only grading and touch tests",
+    "href": "https://github.com/bsrikumar855-dot/GradeMIND-Reloded/commit/d2b511c7f775f0ce7994a4029ea86f9f5787fe26"
    }
   ],
   "sections": [
