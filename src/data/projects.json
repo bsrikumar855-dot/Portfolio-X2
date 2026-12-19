@@ -583,13 +583,17 @@
    {
     "label": "Keyboard-only grading and touch tests",
     "href": "https://github.com/bsrikumar855-dot/GradeMIND-Reloded/commit/d2b511c7f775f0ce7994a4029ea86f9f5787fe26"
+   },
+   {
+    "label": "Rubric versioning and grade preservation",
+    "href": "https://github.com/bsrikumar855-dot/GradeMIND-Reloded/commit/9c9f38f48e6747394ad2689ad2842ac7ea6d49cf"
    }
   ],
   "sections": [
    {
     "title": "Overview",
     "paragraphs": [
-     "GradeMIND v2 is a rebuild of GradeMIND focused on examiner-assisted grading of handwritten answer scripts. It runs as a local stack with an OCR service and an end-to-end smoke check."
+     "GradeMIND v2 is a rebuild of GradeMIND focused on examiner-assisted grading of handwritten answer scripts. It runs as a local stack with an OCR service and an end-to-end smoke check. Existing grades stay tied to the rubric version used to award them, even when a new version is approved."
     ]
    },
    {
