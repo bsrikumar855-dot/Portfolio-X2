@@ -232,8 +232,6 @@
   border-radius: 9999px;
   pointer-events: none;
   background: var(--lg-tint);
-  -webkit-backdrop-filter: blur(16px) saturate(1.7) brightness(1.08);
-  backdrop-filter: blur(16px) saturate(1.7) brightness(1.08);
   /* the filtered backdrop is a rectangle by default; clip it to the pill */
   clip-path: inset(0 round 9999px);
   box-shadow:
@@ -253,8 +251,14 @@
   --lg-shadow: rgb(0 0 0 / 0.22);
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.07), 0 18px 44px -14px var(--lg-shadow), 0 2px 8px -2px rgb(0 0 0 / 0.12);
 }
+/* The backdrop blur is the costly part of the first paint, so it switches on once the page is idle (LiquidGlass sets
+   data-ready). The dock fades in around then anyway. */
+.lg-glass[data-ready] {
+  -webkit-backdrop-filter: blur(16px) saturate(1.7) brightness(1.08);
+  backdrop-filter: blur(16px) saturate(1.7) brightness(1.08);
+}
 /* Chromium: bend what is behind the glass at its rim, then frost it lightly */
-.lg-glass[data-refract] {
+.lg-glass[data-ready][data-refract] {
   -webkit-backdrop-filter: var(--lg-filter) blur(1.2px) saturate(1.8) brightness(1.12);
   backdrop-filter: var(--lg-filter) blur(1.2px) saturate(1.8) brightness(1.12);
 }
@@ -313,3 +317,55 @@ html[data-perf="low"] .lg-glass::after {
 .rise {
   animation: rise var(--t, 0.6s) cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
 }
+
+/* Scroll reveals: driven by the scroll position and run off the main thread. No JavaScript, and nothing is
+   hidden while the page hydrates. Browsers without scroll-driven animations simply show the content. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* Reading-progress bar: same idea. A tiny script only runs where scroll timelines are missing (see ScrollProgress). */
+.scroll-bar {
+  transform: scaleX(0);
+}
+@keyframes grow {
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-bar {
+    animation: grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* Travelling border light (BorderBeam) and the rotating hero word. */
+@keyframes beam {
+  to { offset-distance: 100%; }
+}
+.beam {
+  offset-distance: 0%;
+  animation: beam var(--dur, 7s) linear var(--del, 0s) infinite;
+}
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(70%); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.word-in {
+  animation: word-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Dock icons grow under the cursor; the sizes are set by the Dock script, this just eases them. */
+div[data-dock-icon],
+div[data-dock-icon] > div {
+  transition: width 0.16s cubic-bezier(0.22, 1, 0.36, 1), height 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s, color 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .reveal, .beam, .word-in { animation: none; }
+  div[data-dock-icon], div[data-dock-icon] > div { transition: none; }
+}
+html[data-perf="low"] .beam { animation: none; }

@@ -28,13 +28,19 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  // Focus the box when opened, and give focus back to the dock button when closed
+  // Focus the box when opened, and give focus back to the dock button when closed. Focus only returns after the
+  // panel was really open: the panel loads in the background while closed, and must not grab focus on its own.
+  const wasOpen = useRef(false);
   useEffect(() => {
     if (open) {
+      wasOpen.current = true;
       const t = window.setTimeout(() => inputRef.current?.focus(), 60);
       return () => window.clearTimeout(t);
     }
-    document.querySelector<HTMLElement>("[data-chat-open]")?.focus({ preventScroll: true });
+    if (wasOpen.current) {
+      wasOpen.current = false;
+      document.querySelector<HTMLElement>("[data-chat-open]")?.focus({ preventScroll: true });
+    }
   }, [open]);
 
   useEffect(() => {

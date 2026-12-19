@@ -37,7 +37,7 @@ export const DATA = {
   avatarUrl: "/assets/img/profile.png",
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "/#projects", icon: FolderGit2, label: "Projects" },
+    { href: "/projects", icon: FolderGit2, label: "Projects" },
     { href: "/about.html", icon: UserRound, label: "About" },
     { href: "/blog", icon: PenLine, label: "Blog" },
     { href: RESUME, icon: FileText, label: "Résumé" },

@@ -3,7 +3,6 @@
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { flushSync } from "react-dom";
-import { DockTip } from "@/components/dock-tip";
 
 type WithTransitions = Document & { startViewTransition?: (update: () => void) => unknown };
 
@@ -33,9 +32,7 @@ export function ModeToggle() {
     <>
       <Sun className="hidden size-full dark:block" aria-hidden />
       <Moon className="size-full dark:hidden" aria-hidden />
-      <DockTip label="Theme">
-        <button type="button" aria-label="Toggle light and dark theme" className="absolute inset-0 cursor-pointer rounded-full" onClick={toggle} />
-      </DockTip>
+      <button type="button" aria-label="Toggle light and dark theme" className="absolute inset-0 cursor-pointer rounded-full" onClick={toggle} />
     </>
   );
 }

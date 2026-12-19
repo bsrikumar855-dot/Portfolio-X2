@@ -11,6 +11,8 @@ const STORAGE_KEY = "sound";
 const INTERACTIVE = 'button, a[href], [role="button"], summary, input[type="button"], input[type="submit"]';
 
 const isOff = () => document.documentElement.dataset.sound === "off";
+// The first sign the visitor is actually using the page
+const INTENT = ["pointerdown", "keydown", "touchstart", "wheel"] as const;
 
 /** Plays a press sound on pointer-down and a release sound on pointer-up for every button and link. */
 export function ButtonSounds() {
@@ -18,15 +20,21 @@ export function ButtonSounds() {
     document.documentElement.dataset.sound = safeStorage.get(STORAGE_KEY) === "off" ? "off" : "on";
 
     let api: typeof import("button-sounds") | null = null;
-    // Wait until the page has finished opening (and the browser is idle) before fetching the sound
-    const start = () =>
+    let started = false;
+    // Fetch the library and the ~100 KB sound only once the visitor actually interacts, so a page that is only
+    // read never downloads them. The first press can be silent while it loads; every later one plays.
+    const start = () => {
+      // While sounds are switched off, keep waiting: nothing is downloaded until they are on and the visitor interacts
+      if (started || isOff()) return;
+      started = true;
+      for (const t of INTENT) window.removeEventListener(t, start, true);
       import("button-sounds").then((m) => {
         m.setPath("/sounds/btn");
         m.load(SOUND);
         api = m;
       });
-    const after = () => window.setTimeout(() => ("requestIdleCallback" in window ? window.requestIdleCallback(start, { timeout: 4000 }) : start()), 2500);
-    const timer = document.readyState === "complete" ? after() : (window.addEventListener("load", after, { once: true }), 0);
+    };
+    for (const t of INTENT) window.addEventListener(t, start, { capture: true, passive: true });
 
     const onDown = (e: PointerEvent) => {
       if (!api || isOff() || (e.pointerType === "mouse" && e.button !== 0)) return;
@@ -40,8 +48,7 @@ export function ButtonSounds() {
 
     document.addEventListener("pointerdown", onDown, { capture: true });
     return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("load", after);
+      for (const t of INTENT) window.removeEventListener(t, start, true);
       document.removeEventListener("pointerdown", onDown, { capture: true });
     };
   }, []);

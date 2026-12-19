@@ -1,36 +1,56 @@
 "use client";
 
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-/** Inertial smooth scrolling (Lenis). Off for reduced-motion users, and native on touch. */
+/**
+ * Inertial smooth scrolling (Lenis) for mouse and trackpad users. It is skipped on touch screens, which already
+ * scroll smoothly on their own, and for reduced motion. The library is fetched after the page is idle, so it never
+ * competes with the first paint.
+ */
 export function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
     // A machine that cannot keep up gets native scrolling, which runs off the main thread
     if (document.documentElement.dataset.perf === "low") return;
-    const lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 3.2), anchors: true });
-    lenisRef.current = lenis;
+
     let raf = 0;
+    let cancelled = false;
+    let idle = 0;
     const onLow = () => {
       cancelAnimationFrame(raf);
-      lenis.destroy();
+      lenisRef.current?.destroy();
       lenisRef.current = null;
     };
-    window.addEventListener("perf-low", onLow, { once: true });
-    const loop = (time: number) => {
-      lenis.raf(time);
+
+    const start = async () => {
+      const { default: Lenis } = await import("lenis");
+      if (cancelled || document.documentElement.dataset.perf === "low") return;
+      const lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 3.2), anchors: true });
+      lenisRef.current = lenis;
+      window.addEventListener("perf-low", onLow, { once: true });
+      const loop = (time: number) => {
+        lenis.raf(time);
+        raf = requestAnimationFrame(loop);
+      };
       raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(loop);
+
+    if ("requestIdleCallback" in window) idle = window.requestIdleCallback(start, { timeout: 3000 });
+    else idle = globalThis.setTimeout(start, 1500) as unknown as number;
+
     return () => {
+      cancelled = true;
+      if ("cancelIdleCallback" in window) window.cancelIdleCallback(idle);
+      else globalThis.clearTimeout(idle);
       window.removeEventListener("perf-low", onLow);
       cancelAnimationFrame(raf);
-      lenis.destroy();
+      lenisRef.current?.destroy();
       lenisRef.current = null;
     };
   }, []);

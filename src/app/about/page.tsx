@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import BlurFade from "@/components/magicui/blur-fade";
 import { Badge } from "@/components/ui/badge";
 import { getProject, projectHref } from "@/data/projects";
-import { DATA, EXPERIENCE, FEATURED, IDENTITY, OG_IMAGE, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
+import { DATA, EXPERIENCE, FEATURED, FOCUS, IDENTITY, OG_IMAGE, RESUME, SITE_URL, SKILLSETS, SOCIAL, STACK } from "@/data/site";
 import { breadcrumbLd, personLd } from "@/lib/seo";
 
 const TITLE = "About Shreekumar B - AI Engineer & Full-System Builder, Coimbatore";
@@ -20,6 +20,17 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   const featured = FEATURED.map((s) => getProject(s)!);
+  // Plain, labelled facts: the easiest thing for a search or answer engine to quote correctly
+  const glance: [string, string][] = [
+    ["Name", DATA.name],
+    ["Role", "AI engineer and full-system builder"],
+    ["Based in", DATA.location],
+    ["Builds", "AI agents and products end to end: AI compliance and security, developer tooling, interview readiness, agriculture"],
+    ["Approach", "Spec-driven and test-enforced, with a deterministic core and the LLM kept out of the decisions that have to be right"],
+    ["Working on", FOCUS.map((f) => f.title).join(", ")],
+    ["Languages", STACK[0].items.join(", ")],
+    ["Find him", "GitHub: bsrikumar855-dot. LinkedIn: Shreekumar B."],
+  ];
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-16">
       <JsonLd data={personLd(URL)} />
@@ -38,6 +49,20 @@ export default function AboutPage() {
           <p className="text-pretty text-xl/relaxed text-muted-foreground sm:text-2xl/relaxed">{IDENTITY}</p>
         </BlurFade>
       </header>
+
+      <section aria-labelledby="glance" className="flex flex-col gap-4">
+        <BlurFade><h2 id="glance" className="text-xs font-medium uppercase tracking-widest text-brand">At a glance</h2></BlurFade>
+        <BlurFade>
+          <dl className="grid gap-x-8 gap-y-4 rounded-2xl border border-border bg-card/60 p-6 sm:grid-cols-[9rem_1fr]">
+            {glance.map(([k, v]) => (
+              <div key={k} className="contents">
+                <dt className="text-xs uppercase tracking-widest text-muted-foreground sm:pt-1">{k}</dt>
+                <dd className="text-pretty text-base/relaxed">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </BlurFade>
+      </section>
 
       <section className="flex flex-col gap-4">
         <BlurFade><h2 className="text-xs font-medium uppercase tracking-widest text-brand">What I build</h2></BlurFade>

@@ -6,9 +6,9 @@ import { Prose } from "@/components/blog/prose";
 import { JsonLd } from "@/components/json-ld";
 import BlurFade from "@/components/magicui/blur-fade";
 import { Badge } from "@/components/ui/badge";
-import { DATA, OG_IMAGE, SITE_URL, SOCIAL } from "@/data/site";
+import { DATA, SITE_URL, SOCIAL } from "@/data/site";
 import { formatDate, getPost, getPosts, postHref } from "@/lib/blog";
-import { blogPostLd, breadcrumbLd } from "@/lib/seo";
+import { blogPostLd, breadcrumbLd, ogImageFor } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,12 +21,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const title = `${p.title} - Shreekumar B`;
   const url = `${SITE_URL}${postHref(slug)}`;
+  const image = ogImageFor("blog", slug);
   return {
     title: { absolute: title },
     description: p.description,
     authors: [{ name: DATA.name, url: SITE_URL + "/" }],
     alternates: { canonical: url, types: { "application/rss+xml": `${SITE_URL}/rss.xml` } },
-    robots: p.draft ? { index: false, follow: false } : undefined,
+    // Only a draft overrides the site-wide robots setting (a key set to undefined would wipe it out)
+    ...(p.draft ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title,
       description: p.description,
@@ -36,9 +38,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       modifiedTime: p.updated ?? p.date,
       authors: [DATA.name],
       tags: p.tags,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630 }],
+      images: [{ url: image, width: 1200, height: 630, alt: p.title }],
     },
-    twitter: { card: "summary_large_image", title, description: p.description, images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", title, description: p.description, images: [image] },
   };
 }
 

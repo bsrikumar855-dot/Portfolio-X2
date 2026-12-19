@@ -16,6 +16,8 @@ export function GET() {
     "",
     `- [About Shreekumar B](${SITE_URL}/about.html): who he is, what he builds, selected projects, education and links`,
     `- [Home](${SITE_URL}/): portfolio overview, featured projects, skills, wins, stack, education and certifications`,
+    `- [All projects](${SITE_URL}/projects): index of every project with a full case study`,
+    `- [Full text of this site](${SITE_URL}/llms-full.txt): everything above in one Markdown file`,
     "",
     ...(posts.length
       ? [
