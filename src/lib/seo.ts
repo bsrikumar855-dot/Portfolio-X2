@@ -1,5 +1,6 @@
-import { CERTIFICATIONS, DATA, IDENTITY, PROFILE_IMAGE, SITE_URL, SOCIAL } from "@/data/site";
+import { CERTIFICATIONS, DATA, IDENTITY, OG_IMAGE, PROFILE_IMAGE, SITE_URL, SOCIAL } from "@/data/site";
 import type { Project } from "@/data/projects";
+import { postHref, type Post } from "@/lib/blog";
 
 export const personLd = (page = SITE_URL + "/") => ({
   "@context": "https://schema.org",
@@ -28,6 +29,40 @@ export const breadcrumbLd = (items: { name: string; url: string }[]) => ({
   "@type": "BreadcrumbList",
   itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: it.url })),
 });
+
+const author = { "@type": "Person", name: DATA.name, url: SITE_URL + "/" };
+
+export const blogLd = (posts: Post[]) => ({
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: `${DATA.name}'s blog`,
+  url: `${SITE_URL}/blog`,
+  author,
+  blogPost: posts.map((p) => ({
+    "@type": "BlogPosting",
+    headline: p.title,
+    url: `${SITE_URL}${postHref(p.slug)}`,
+    datePublished: p.date,
+  })),
+});
+
+export const blogPostLd = (p: Post) => {
+  const url = `${SITE_URL}${postHref(p.slug)}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: p.title,
+    description: p.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: p.date,
+    dateModified: p.updated ?? p.date,
+    image: OG_IMAGE,
+    author,
+    keywords: p.tags.join(", "),
+    wordCount: p.body.split(/\s+/).filter(Boolean).length,
+  };
+};
 
 export const projectLd = (p: Project) => {
   const url = `${SITE_URL}/projects/${p.slug}.html`;

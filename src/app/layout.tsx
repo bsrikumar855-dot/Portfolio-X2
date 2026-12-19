@@ -77,6 +77,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <nav aria-label="Footer" className="flex flex-wrap gap-5">
                 <Link href="/about.html" className="hover:text-brand">About</Link>
                 <Link href="/#projects" className="hover:text-brand">Projects</Link>
+                <Link href="/blog" className="hover:text-brand">Blog</Link>
                 <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer" className="hover:text-brand">GitHub</a>
                 <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-brand">LinkedIn</a>
                 <a href={RESUME} target="_blank" rel="noopener noreferrer" className="hover:text-brand">Résumé</a>

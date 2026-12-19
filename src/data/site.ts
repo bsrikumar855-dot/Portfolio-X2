@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { FileText, FolderGit2, HomeIcon, UserRound } from "lucide-react";
+import { FileText, FolderGit2, HomeIcon, PenLine, UserRound } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 
 // Every fact below comes from the previous site (index.html, projects/*.html) or the résumé PDF.
@@ -39,6 +39,7 @@ export const DATA = {
     { href: "/", icon: HomeIcon, label: "Home" },
     { href: "/#projects", icon: FolderGit2, label: "Projects" },
     { href: "/about.html", icon: UserRound, label: "About" },
+    { href: "/blog", icon: PenLine, label: "Blog" },
     { href: RESUME, icon: FileText, label: "Résumé" },
   ],
   social: {

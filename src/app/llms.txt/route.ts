@@ -1,10 +1,12 @@
 import { PROJECTS, projectHref } from "@/data/projects";
 import { CERTIFICATIONS, EXPERIENCE, FOCUS, IDENTITY, RESUME, SITE_URL, SKILLSETS, SOCIAL } from "@/data/site";
+import { getPosts, postHref } from "@/lib/blog";
 
 export const dynamic = "force-static";
 
 // llms.txt (https://llmstxt.org), built from the same data as the site so it cannot drift.
 export function GET() {
+  const posts = getPosts();
   const lines = [
     "# Shreekumar B",
     "",
@@ -15,6 +17,15 @@ export function GET() {
     `- [About Shreekumar B](${SITE_URL}/about.html): who he is, what he builds, selected projects, education and links`,
     `- [Home](${SITE_URL}/): portfolio overview, featured projects, skills, wins, stack, education and certifications`,
     "",
+    ...(posts.length
+      ? [
+          "## Blog",
+          "",
+          `- [Blog index](${SITE_URL}/blog): notes on shipping AI agents and products (RSS: ${SITE_URL}/rss.xml)`,
+          ...posts.map((p) => `- [${p.title}](${SITE_URL}${postHref(p.slug)}): ${p.description}`),
+          "",
+        ]
+      : []),
     "## Projects",
     "",
     ...[...PROJECTS].sort((a, b) => a.slug.localeCompare(b.slug)).map((p) => `- [${p.title}](${SITE_URL}${projectHref(p.slug)}): ${p.summary}`),

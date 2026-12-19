@@ -31,9 +31,30 @@ pnpm start    # serve the production build
 | Colours (light and dark) | `src/app/globals.css` (`:root` and `.dark`) |
 | Fonts (Mona Sans, Playfair Display) | `src/fonts/`, wired in `src/app/layout.tsx` |
 | Images, video, résumé, project art | `public/assets/` |
-| SEO: JSON-LD, sitemap, robots, `llms.txt` | `src/lib/seo.ts`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/llms.txt/route.ts` |
+| Blog posts | `content/blog/<slug>.md` (see below) |
+| SEO: JSON-LD, sitemap, robots, `llms.txt`, RSS | `src/lib/seo.ts`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/llms.txt/route.ts`, `src/app/rss.xml/route.ts` |
 
-The sitemap, `llms.txt`, the chat's knowledge and the JSON-LD are generated from the same data files, so they cannot drift from the pages.
+The sitemap, `llms.txt`, the RSS feed, the chat's knowledge and the JSON-LD are generated from the same data files, so they cannot drift from the pages.
+
+### Writing a blog post
+
+Add a Markdown file to `content/blog/`. The file name becomes the URL (`my-post.md` is `/blog/my-post`) and must be lowercase words joined by hyphens.
+
+```md
+---
+title: Post title
+description: One or two sentences, used on the card, in search results and when shared.
+date: 2026-12-19
+tags: [AI agents, Guardrails]
+---
+
+Body in Markdown (GitHub flavoured: tables, task lists, fenced code). Use `##` and `###` for sections:
+the post title is already the page heading.
+```
+
+Optional frontmatter: `updated: 2026-12-20` (shows "Updated …" and sets the modified date) and `draft: true` (visible in `pnpm dev`, left out of production builds). Put each on its own line, with no trailing comments.
+
+Posts are read at build time. A post with a missing title, description or valid date fails the build and names the file. The blog index, each post, the sitemap, `llms.txt` and `/rss.xml` pick it up automatically. Raw HTML in a post is ignored on purpose.
 
 ## URLs and SEO
 
