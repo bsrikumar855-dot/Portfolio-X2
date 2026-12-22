@@ -6,7 +6,7 @@ Built with Next.js 16 (App Router, static generation), React 19, Tailwind CSS 4,
 
 - **Home** (`/`): hero, about, four featured projects, two skills, wins timeline, GitHub activity, stack, experience, education, certifications, contact.
 - **About** (`/about.html`): who I am, what I build, selected projects, experience, education, links.
-- **Project pages** (`/projects/<slug>.html`): a case study for every project (17 pages; four are featured on the home page) (UNBLUFF, PRYSM and DriftCheck include launch videos).
+- **Project pages** (`/projects/<slug>.html`): a case study for every project (18 pages; four are featured on the home page) (UNBLUFF, PRYSM and DriftCheck include launch videos).
 - **Résumé**: `public/assets/Shreekumar-B-Resume.pdf`.
 
 ## Run locally

@@ -1,4 +1,4 @@
-import { CERTIFICATIONS, DATA, IDENTITY, PROFILE_IMAGE, SITE_URL, SOCIAL } from "@/data/site";
+import { CERTIFICATIONS, DATA, IDENTITY, PAPER, PROFILE_IMAGE, SITE_URL, SOCIAL } from "@/data/site";
 import type { Project } from "@/data/projects";
 import { projectHref } from "@/data/projects";
 import { postHref, type Post } from "@/lib/blog";
@@ -32,9 +32,29 @@ const personNode = () => ({
     credentialCategory: "certificate",
     recognizedBy: { "@type": "Organization", name: c.issuer },
   })),
-  award: DATA.achievements.map((a) => `${a.title}: ${a.win}`),
+  // Wins and ranks only; the paper has its own ScholarlyArticle node
+  award: DATA.achievements.filter((a) => !/paper/i.test(a.title)).map((a) => `${a.title}: ${a.win}`),
   sameAs: [SOCIAL.linkedin, SOCIAL.github, SOCIAL.npm],
-  knowsAbout: ["AI engineering", "LLM applications", "RAG", "OCR", "Agentic systems", "AI orchestration", "Loop engineering", "Graph engineering", "Python", "TypeScript", "JavaScript", "SQL", "FastAPI", "Flask", "Django", "Node.js", "Next.js"],
+  knowsAbout: [
+    "AI engineering", "LLM applications", "AI agent security", "AI governance", "Model Context Protocol (MCP)", "RAG", "OCR", "Agentic systems",
+    "AI orchestration", "Loop engineering", "Graph engineering", "AI evaluation",
+    "Python", "TypeScript", "JavaScript", "SQL", "FastAPI", "Flask", "Django", "Node.js", "Express", "Next.js", "React", "REST APIs",
+    "PostgreSQL", "Redis", "Docker", "Playwright", "Vitest", "pytest", "GitHub Actions",
+  ],
+});
+
+/** The accepted paper, tied to the same Person. */
+const paperNode = () => ({
+  "@type": "ScholarlyArticle",
+  "@id": `${SITE_URL}/#paper`,
+  headline: PAPER.title,
+  name: PAPER.title,
+  url: PAPER.url,
+  datePublished: PAPER.published,
+  inLanguage: "en",
+  author: person,
+  isPartOf: { "@type": "Periodical", name: PAPER.venue },
+  about: ["AI governance", "AI compliance", "LLM gateways"],
 });
 
 const webSiteNode = () => ({
@@ -54,6 +74,7 @@ export const personLd = (page = SITE_URL + "/") => ({
   "@graph": [
     webSiteNode(),
     personNode(),
+    paperNode(),
     {
       "@type": "ProfilePage",
       "@id": `${page}#profile`,

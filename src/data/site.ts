@@ -10,6 +10,14 @@ export const RESUME = "/assets/Shreekumar-B-Resume.pdf";
 
 export const GITHUB_USER = "bsrikumar855-dot";
 
+/** The accepted paper (résumé, Dec 2026 version). The PDF is the one linked from the PRYSM project page. */
+export const PAPER = {
+  title: "PRYSM: A Continuous AI Governance Operating System",
+  url: "https://ijrpr.com/uploads/V7ISSUE11/IJRPR73138.pdf",
+  venue: "International Journal of Research Publication and Reviews (IJRPR)",
+  published: "2026-11",
+};
+
 export const SOCIAL = {
   github: "https://github.com/bsrikumar855-dot",
   linkedin: "https://linkedin.com/in/shreekumar-b-103922381",
@@ -54,15 +62,23 @@ export const DATA = {
       place: "Coimbatore, India",
       start: "",
       end: "Expected 2029",
+      cgpa: "8.8/10",
     },
   ],
   achievements: [
     {
       title: "HackerRank Orchestrate",
-      win: "Global rank #51",
+      win: "Global rank #50",
       description:
-        "Score 70.7/100 with Buy or Wait?, an AI financial-affordability agent built with Claude Code. An earlier round ranked #209.",
+        "Ranked #50 globally in October 2026 and #51 in September 2026 (70.7/100 with Buy or Wait?, an AI financial-affordability agent built with Claude Code), then #118 of 4,448 in December 2026, the top 2.7%.",
       href: "/projects/buy-or-wait.html",
+    },
+    {
+      title: "Paper accepted at IJRPR",
+      win: "Published",
+      description:
+        "PRYSM: A Continuous AI Governance Operating System, the architecture paper behind the PRYSM project (IJRPR, November 2026).",
+      href: "/projects/prysm.html",
     },
     {
       title: "Crowdera UI/UX Hackathon",
@@ -146,7 +162,7 @@ export const SKILLSETS: Skillset[] = [
       { name: "CI gate", note: "same audit on every pull request, out of the agent's reach" },
     ],
     proof: [
-      { value: "4/8 → 0/8", label: "unapproved test edits, without vs with" },
+      { value: "4/8 → 0/8", label: "unapproved test edits, without vs with (16-session pilot)" },
       { value: "4 of 4", label: "reference cheats caught" },
       { value: "77", label: "tests" },
     ],
@@ -168,6 +184,10 @@ export type Experience = {
   current?: boolean;
   mode?: "Remote";
   tags?: string[];
+  /** What was done, one line each. */
+  points?: string[];
+  /** A page that proves it (for example the merged pull request). */
+  href?: string;
 };
 
 // Roles from LinkedIn (Whimsi, InAmigos) and from Shreekumar (Internshala, Quantumard), newest first.
@@ -178,6 +198,24 @@ export const EXPERIENCE: Experience[] = [
   { company: "Quantumard", role: "Ambassador", start: "2026-12", current: true },
   { company: "Whimsi", role: "Campus Ambassador", kind: "Internship", start: "2026-11", current: true, mode: "Remote" },
   { company: "InAmigos Foundation (IAF)", role: "Artificial Intelligence Intern", kind: "Internship", start: "2026-11", current: true, mode: "Remote", tags: ["Artificial Intelligence"] },
+  // From the résumé (Dec 2026 version). Both are single-month entries there, so neither is marked current.
+  {
+    company: "ilastik",
+    role: "Open-Source Contributor",
+    start: "2026-11",
+    tags: ["Merged PR #3267"],
+    href: "https://github.com/ilastik/ilastik/pull/3267",
+    points: ["Fixed a NumPy 2 bug in image export, verified with output hashes; reviewed and merged by the project."],
+  },
+  {
+    company: "SIET HUB",
+    role: "Full-Stack Contributor",
+    start: "2026-07",
+    points: [
+      "Engineered job matching for a portal with 600+ active users, used daily by 3rd- and 4th-year students.",
+      "Implemented embedding-based matching with cosine similarity, BullMQ workers and Socket.io alerts.",
+    ],
+  },
 ];
 
 // The stack as listed on the portfolio. The chat repeats it to recruiters, so keep only what is really used.
@@ -188,8 +226,8 @@ export const STACK: { name: string; items: string[] }[] = [
     items: ["MCP", "LLM agents", "Agentic systems", "Multi-agent systems", "LLMs", "RAG", "Embeddings", "Evaluation sets", "Claude API", "Claude Code", "Codex", "Gemini API", "ChromaDB", "OCR", "YOLO", "PyTorch", "TensorFlow", "pandas", "matplotlib"],
   },
   { name: "Frontend", items: ["Next.js", "React", "Tailwind CSS", "shadcn/ui", "Android", "Flutter", "Figma"] },
-  { name: "Backend & Data", items: ["Node.js", "FastAPI", "Flask", "Django", "Fastify", "Express", "PostgreSQL", "Supabase", "MongoDB", "SQLite", "Firestore"] },
-  { name: "Infrastructure", items: ["Git", "GitHub Actions", "npm", "Docker Compose", "Cloud Run", "pytest", "Vitest"] },
+  { name: "Backend & Data", items: ["Node.js", "FastAPI", "Flask", "Django", "Fastify", "Express", "REST APIs", "PostgreSQL", "Supabase", "MongoDB", "SQLite", "Firestore", "Redis", "BullMQ", "Socket.io"] },
+  { name: "Infrastructure", items: ["Git", "Linux", "GitHub Actions", "npm", "Docker Compose", "Cloud Run", "Playwright", "pytest", "Vitest"] },
 ];
 
 // The strongest certificates from LinkedIn, DeepLearning.AI first. Titles, issuers and dates are as shown there.
@@ -272,7 +310,15 @@ export const FAQ = [
   },
   {
     q: "What is DriftCheck?",
-    a: "DriftCheck is an open-source CLI, published on npm as @shreekumar007/driftcheck, that verifies a live deployment actually works. It catches failures that a green build hides, and ships with CI on GitHub Actions and 91 passing tests.",
+    a: "DriftCheck is an open-source CLI, published on npm as @shreekumar007/driftcheck, that verifies a live deployment actually works. It catches failures that a green build hides, and ships with CI on GitHub Actions and 125 automated tests.",
+  },
+  {
+    q: "What is PRYSM Engine?",
+    a: "PRYSM Engine is an MCP security proxy that enforces a versioned policy on every AI agent tool call, so an agent tricked by malicious instructions is stopped before it does something unsafe, such as leaking private files. It has 600+ automated tests and records each decision in a hash-chained audit trail. It adds 2.5 ms median and 11.3 ms p99 latency, and on 306 legitimate tool calls it measured a 5.2% false-positive rate, with the test cases published.",
+  },
+  {
+    q: "What is UNBLUFF?",
+    a: "UNBLUFF prepares students for placements by testing whether they can defend each claim on their resume. It uses deterministic scoring with evidence checks and a resume heatmap, an AI mentor with persistent memory, and learning modules for 27 DSA patterns and 12 DBMS topics. It has 1,700+ automated tests.",
   },
   {
     q: "What is PRYSM?",
@@ -280,6 +326,6 @@ export const FAQ = [
   },
   {
     q: "What has Shreekumar B won?",
-    a: "Shreekumar B holds global rank #51 in HackerRank Orchestrate (score 70.7/100) and won the Crowdera UI/UX Hackathon with Vidiyal. He was also a finalist at HackXelerate 26', a national-level hackathon, as Team Lead for Minchal.",
+    a: "Shreekumar B ranked #50 globally in HackerRank Orchestrate in October 2026 and #51 in September 2026, then #118 of 4,448 in December 2026 (top 2.7%). He won the Crowdera UI/UX Hackathon with Vidiyal, was a national finalist at HackXelerate 26' as Team Lead for Minchal, and has a paper accepted at IJRPR: PRYSM: A Continuous AI Governance Operating System. He also has a merged open-source pull request in ilastik.",
   },
 ];

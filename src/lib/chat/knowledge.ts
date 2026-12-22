@@ -14,10 +14,10 @@ export function buildKnowledge(): string {
   add("## About", ...DATA.about.map((t) => `- ${t}`), "");
   add(
     "## Experience",
-    ...EXPERIENCE.map((x) => `- ${x.role}, ${x.company}${x.kind ? ` (${x.kind.toLowerCase()})` : ""}${x.start ? `, since ${x.start}` : ""}${x.current ? " (current)" : ""}${x.mode ? `, ${x.mode.toLowerCase()}` : ""}${x.tags?.length ? `. Area: ${x.tags.join(", ")}` : ""}`),
+    ...EXPERIENCE.map((x) => `- ${x.role}, ${x.company}${x.kind ? ` (${x.kind.toLowerCase()})` : ""}${x.start ? (x.current ? `, since ${x.start}` : `, ${x.start}`) : ""}${x.current ? " (current)" : ""}${x.mode ? `, ${x.mode.toLowerCase()}` : ""}${x.tags?.length ? `. ${x.tags.join(", ")}` : ""}${x.points?.length ? `. ${x.points.join(" ")}` : ""}${x.href ? ` Proof: ${x.href}` : ""}`),
     "",
   );
-  add("## Education (only mention if the visitor asks about education, experience level or availability)", ...DATA.education.map((e) => `- ${e.degree}, ${e.school}, ${e.place}. ${e.end}.`), "");
+  add("## Education (only mention if the visitor asks about education, experience level or availability)", ...DATA.education.map((e) => `- ${e.degree}, ${e.school}, ${e.place}. ${e.end}. CGPA ${e.cgpa}.`), "");
 
   add("## Certifications (a selection; the full list is on LinkedIn)", ...CERTIFICATIONS.map((c) => `- ${c.title}, ${c.issuer}, ${c.issued}`), "");
 

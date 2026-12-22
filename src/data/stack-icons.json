@@ -32,5 +32,8 @@
   "GitHub Actions": "githubactions",
   "npm": "npm",
   "Docker Compose": "docker",
-  "Cloud Run": "googlecloud"
+  "Cloud Run": "googlecloud",
+  "Redis": "redis",
+  "Socket.io": "socketdotio",
+  "Linux": "linux"
 }

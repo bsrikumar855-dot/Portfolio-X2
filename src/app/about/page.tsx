@@ -120,7 +120,7 @@ export default function AboutPage() {
         <BlurFade><h2 className="text-xs font-medium uppercase tracking-widest text-brand">Education</h2></BlurFade>
         <BlurFade>
           <p className="text-pretty text-lg/relaxed text-muted-foreground">
-            {DATA.education[0].degree} ({DATA.education[0].end.toLowerCase()}), {DATA.education[0].school}, Coimbatore. Team Lead, Team Ragnarok.
+            {DATA.education[0].degree} ({DATA.education[0].end.toLowerCase()}), CGPA {DATA.education[0].cgpa}, {DATA.education[0].school}, Coimbatore. Team Lead, Team Ragnarok.
           </p>
         </BlurFade>
       </section>

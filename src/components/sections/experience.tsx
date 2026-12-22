@@ -34,7 +34,8 @@ function Pill({ children, strong }: { children: React.ReactNode; strong?: boolea
 }
 
 function Card({ x }: { x: Role }) {
-  const pills = [x.current && "Current", x.kind, x.mode, x.start && duration(x.start), ...(x.tags ?? [])].filter(Boolean) as string[];
+  // The running time only makes sense for a role that is still going
+  const pills = [x.current && "Current", x.kind, x.mode, x.current && x.start && duration(x.start), ...(x.tags ?? [])].filter(Boolean) as string[];
   return (
     <article className="group flex min-h-[7rem] items-center rounded-2xl border border-border bg-card/70 p-5 transition-colors duration-300 hover:border-brand/40">
       <div className="flex w-full items-center gap-4">
@@ -49,10 +50,25 @@ function Card({ x }: { x: Role }) {
             </div>
             {x.start && (
               <p className="flex-none text-xs tabular-nums text-muted-foreground sm:text-right">
-                {label(x.start)} – {x.current ? "Present" : ""}
+                {x.current ? `${label(x.start)} – Present` : label(x.start)}
               </p>
             )}
           </div>
+          {x.points && (
+            <ul className="flex flex-col gap-1.5">
+              {x.points.map((t) => (
+                <li key={t} className="flex gap-2.5 text-pretty text-sm text-muted-foreground">
+                  <span className="mt-2 size-1 flex-none rounded-full bg-brand" aria-hidden />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {x.href && (
+            <a href={x.href} target="_blank" rel="noopener noreferrer" className="w-fit text-sm font-medium text-brand underline-offset-4 hover:underline">
+              See the pull request
+            </a>
+          )}
           {pills.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {pills.map((p, i) => (
