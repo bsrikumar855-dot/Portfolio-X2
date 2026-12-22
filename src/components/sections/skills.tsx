@@ -3,7 +3,7 @@ import BlurFade from "@/components/magicui/blur-fade";
 import { SectionHeading } from "@/components/section-heading";
 import { SpotlightCard } from "@/components/spotlight-card";
 import { Badge } from "@/components/ui/badge";
-import { stackIcon } from "@/components/sections/stack-icons";
+import { StackIcon } from "@/components/sections/stack-icons";
 import { FOCUS, SKILLSETS, STACK, type Skillset } from "@/data/site";
 
 function SkillCard({ skill }: { skill: Skillset }) {
@@ -156,19 +156,12 @@ export function Stack() {
                   {g.name}
                 </div>
                 <ul className="flex flex-wrap gap-2 px-4 pb-4 pt-3 sm:py-4">
-                  {g.items.map((item) => {
-                    const icon = stackIcon(item);
-                    return (
-                      <li key={item} className="inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-background/60 px-3 font-mono text-xs transition-colors hover:border-brand/50 hover:text-brand">
-                        {icon && (
-                          <svg viewBox="0 0 24 24" aria-hidden className="size-3.5 flex-none fill-current text-muted-foreground">
-                            <path d={icon.path} />
-                          </svg>
-                        )}
-                        {item}
-                      </li>
-                    );
-                  })}
+                  {g.items.map((item) => (
+                    <li key={item} className="inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-background/60 px-3 font-mono text-xs transition-colors hover:border-brand/50 hover:text-brand">
+                      <StackIcon name={item} />
+                      {item}
+                    </li>
+                  ))}
                 </ul>
               </div>
             ))}

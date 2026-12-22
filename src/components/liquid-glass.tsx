@@ -61,25 +61,36 @@ export function LiquidGlass({ className }: { className?: string }) {
     const el = ref.current;
     const filter = filterRef.current;
     const image = imageRef.current;
-    if (!el || !filter || !image || !isChromium()) return;
+    if (!el) return;
 
-    image.setAttribute("href", pillDisplacementMap());
-    // The filter region and the map follow the glass as it resizes (the dock grows as icons magnify)
-    const fit = () => {
-      const w = el.offsetWidth;
-      const h = el.offsetHeight;
-      if (!w || !h) return;
-      for (const [k, v] of [["x", 0], ["y", 0], ["width", w], ["height", h]] as const) {
-        filter.setAttribute(k, String(v));
-        image.setAttribute(k, String(v));
-      }
+    let ro: ResizeObserver | undefined;
+    // Backdrop blur and refraction are the costly part of the first paint, so they start once the page is idle
+    const start = () => {
+      el.dataset.ready = "";
+      if (!filter || !image || !isChromium()) return;
+      image.setAttribute("href", pillDisplacementMap());
+      // The filter region and the map follow the glass as it resizes (the dock grows as icons magnify)
+      const fit = () => {
+        const w = el.offsetWidth;
+        const h = el.offsetHeight;
+        if (!w || !h) return;
+        for (const [k, v] of [["x", 0], ["y", 0], ["width", w], ["height", h]] as const) {
+          filter.setAttribute(k, String(v));
+          image.setAttribute(k, String(v));
+        }
+      };
+      fit();
+      ro = new ResizeObserver(fit);
+      ro.observe(el);
+      el.dataset.refract = "";
     };
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
-    el.dataset.refract = "";
+
+    const idle = "requestIdleCallback" in window ? window.requestIdleCallback(start, { timeout: 1200 }) : globalThis.setTimeout(start, 600);
     return () => {
-      ro.disconnect();
+      if ("requestIdleCallback" in window) window.cancelIdleCallback(idle as number);
+      else globalThis.clearTimeout(idle as ReturnType<typeof setTimeout>);
+      ro?.disconnect();
+      delete el.dataset.ready;
       delete el.dataset.refract;
     };
   }, []);

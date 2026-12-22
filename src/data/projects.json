@@ -18,15 +18,24 @@
   ],
   "metrics": [
    {
-    "value": "1,168",
-    "label": "Backend tests"
+    "value": "1,700+",
+    "label": "Automated tests"
    },
    {
     "value": "3",
     "label": "Interrogation levels per claim"
    }
   ],
-  "links": [],
+  "links": [
+   {
+    "label": "Live demo",
+    "href": "https://unbluff-skillforge.vercel.app/"
+   },
+   {
+    "label": "GitHub",
+    "href": "https://github.com/bsrikumar855-dot/UNBLUFF-PROMPTWAR"
+   }
+  ],
   "sections": [
    {
     "title": "Context",
@@ -86,6 +95,8 @@
      "Root-cause diagnosis from a per-skill prerequisite list, kept only if it matches the list exactly, at no extra LLM call",
      "A 7-day plan, a 4-week roadmap preview and a delayed, interleaved retest that unlocks after two other claims",
      "Gemini through the official Google Gen AI SDK with structured output and a fallback model; Firestore, Cloud Run and Secret Manager implemented for deployment",
+     "An AI mentor with persistent memory; AI-suggested memories are validated against what the student actually said before they are kept",
+     "Learning modules for 27 DSA patterns and 12 DBMS topics, with the DBMS quizzes graded on the server",
      "Strict request schemas, rate limits, prompt-injection defence and an accessible interface"
     ]
    },
@@ -100,7 +111,7 @@
    {
     "title": "Result",
     "paragraphs": [
-     "A working build with live Gemini grading. The deterministic core has 100% line coverage, with 1,168 backend tests and 382 frontend tests passing at the latest run. Cloud deployment is implemented but not yet deployed."
+     "A working build with live Gemini grading and a live demo. The deterministic core has 100% line coverage, and the project has 1,700+ automated tests. Cloud Run deployment is implemented but not yet deployed."
     ]
    },
    {
@@ -251,12 +262,13 @@
    "TypeScript",
    "Node.js",
    "npm",
-   "GitHub Actions"
+   "GitHub Actions",
+   "Playwright"
   ],
   "metrics": [
    {
-    "value": "91",
-    "label": "Tests passing"
+    "value": "125",
+    "label": "Automated tests"
    }
   ],
   "links": [
@@ -309,10 +321,11 @@
     "title": "Build",
     "bullets": [
      "Published to npm as @shreekumar007/driftcheck",
+     "Browser-based checks (Playwright) and exit codes, so CI can gate a release on the result",
      "TypeScript and Node.js CLI",
      "CI on GitHub Actions",
      "A deliberately broken Vercel fixture used as a negative test",
-     "91 passing tests"
+     "125 automated tests"
     ]
    },
    {
@@ -324,7 +337,7 @@
    {
     "title": "Result",
     "paragraphs": [
-     "Published on npm with CI and 91 passing tests. In the documented demo, Vercel marked the deployment ready, but DriftCheck’s browser pass caught a request that returned HTTP 404 because a runtime environment variable was unset. The CLI exited with code 1, so CI could flag the deployment."
+     "Published on npm with CI and 125 automated tests. In the documented demo, Vercel marked the deployment ready, but DriftCheck’s browser pass caught a request that returned HTTP 404 because a runtime environment variable was unset. The CLI exited with code 1, so CI could flag the deployment."
     ]
    },
    {
@@ -377,7 +390,7 @@
    {
     "title": "Result",
     "paragraphs": [
-     "Global rank #51 with a score of 70.7/100. In an earlier round of the same competition the global rank was #209."
+     "Global rank #51 with a score of 70.7/100, in September 2026."
     ]
    }
   ],
@@ -466,10 +479,26 @@
   "summary": "A deterministic runtime policy gate for AI agent tool calls. It sits between an agent and its tools and decides allow or deny from a versioned policy, never from prompt text.",
   "tech": [
    "TypeScript",
+   "Node.js",
+   "SQLite",
+   "MCP",
    "Policy engine",
    "Hash-chained audit"
   ],
-  "metrics": [],
+  "metrics": [
+   {
+    "value": "600+",
+    "label": "Automated tests"
+   },
+   {
+    "value": "2.5 ms",
+    "label": "Median added latency (11.3 ms p99)"
+   },
+   {
+    "value": "5.2%",
+    "label": "False-positive rate on 306 legitimate tool calls"
+   }
+  ],
   "links": [
    {
     "label": "GitHub",
@@ -480,7 +509,7 @@
    {
     "title": "Overview",
     "paragraphs": [
-     "PRYSM Engine is a deterministic, runtime policy gate for AI agent tool calls. It decides allow or deny from a versioned policy (never from prompt text) and records a privacy-aware, hash-chained audit trail."
+     "PRYSM Engine is a deterministic, runtime policy gate for AI agent tool calls, built as an MCP security proxy. It decides allow or deny from a versioned policy (never from prompt text) and records a privacy-aware, hash-chained audit trail. It blocks unsafe actions, such as leaking private files, when an agent is tricked by malicious instructions."
     ]
    },
    {
@@ -488,6 +517,14 @@
     "bullets": [
      "Enforces policy on tool calls routed through it: unknown tools, unauthorised tools, bad arguments and tainted-session external actions are blocked before the tool runs.",
      "In the default fail-closed mode, a call it cannot decide on does not go through."
+    ]
+   },
+   {
+    "title": "Measured results",
+    "bullets": [
+     "600+ automated tests.",
+     "The hash-chained audit trail adds 2.5 ms median and 11.3 ms p99 latency to each decision.",
+     "Evaluated on 306 legitimate tool calls, it measured a 5.2% false-positive rate. The test cases are published so the number can be checked."
     ]
    },
    {
@@ -978,5 +1015,60 @@
    "driftcheck"
   ],
   "artWide": true
+ },
+ {
+  "slug": "ai-evaluation-task",
+  "title": "AI Evaluation Task",
+  "cat": "AI Evaluation",
+  "status": "1 of 8 shortlisted",
+  "summary": "A benchmark that tests whether AI models can review a realistic insurance claim as well as a trained professional.",
+  "tech": [
+   "Benchmark design",
+   "Rubric design",
+   "Excel"
+  ],
+  "metrics": [
+   {
+    "value": "73",
+    "label": "Rubric criteria"
+   },
+   {
+    "value": "10",
+    "label": "Versions of the benchmark"
+   },
+   {
+    "value": "72.6% – 93.5%",
+    "label": "Scores across 8 ChatGPT test runs"
+   }
+  ],
+  "links": [],
+  "sections": [
+   {
+    "title": "Overview",
+    "paragraphs": [
+     "An internship selection task: design a benchmark that tests whether AI models can review a realistic insurance claim as well as a trained professional. I was one of 8 candidates shortlisted."
+    ]
+   },
+   {
+    "title": "What I built",
+    "bullets": [
+     "The case files for a realistic insurance claim",
+     "A golden answer to score each model review against",
+     "A 73-criterion rubric"
+    ]
+   },
+   {
+    "title": "Testing it",
+    "paragraphs": [
+     "I refined the benchmark over 10 versions. Eight ChatGPT test runs scored between 72.6% and 93.5%."
+    ]
+   }
+  ],
+  "index": 18,
+  "related": [
+   "buy-or-wait",
+   "grademind",
+   "auto-builder"
+  ]
  }
 ]

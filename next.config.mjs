@@ -27,7 +27,10 @@ const nextConfig = {
 
   async headers() {
     return [
-      { source: "/assets/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
+      // Images, video and icons are cached for a week. The résumé keeps its URL when it is replaced, so it is
+      // revalidated on every visit instead: nobody is served an old one from cache.
+      { source: "/assets/:path((?!Shreekumar-B-Resume\\.pdf$).*)", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
+      { source: "/assets/Shreekumar-B-Resume.pdf", headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }] },
       {
         source: "/:path*",
         headers: [

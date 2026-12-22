@@ -9,8 +9,8 @@ import { ProjectCard } from "@/components/project-card";
 import { ProjectMedia } from "@/components/project-media";
 import { Badge } from "@/components/ui/badge";
 import { PROJECTS, getProject, projectArt, projectHref } from "@/data/projects";
-import { DATA, OG_IMAGE, SITE_URL, SOCIAL } from "@/data/site";
-import { breadcrumbLd, projectLd } from "@/lib/seo";
+import { DATA, SITE_URL, SOCIAL } from "@/data/site";
+import { breadcrumbLd, ogImageFor, projectLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,12 +23,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const title = `${p.title} · Shreekumar B`;
   const url = `${SITE_URL}${projectHref(slug)}`;
+  const image = ogImageFor("project", slug);
   return {
     title: { absolute: title },
     description: p.summary,
+    authors: [{ name: DATA.name, url: SITE_URL + "/" }],
     alternates: { canonical: url },
-    openGraph: { title, description: p.summary, url, type: "article", images: [{ url: OG_IMAGE, width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title, description: p.summary, images: [OG_IMAGE] },
+    openGraph: { title, description: p.summary, url, type: "article", authors: [DATA.name], tags: p.tech, images: [{ url: image, width: 1200, height: 630, alt: p.title }] },
+    twitter: { card: "summary_large_image", title, description: p.summary, images: [image] },
   };
 }
 
@@ -53,14 +55,14 @@ export default async function ProjectPage({ params }: Props) {
       <JsonLd
         data={breadcrumbLd([
           { name: "Home", url: SITE_URL + "/" },
-          { name: "Projects", url: SITE_URL + "/#projects" },
+          { name: "Projects", url: SITE_URL + "/projects" },
           { name: p.title, url: `${SITE_URL}${projectHref(slug)}` },
         ])}
       />
 
       <header className="flex flex-col gap-6">
         <BlurFade inView={false}>
-          <Link href="/#projects" className="group inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-brand">
+          <Link href="/projects" className="group inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-brand">
             <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1" aria-hidden />
             All projects
           </Link>

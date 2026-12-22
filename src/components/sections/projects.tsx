@@ -1,7 +1,9 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import BlurFade from "@/components/magicui/blur-fade";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
-import { getProject } from "@/data/projects";
+import { PROJECTS, getProject } from "@/data/projects";
 import { FEATURED } from "@/data/site";
 
 export function Projects() {
@@ -23,6 +25,15 @@ export function Projects() {
             </li>
           ))}
         </ul>
+        <BlurFade className="flex justify-center">
+          <Link
+            href="/projects"
+            className="group inline-flex h-11 items-center gap-2 rounded-full border border-border px-6 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50 hover:text-brand"
+          >
+            See all {PROJECTS.length} projects
+            <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+          </Link>
+        </BlurFade>
       </div>
     </section>
   );

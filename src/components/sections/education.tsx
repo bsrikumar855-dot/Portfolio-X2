@@ -20,6 +20,7 @@ export function Education() {
                   <h3 className="font-semibold leading-tight">{e.school}</h3>
                   <p className="text-sm text-muted-foreground">
                     {e.degree}
+                    {e.cgpa && <span className="text-foreground/80"> · CGPA {e.cgpa}</span>}
                   </p>
                   <p className="text-sm text-muted-foreground">Team Lead, Team Ragnarok</p>
                 </div>

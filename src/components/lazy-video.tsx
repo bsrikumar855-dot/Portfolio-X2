@@ -26,7 +26,8 @@ export function LazyVideo({ name, className }: { name: string; className?: strin
     <video
       ref={ref}
       src={near ? `/assets/video/${name}.preview.mp4` : undefined}
-      poster={near ? `/assets/video/${name}.poster-sm.jpg` : undefined}
+      // The small poster (~15-20 KB) is in the server HTML so it paints with the page; only the video file waits
+      poster={`/assets/video/${name}.poster-sm.jpg`}
       autoPlay
       loop
       muted
