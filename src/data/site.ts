@@ -190,12 +190,8 @@ export type Experience = {
   href?: string;
 };
 
-// Roles from LinkedIn (Whimsi, InAmigos) and from Shreekumar (Internshala, Quantumard), newest first.
-// TODO(shreekumar): Internshala and Quantumard are both "Dec - present": the year is assumed to be 2026. Neither has a
-// location yet, so none is shown; add `mode` when you have it.
+// Roles from LinkedIn (Whimsi, InAmigos) and the résumé (ilastik, SIET HUB), newest first.
 export const EXPERIENCE: Experience[] = [
-  { company: "Internshala", role: "Student Program Ambassador", start: "2026-12", current: true },
-  { company: "Quantumard", role: "Ambassador", start: "2026-12", current: true },
   { company: "Whimsi", role: "Campus Ambassador", kind: "Internship", start: "2026-11", current: true, mode: "Remote" },
   { company: "InAmigos Foundation (IAF)", role: "Artificial Intelligence Intern", kind: "Internship", start: "2026-11", current: true, mode: "Remote", tags: ["Artificial Intelligence"] },
   // From the résumé (Dec 2026 version). Both are single-month entries there, so neither is marked current.
