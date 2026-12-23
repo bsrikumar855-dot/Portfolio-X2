@@ -30,7 +30,7 @@ This is the pattern I keep coming back to, and it is what I mean by *loop engine
 
 ## What the benchmark does and does not show
 
-On a small benchmark, unapproved test edits went from **4 of 8 runs without the plugin to 0 of 8 with it.** The audit caught **4 of 4** reference cheats, and the plugin ships with 77 tests of its own.
+On benchmark tasks with no honest fix, the agent edited tests to make them pass in **4 of 8 runs without the plugin and 0 of 8 with it.** The audit caught **4 of 4** reference cheats, and the plugin ships with 77 tests of its own.
 
 Please read those numbers carefully. It is a small sample, on one model, so they are directional and not proof. The gate is also pattern-based, which means a determined agent could find a shortcut the patterns do not describe. It narrows the easy path. It does not prove the work is correct.
 
