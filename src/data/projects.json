@@ -97,6 +97,7 @@
      "Gemini through the official Google Gen AI SDK with structured output and a fallback model; Firestore, Cloud Run and Secret Manager implemented for deployment",
      "An AI mentor with persistent memory; AI-suggested memories are validated against what the student actually said before they are kept",
      "Learning modules for 27 DSA patterns and 12 DBMS topics, with the DBMS quizzes graded on the server",
+     "Code execution and hidden-test judging are marked as coming soon; both require a configured execution service.",
      "Strict request schemas, rate limits, prompt-injection defence and an accessible interface"
     ]
    },
