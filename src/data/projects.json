@@ -475,7 +475,7 @@
   "slug": "prysm-engine",
   "title": "PRYSM Engine",
   "cat": "Agent Security",
-  "status": "MVP, not released",
+  "status": "Early packaged preview (v0.1.1)",
   "team": "Team Ragnarok",
   "summary": "A deterministic runtime policy gate for AI agent tool calls. It sits between an agent and its tools and decides allow or deny from a versioned policy, never from prompt text.",
   "tech": [
@@ -504,6 +504,10 @@
    {
     "label": "GitHub",
     "href": "https://github.com/bsrikumar855-dot/PRYSM-ENGINE"
+   },
+   {
+    "label": "GitHub preview v0.1.1",
+    "href": "https://github.com/bsrikumar855-dot/PRYSM-ENGINE/releases/tag/prysm-engine-v0.1.1"
    }
   ],
   "sections": [
@@ -539,7 +543,7 @@
    {
     "title": "Status",
     "paragraphs": [
-     "MVP, not released. Milestones M0 to M5 are complete; M6, the final review and delivery report, is in progress. Measured results, with their limits, are documented in the repository."
+     "Available as an early packaged GitHub preview for Node.js 24 or newer, not published to the npm registry. Production hardening is ongoing. Milestones M0 to M5 are complete; M6, the final review and delivery report, is in progress. Measured results, with their limits, are documented in the repository."
     ]
    }
   ],
