@@ -629,13 +629,18 @@
    {
     "label": "Rubric versioning and grade preservation",
     "href": "https://github.com/bsrikumar855-dot/GradeMIND-Reloded/commit/9c9f38f48e6747394ad2689ad2842ac7ea6d49cf"
+   },
+   {
+    "label": "Consistent backup and restore counts",
+    "href": "https://github.com/bsrikumar855-dot/GradeMIND-Reloded/commit/3207d0dab27086c84d48c558e5a42b185252af64"
    }
   ],
   "sections": [
    {
     "title": "Overview",
     "paragraphs": [
-     "GradeMIND v2 is a rebuild of GradeMIND focused on examiner-assisted grading of handwritten answer scripts. It runs as a local stack with an OCR service and an end-to-end smoke check. Existing grades stay tied to the rubric version used to award them, even when a new version is approved."
+     "GradeMIND v2 is a rebuild of GradeMIND focused on examiner-assisted grading of handwritten answer scripts. It runs as a local stack with an OCR service and an end-to-end smoke check. Existing grades stay tied to the rubric version used to award them, even when a new version is approved.",
+     "A backup-and-restore test showed a mismatch because the OCR worker added records while the backup ran. The backup now uses one PostgreSQL snapshot for both the dump and its reference counts; the fix was checked locally."
     ]
    },
    {
